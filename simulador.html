@@ -86,6 +86,8 @@ th{color:var(--mut);font-weight:600}
 .ov{position:fixed;inset:0;height:100dvh;overscroll-behavior:contain;background:rgb(10 10 14/.55);display:grid;place-items:center;padding:16px;z-index:9}
 .dlg{background:var(--card);border-radius:20px;max-width:720px;width:100%;max-height:calc(100% - 8px);overflow:auto;padding:24px;box-shadow:0 20px 60px -20px #000}
 .dlg h2{margin-bottom:6px}
+.xc{float:right;position:sticky;top:0;z-index:2;margin:-6px -6px 6px 10px;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:18px;line-height:1}
+.xc:hover{border-color:var(--or);color:var(--or)}
 .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
 .mode{text-align:left;padding:18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);display:grid;gap:8px}
 .mode:hover{border-color:var(--or)}
@@ -408,7 +410,8 @@ const dlg=()=>{const o=$('#ov');if(!modal){o.innerHTML='';return}let h='';
   <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn pri" data-act="closerep">${t('Ir para o dia||Go to day')} ${S.day}</button></div>`}
  else if(modal.type==='confirm'){h=`<h2>${t('Começar do zero?||Start over?')}</h2><p class="muted">${t('O jogo salvo será apagado.||The saved game will be deleted.')}</p><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" data-act="start">${t('Cancelar||Cancel')}</button><button class="btn pri" data-act="reallynew">${t('Apagar e começar||Delete and start')}</button></div>`}
  const keep=o.querySelector('.dlg')?.scrollTop||0,same=o.dataset.k===modal.type+(modal.pt?modal.pt.id:'');
- o.innerHTML=`<div class="ov"><div class="dlg" role="dialog" aria-modal="true">${h}</div></div>`;o.dataset.k=modal.type+(modal.pt?modal.pt.id:'');if(same)o.querySelector('.dlg').scrollTop=keep};
+ const xl=modal.type==='start'&&!mode?t('Voltar ao portal||Back to the portal'):t('Fechar||Close');
+ o.innerHTML=`<div class="ov" data-ov="1"><div class="dlg" role="dialog" aria-modal="true"><button class="xc" data-act="close" aria-label="${xl}" title="${xl}">✕</button>${h}</div></div>`;o.dataset.k=modal.type+(modal.pt?modal.pt.id:'');if(same)o.querySelector('.dlg').scrollTop=keep};
 
 /* ---------- tempo ---------- */
 const pickPatient=id=>{if(!S.open){toast(t('Abra a clínica primeiro.||Open the clinic first.'));return}const p=S.wait.find(x=>x.id===id);if(!p)return;
@@ -433,12 +436,19 @@ setInterval(()=>{const now=performance.now(),dt=Math.min(.5,(now-last)/1000);las
 const spend=v=>{S.cash-=v;S.today.spend+=v;save()};
 
 /* ---------- eventos ---------- */
-document.addEventListener('click',e=>{const el=e.target.closest('button,.p');if(!el)return;const d=el.dataset;
+const closeModal=()=>{if(!modal)return;const m=modal;
+ if(m.type==='start'){if(!mode){location.href='./';return}modal=null;full();return}
+ if(m.type==='credits'||m.type==='confirm'){modal={type:'start'};dlg();return}
+ if(m.type==='report'){modal=null;tab='clinica';full();return}
+ if(m.type==='exam'){if(!m.res&&mode==='clinic'){S.wait.unshift(m.pt);S.chairs[m.chair]=null}modal=null;full();return}
+ modal=null;full()};
+document.addEventListener('click',e=>{if(e.target.dataset&&e.target.dataset.ov){closeModal();return}const el=e.target.closest('button,.p');if(!el)return;const d=el.dataset;
  if(el.id==='lpt'||el.id==='len'){lang=el.id==='lpt'?'pt':'en';store.set('oe.lang',lang);full();return}
  if(d.mode){mode=d.mode;if(mode==='clinic'){if(!S)S=fresh();S.chairs=S.chairs.map(c=>c&&c.proc?c:null);modal=null;tab='clinica';speed=1;full()}else{modal=null;full();exam(newPatient(),0)}return}
  if(d.act==='newgame'){modal={type:'confirm'};dlg();return}
  if(d.act==='reallynew'){S=fresh();store.set('oe.sim2',S);modal={type:'start'};dlg();return}
  if(d.act==='start'||d.act==='menu'){save();if(mode==='clinic'&&modal&&modal.type==='exam'&&!modal.res){S.wait.unshift(modal.pt);S.chairs[modal.chair]=null}modal={type:'start'};dlg();return}
+ if(d.act==='close'){closeModal();return}
  if(d.act==='credits'){modal={type:'credits'};dlg();return}
  if(d.act==='next'){exam(newPatient(),0);return}
  if(d.act==='open'){S.open=true;S.min=480;S.today=newToday(S.fame);log('Clínica aberta||Clinic opened');speed=speed||1;full();return}
@@ -463,7 +473,7 @@ document.addEventListener('change',e=>{const el=e.target,d=el.dataset;
  if(d.ref&&modal){modal.ref=el.checked;dlg();return}
  if(d.price)save()});
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset.price){S.prices[el.dataset.price]=+el.value;$('#pv-'+el.dataset.price).textContent=R(+el.value)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal&&modal.type==='exam'&&modal.res){$('[data-act=done]')?.click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal){if(modal.type==='exam'&&modal.res){$('[data-act=done]')?.click()}else closeModal()}});
 addEventListener('pagehide',save);
 
 modal={type:'start'};full();
