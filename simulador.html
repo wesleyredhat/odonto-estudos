@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Simulador de Consultório</title>
-<meta name="claude:search" content="Jogo de gestão de consultório odontológico em português e inglês: pacientes chegam à sala de espera, você faz o diagnóstico e escolhe o procedimento, recebe o laudo e cobra. Gerencie preços, marketing, estoque, equipamentos e equipe, com relatório diário e meta semanal, ou pratique casos clínicos sem dinheiro. Ilustração lateral de uma clínica com sala de espera e cadeiras odontológicas. Dental clinic management sim.">
+<meta name="claude:search" content="Jogo de gestão de consultório odontológico em português e inglês: pacientes chegam à sala de espera, você faz o diagnóstico e escolhe o procedimento, recebe o laudo e cobra. Localize o dente no odontograma, peça radiografia, monte o orçamento, suba de nível e faça cursos. Gerencie preços, marketing, estoque, equipamentos e equipe, com relatório diário e meta semanal, ou pratique casos clínicos sem dinheiro. Ilustração lateral de uma clínica com sala de espera e cadeiras odontológicas. Dental clinic management sim.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
@@ -109,6 +109,35 @@ th{color:var(--mut);font-weight:600}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:10;font-weight:600;max-width:calc(100% - 32px)}
 @media(max-width:960px){.game{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.modes,.procs{grid-template-columns:minmax(0,1fr)}.hud .s{min-width:0;flex:1 1 40%}.hud .sp{margin-left:0;width:100%}.dlg{padding:18px}}
+.ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.ph figure{margin:0;background:var(--soft);border-radius:14px;overflow:hidden}
+.ph img,.ph svg{display:block;width:100%;height:210px;object-fit:cover;background:#111}
+.ph figcaption{font-size:13px;color:var(--mut);padding:6px 10px}
+.ph figcaption a{color:inherit}
+.og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:8px}
+.og .q{display:grid;gap:4px}
+.og .q span{font-size:13px;color:var(--mut)}
+.og .q div{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px}
+.og button{min-height:40px;padding:0;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.og button:hover:not(:disabled){border-color:var(--or)}
+.og button.right{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.og button.wrong{background:var(--bad);border-color:var(--bad);color:#fff;opacity:1}
+.gen{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.plan label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;line-height:1.3}
+.plan label.dis{opacity:.5;cursor:not-allowed}
+.plan label.need{border-color:var(--ok)}
+.plan label.extra{border-color:var(--bad)}
+.plan input{width:20px;height:20px;accent-color:var(--or);flex:none;margin-top:1px}
+.plan small{display:block;color:var(--mut);font-size:13px}
+.tot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--soft)}
+.tot b{font-size:20px;font-variant-numeric:tabular-nums}
+.sec{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
+.xpb{display:block;height:6px;border-radius:9px;background:var(--soft);margin-top:4px;overflow:hidden;width:110px}
+.xpb s{display:block;height:100%;background:#6366f1}
+.lock{font-size:13px;color:var(--mut)}
+.cred{font-size:14px;display:grid;gap:8px;margin-top:10px}
+@media(max-width:600px){.og,.plan{grid-template-columns:minmax(0,1fr)}.ph img,.ph svg{height:190px}}
 </style>
 </head>
 <body>
@@ -131,68 +160,96 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let lang=store.get('oe.lang','pt');
 const t=s=>{if(typeof s!=='string')return s;const i=s.indexOf('||');return i<0?s:(lang==='en'?s.slice(i+2):s.slice(0,i)).trim()};
+const L2=(s,i)=>{const k=s.indexOf('||');return k<0?s:(i?s.slice(k+2):s.slice(0,k)).trim()};
 const R=n=>'R$ '+Math.round(n).toLocaleString(lang==='en'?'en-US':'pt-BR');
 const hm=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(Math.floor(m%60)).padStart(2,'0')}`;
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const L2=(s,i)=>{const k=s.indexOf('||');return k<0?s:(i?s.slice(k+2):s.slice(0,k)).trim()};
 const clamp=v=>Math.max(0,Math.min(100,v));
+let CRED={};
 
-/* ---------- dados ---------- */
+/* ---------- procedimentos, cursos, equipamentos ---------- */
 const PROCS=[
-{id:'prof',n:'Consulta e profilaxia||Check-up and cleaning',p:150,m:30,mat:{kit:1}},
-{id:'rest',n:'Restauração em resina||Composite filling',p:250,m:45,mat:{kit:1,anes:1,res:1}},
-{id:'endo',n:'Tratamento de canal||Root canal treatment',p:900,m:90,mat:{kit:1,anes:2},req:'rx'},
-{id:'drena',n:'Drenagem e abertura coronária||Drainage and pulp access',p:350,m:40,mat:{kit:1,anes:2}},
-{id:'exo',n:'Exodontia simples||Simple extraction',p:300,m:40,mat:{kit:1,anes:1}},
-{id:'exo3',n:'Extração de siso||Wisdom tooth removal',p:700,m:70,mat:{kit:1,anes:2},req:'rx'},
-{id:'rasp',n:'Raspagem e alisamento||Scaling and root planing',p:400,m:60,mat:{kit:1,anes:1},req:'us'},
-{id:'fluor',n:'Flúor / dessensibilizante||Fluoride / desensitiser',p:120,m:20,mat:{kit:1}},
-{id:'clar',n:'Clareamento||Whitening',p:800,m:60,mat:{kit:1,gel:1},req:'kitc'},
-{id:'coroa',n:'Coroa protética||Crown',p:1200,m:80,mat:{kit:1,anes:1},req:'lab'},
-{id:'alv',n:'Curativo alveolar||Socket dressing',p:150,m:20,mat:{kit:1}},
-{id:'bio',n:'Biópsia||Biopsy',p:350,m:40,mat:{kit:1,anes:1}}];
+{id:'prof',n:'Consulta e profilaxia||Check-up and cleaning',p:150,m:30,mat:{kit:1},req:[]},
+{id:'rest',n:'Restauração em resina||Composite filling',p:250,m:45,mat:{kit:1,anes:1,res:1},req:[]},
+{id:'fluor',n:'Flúor / dessensibilizante||Fluoride / desensitiser',p:120,m:20,mat:{kit:1},req:[]},
+{id:'exo',n:'Exodontia simples||Simple extraction',p:300,m:40,mat:{kit:1,anes:1},req:[]},
+{id:'alv',n:'Curativo alveolar||Socket dressing',p:150,m:20,mat:{kit:1},req:[]},
+{id:'drena',n:'Drenagem e abertura coronária||Drainage and pulp access',p:350,m:40,mat:{kit:1,anes:2},req:[]},
+{id:'reimp',n:'Reimplante e contenção flexível||Replantation and flexible splint',p:400,m:60,mat:{kit:1,anes:1},req:[]},
+{id:'orient',n:'Orientação e acompanhamento||Advice and follow-up',p:100,m:20,mat:{kit:1},req:[]},
+{id:'atb',n:'Prescrição de antibiótico||Antibiotic prescription',p:80,m:10,mat:{},req:[]},
+{id:'endo',n:'Tratamento de canal||Root canal treatment',p:900,m:90,mat:{kit:1,anes:2},req:['c_endo','rx']},
+{id:'rasp',n:'Raspagem e alisamento||Scaling and root planing',p:400,m:60,mat:{kit:1,anes:1},req:['c_perio','us']},
+{id:'exo3',n:'Extração de siso||Wisdom tooth removal',p:700,m:70,mat:{kit:1,anes:2},req:['c_cir','rx']},
+{id:'bio',n:'Biópsia||Biopsy',p:350,m:40,mat:{kit:1,anes:1},req:['c_cir']},
+{id:'clar',n:'Clareamento||Whitening',p:800,m:60,mat:{kit:1,gel:1},req:['c_est','kitc']},
+{id:'coroa',n:'Coroa protética||Crown',p:1200,m:80,mat:{kit:1,anes:1},req:['c_prot','lab']},
+{id:'impl',n:'Implante||Implant',p:3500,m:90,mat:{kit:1,anes:2},req:['c_impl','rx']}];
 const PI=Object.fromEntries(PROCS.map(p=>[p.id,p]));
-const CONDS=[
-{dx:'Cárie em dentina||Dentine caries',pr:'rest',w:5,c:['Tem um buraquinho no meu dente e a comida fica presa.||There is a little hole in my tooth and food gets stuck.','Meu dente está com uma mancha escura e dói com doce.||My tooth has a dark spot and hurts with sweets.'],f:['Cavidade escurecida na oclusal do 46||Dark cavity on the occlusal of 46','Dor leve só com doce, que passa logo||Mild pain only with sweets, passing quickly','Radiografia: lesão em dentina, longe da polpa||X-ray: dentine lesion, far from the pulp'],e:'Lesão cavitada em dentina sem envolvimento pulpar: remover o tecido cariado e restaurar.||Cavitated dentine lesion without pulp involvement: remove the caries and restore.'},
-{dx:'Pulpite reversível||Reversible pulpitis',pr:'rest',w:3,c:['Dói quando tomo água gelada, mas passa rápido.||It hurts with cold water, but it goes away fast.'],f:['Restauração antiga infiltrada no 25||Leaking old filling on 25','Dor ao frio que cessa em segundos||Cold pain that stops within seconds','Percussão negativa||Negative percussion'],e:'Dor provocada e curta: tirando a causa (troca da restauração), a polpa se recupera.||Provoked, short pain: once the cause is removed (new filling), the pulp recovers.'},
-{dx:'Pulpite irreversível sintomática||Symptomatic irreversible pulpitis',pr:'endo',w:3,c:['Uma dor latejante me acordou de madrugada.||A throbbing pain woke me up last night.'],f:['Cárie profunda no 36||Deep caries on 36','Dor ao frio que dura minutos||Cold pain lasting minutes','Dor espontânea, pior ao deitar||Spontaneous pain, worse lying down'],e:'Dor espontânea e prolongada indica polpa sem recuperação: tratamento de canal.||Spontaneous, lingering pain means the pulp will not recover: root canal treatment.'},
-{dx:'Abscesso periapical agudo||Acute periapical abscess',pr:'drena',w:2,c:['Meu rosto inchou e o dente parece mais alto.||My face is swollen and the tooth feels high.'],f:['Edema na região do 21||Swelling around 21','Dente escurecido, sem resposta ao frio||Darkened tooth, no response to cold','Dor forte à percussão||Severe pain on percussion'],e:'Urgência: drenar e abrir a câmara pulpar para aliviar a pressão; o canal vem depois.||Emergency: drain and open the pulp chamber to relieve pressure; the root canal comes later.'},
-{dx:'Gengivite||Gingivitis',pr:'prof',w:4,c:['Minha gengiva sangra quando escovo.||My gums bleed when I brush.'],f:['Gengiva vermelha e inchada||Red, swollen gums','Sondagem de 2 a 3 mm, sem perda de inserção||2 to 3 mm probing, no attachment loss','Biofilme e cálculo supragengival||Plaque and supragingival calculus'],e:'Sem perda de inserção é gengivite, reversível com profilaxia e orientação de higiene.||Without attachment loss it is gingivitis, reversible with cleaning and hygiene advice.'},
-{dx:'Periodontite||Periodontitis',pr:'rasp',w:3,c:['Meus dentes estão ficando moles.||My teeth are getting loose.'],f:['Bolsas de 5 a 6 mm||5 to 6 mm pockets','Perda óssea horizontal na radiografia||Horizontal bone loss on the X-ray','Sangramento à sondagem e mobilidade grau I||Bleeding on probing and grade I mobility'],e:'Perda de inserção e bolsas: terapia periodontal com raspagem e alisamento radicular.||Attachment loss and pockets: periodontal therapy with scaling and root planing.'},
-{dx:'Raiz residual sem condição de restauração||Non-restorable root',pr:'exo',w:2,c:['Esse dente quebrou faz tempo, só sobrou um pedaço.||This tooth broke long ago, only a piece is left.'],f:['Só a raiz do 14, abaixo da gengiva||Only the root of 14 remains, below the gum','Nenhuma estrutura de coroa para restaurar||No crown structure left to restore','Sem dor espontânea||No spontaneous pain'],e:'Sem estrutura para reabilitar, a indicação é a exodontia.||With nothing left to rebuild, the tooth is extracted.'},
-{dx:'Pericoronarite recorrente no siso||Recurrent pericoronitis on the wisdom tooth',pr:'exo3',w:2,c:['O siso vive inflamando e dói para abrir a boca.||My wisdom tooth keeps flaring up and it hurts to open my mouth.'],f:['Capuz gengival inflamado sobre o 38||Inflamed gum flap over 38','Siso semi-incluso, sem espaço para erupcionar||Partly erupted, no room to come in','Terceira crise neste ano||Third episode this year'],e:'Crises repetidas em siso semi-incluso: extração (após controlar a fase aguda).||Repeated episodes on a partly erupted wisdom tooth: removal (after the acute phase settles).'},
-{dx:'Hipersensibilidade dentinária||Dentine hypersensitivity',pr:'fluor',w:3,c:['Sinto choquinhos quando bebo gelado ou escovo.||I feel little shocks with cold drinks or brushing.'],f:['Recessão gengival com raiz exposta||Gum recession with exposed root','Dor aguda e curta ao jato de ar||Sharp, short pain with an air blast','Sem cárie nem fratura||No caries or fracture'],e:'Túbulos dentinários expostos: dessensibilizante ou verniz fluoretado e orientar escovação.||Exposed dentinal tubules: desensitiser or fluoride varnish and brushing advice.'},
-{dx:'Lesões de cárie ativas não cavitadas||Active non-cavitated caries',pr:'fluor',w:2,kid:1,c:['Meu filho tem umas manchas brancas nos dentes da frente.||My son has white spots on his front teeth.'],f:['Manchas brancas opacas e rugosas na cervical||Chalky, rough white spots at the gum line','Sem cavidade||No cavitation','Mamadeira com açúcar à noite||Sugary bottle at night'],e:'Lesões ativas sem cavidade se paralisam com flúor, dieta e higiene supervisionada.||Active lesions without cavitation arrest with fluoride, diet and supervised brushing.'},
-{dx:'Alteração de cor generalizada, dentes hígidos||Generalised discolouration, healthy teeth',pr:'clar',w:2,c:['Queria deixar meus dentes mais brancos para o meu casamento.||I would like whiter teeth for my wedding.'],f:['Dentes sem cárie nem restaurações||No caries or fillings','Escurecimento generalizado por café||Overall staining from coffee','Gengiva saudável||Healthy gums'],e:'Dentes saudáveis com escurecimento generalizado: clareamento.||Healthy teeth with overall darkening: whitening.'},
-{dx:'Dente com canal e grande destruição coronária||Root-filled tooth with major crown loss',pr:'coroa',w:2,c:['Fiz canal nesse dente e agora ele está quebrando.||I had a root canal on this tooth and now it is breaking.'],f:['Canal bem obturado no 46 na radiografia||Well-filled canal on 46 on the X-ray','Mais da metade da coroa perdida||More than half of the crown lost','Sem dor||No pain'],e:'Dente tratado e muito destruído precisa de coroa para não fraturar.||A root-filled, badly broken tooth needs a crown to avoid fracture.'},
-{dx:'Alveolite||Dry socket',pr:'alv',w:2,c:['Arranquei um dente há 3 dias e a dor só piora.||I had a tooth out 3 days ago and the pain keeps getting worse.'],f:['Alvéolo vazio, sem coágulo||Empty socket, no clot','Mau hálito||Bad breath','Sem febre||No fever'],e:'Tratamento local: irrigação suave, curativo no alvéolo e analgésico.||Local care: gentle irrigation, socket dressing and painkiller.'},
-{dx:'Saúde bucal sem doença ativa||Healthy mouth, no active disease',pr:'prof',w:3,c:['Vim fazer a revisão de rotina.||I came for my routine check-up.'],f:['Sem cárie ativa||No active caries','Gengiva saudável||Healthy gums','Pouco cálculo supragengival||A little supragingival calculus'],e:'Paciente saudável: consulta, profilaxia e reforço da prevenção.||Healthy patient: check-up, cleaning and prevention advice.'},
-{dx:'Lesão potencialmente maligna (leucoplasia)||Potentially malignant lesion (leukoplakia)',pr:'bio',w:1,c:['Apareceu uma mancha branca na lateral da língua que não sai.||A white patch on the side of my tongue will not go away.'],f:['Placa branca que não sai ao raspar||White plaque that does not rub off','Fumante há 20 anos||Smoker for 20 years','Presente há mais de um mês||Present for over a month'],e:'Placa branca não removível em fumante: biópsia para descartar displasia ou câncer.||A non-removable white patch in a smoker: biopsy to rule out dysplasia or cancer.'}];
-const EQUIP={rx:{n:'Raio-X digital||Digital X-ray',p:4000,d:'Libera tratamento de canal e extração de siso||Unlocks root canals and wisdom tooth removal'},us:{n:'Ultrassom periodontal||Ultrasonic scaler',p:2500,d:'Libera raspagem e alisamento||Unlocks scaling and root planing'},kitc:{n:'Kit de clareamento||Whitening kit',p:1500,d:'Libera clareamento (precisa de gel)||Unlocks whitening (needs gel)'},lab:{n:'Contrato com laboratório||Dental lab contract',p:3000,d:'Libera coroas protéticas||Unlocks crowns'},chair2:{n:'Segunda cadeira||Second chair',p:8000,d:'Atenda dois pacientes ao mesmo tempo||Treat two patients at once'}};
+const COURSES={endo:{n:'Endodontia||Endodontics',p:2500,lv:1,u:'endo'},perio:{n:'Periodontia||Periodontics',p:1800,lv:1,u:'rasp'},est:{n:'Estética e clareamento||Aesthetics and whitening',p:1500,lv:1,u:'clar'},cir:{n:'Cirurgia oral||Oral surgery',p:2200,lv:2,u:'exo3,bio'},prot:{n:'Prótese||Prosthodontics',p:2500,lv:2,u:'coroa'},impl:{n:'Implantodontia||Implant dentistry',p:6000,lv:4,u:'impl'}};
+const EQUIP={rx:{n:'Raio-X digital||Digital X-ray',p:4000,d:'Radiografias no exame; necessário para canal, siso e implante||X-rays in the exam; needed for root canals, wisdom teeth and implants'},us:{n:'Ultrassom periodontal||Ultrasonic scaler',p:2500,d:'Necessário para raspagem||Needed for scaling'},kitc:{n:'Kit de clareamento||Whitening kit',p:1500,d:'Necessário para clareamento (usa gel)||Needed for whitening (uses gel)'},lab:{n:'Contrato com laboratório||Dental lab contract',p:3000,d:'Necessário para coroas||Needed for crowns'},chair2:{n:'Segunda cadeira||Second chair',p:8000,d:'Atenda dois pacientes ao mesmo tempo||Treat two patients at once'}};
 const MATS={kit:{n:'Kit descartável||Disposable kit',q:10,p:60},anes:{n:'Anestésico (tubetes)||Anaesthetic (cartridges)',q:20,p:90},res:{n:'Resina composta||Composite resin',q:10,p:200},gel:{n:'Gel clareador||Whitening gel',q:5,p:250}};
 const STAFF={rec:{n:'Recepcionista||Receptionist',s:120,d:'Pacientes esperam 50% mais e chegam 15% mais||Patients wait 50% longer and 15% more arrive'},asb:{n:'Auxiliar (ASB)||Dental assistant',s:150,d:'Procedimentos 30% mais rápidos||Procedures 30% faster'}};
 const ADS=[{id:'fly',n:'Panfletos no bairro||Neighbourhood flyers',p:300,b:.3,d:3},{id:'soc',n:'Anúncio em redes sociais||Social media ads',p:800,b:.7,d:5},{id:'emp',n:'Convênio com empresa||Company partnership',p:2000,b:1,d:7}];
 const RENT=350;
+
+/* ---------- casos ---------- */
+const C=(k,d,o)=>Object.assign({k,d},o);
+const CONDS=[
+C('carie',1,{ph:'carie_photo',rx:'carie_rx',teeth:[36,46,37,47],pr:['rest'],w:5,dx:'Cárie em dentina||Dentine caries',c:['Tem um buraquinho no meu dente e a comida fica presa.||There is a little hole in my tooth and food gets stuck.','Meu dente está com uma mancha escura e dói com doce.||My tooth has a dark spot and hurts with sweets.'],f:['Cavidade escurecida na oclusal do {T}||Dark cavity on the occlusal of {T}','Dor leve com doce, que passa logo||Mild pain with sweets that passes quickly'],fr:['Radiolucidez em dentina, sem atingir a polpa||Radiolucency in dentine, not reaching the pulp'],e:'Lesão cavitada em dentina sem envolvimento pulpar: remover o tecido cariado e restaurar.||Cavitated dentine lesion without pulp involvement: remove the caries and restore.'}),
+C('gengivite',1,{ph:'gengivite_photo',teeth:[0],pr:['prof'],w:4,dx:'Gengivite||Gingivitis',c:['Minha gengiva sangra quando escovo.||My gums bleed when I brush.'],f:['Gengiva vermelha e inchada||Red, swollen gums','Sondagem de 2 a 3 mm, sem perda de inserção||2 to 3 mm probing, no attachment loss','Biofilme e cálculo supragengival||Plaque and supragingival calculus'],e:'Sem perda de inserção é gengivite, reversível com profilaxia e orientação de higiene.||Without attachment loss it is gingivitis, reversible with cleaning and hygiene advice.'}),
+C('saudavel',1,{ph:'saudavel_photo',teeth:[0],pr:['prof'],w:3,dx:'Saúde bucal sem doença ativa||Healthy mouth, no active disease',c:['Vim fazer a revisão de rotina.||I came for my routine check-up.'],f:['Sem cárie ativa||No active caries','Gengiva rosada e firme||Pink, firm gums','Pouco cálculo supragengival||A little supragingival calculus'],e:'Paciente saudável: consulta, profilaxia e reforço da prevenção. Não há o que restaurar.||Healthy patient: check-up, cleaning and prevention advice. Nothing to restore.'}),
+C('hipersens',1,{ph:'hipersens_photo',teeth:[11,21],pr:['fluor'],w:3,dx:'Hipersensibilidade dentinária||Dentine hypersensitivity',c:['Sinto choquinhos quando bebo gelado ou escovo.||I feel little shocks with cold drinks or brushing.'],f:['Recessão gengival com raiz exposta no {T}||Gum recession with exposed root on {T}','Dor aguda e curta ao jato de ar||Sharp, short pain with an air blast','Sem cárie nem fratura||No caries or fracture'],e:'Túbulos dentinários expostos: dessensibilizante ou verniz fluoretado e orientar a escovação.||Exposed dentinal tubules: desensitiser or fluoride varnish and brushing advice.'}),
+C('manchabranca',1,{ph:null,teeth:[51,61],kid:1,pr:['fluor'],w:2,dx:'Lesões de cárie ativas não cavitadas||Active non-cavitated caries',c:['Meu filho tem umas manchas brancas nos dentes da frente.||My son has white spots on his front teeth.'],f:['Manchas brancas opacas e rugosas na cervical do {T}||Chalky, rough white spots at the neck of {T}','Sem cavidade||No cavitation','Mamadeira com açúcar à noite||Sugary bottle at night'],e:'Lesões ativas sem cavidade se paralisam com flúor, dieta e escovação supervisionada.||Active lesions without cavitation arrest with fluoride, diet and supervised brushing.'}),
+C('alveolite',1,{ph:null,teeth:[38,48,36,46],pr:['alv'],w:2,dx:'Alveolite||Dry socket',c:['Arranquei um dente há 3 dias e a dor só piora.||I had a tooth out 3 days ago and the pain keeps getting worse.'],f:['Alvéolo do {T} vazio, sem coágulo||Empty socket at {T}, no clot','Mau hálito e dor que irradia para o ouvido||Bad breath and pain spreading to the ear','Sem febre||No fever'],e:'Tratamento local: irrigação suave, curativo no alvéolo e analgésico. Antibiótico não é rotina.||Local care: gentle irrigation, socket dressing and painkiller. Antibiotics are not routine.'}),
+C('raiz',2,{ph:'raiz_photo',teeth:[11,12],pr:['exo'],w:2,dx:'Raiz residual sem condição de restauração||Non-restorable retained root',c:['Esse dente quebrou faz tempo, só sobrou um pedaço.||This tooth broke long ago, only a piece is left.'],f:['Só a raiz do {T}, no nível da gengiva||Only the root of {T} left, at gum level','Nenhuma estrutura de coroa para restaurar||No crown structure left to restore'],fr:['Raiz curta, sem condição de retentor||Short root, no use as an abutment'],e:'Sem estrutura para reabilitar, a indicação é a exodontia.||With nothing left to rebuild, the tooth is extracted.'}),
+C('pulprev',2,{ph:'carie_photo',rx:'carie_rx',teeth:[36,46],pr:['rest'],w:3,dx:'Pulpite reversível||Reversible pulpitis',c:['Dói quando tomo água gelada, mas passa rápido.||It hurts with cold water, but it goes away fast.'],f:['Restauração antiga infiltrada no {T}||Leaking old filling on {T}','Dor ao frio que cessa em segundos||Cold pain that stops within seconds','Percussão negativa||Negative percussion'],fr:['Cárie sob a restauração, distante da polpa||Caries under the filling, away from the pulp'],e:'Dor provocada e curta: trocando a restauração, a polpa se recupera.||Provoked, short pain: once the filling is replaced, the pulp recovers.'}),
+C('pulpirr',2,{ph:'carie_photo',rx:null,teeth:[36,46],pr:['endo'],w:3,dx:'Pulpite irreversível sintomática||Symptomatic irreversible pulpitis',c:['Uma dor latejante me acordou de madrugada.||A throbbing pain woke me up last night.'],f:['Cárie profunda no {T}||Deep caries on {T}','Dor ao frio que dura minutos||Cold pain lasting minutes','Dor espontânea, pior ao deitar||Spontaneous pain, worse lying down'],fr:['Lesão de cárie atingindo a câmara pulpar||Caries reaching the pulp chamber'],e:'Dor espontânea e prolongada indica polpa sem recuperação: tratamento de canal.||Spontaneous, lingering pain means the pulp will not recover: root canal treatment.'}),
+C('perio',2,{ph:'perio_photo',rx:'perio_rx',teeth:[0],pr:['rasp'],w:3,dx:'Periodontite||Periodontitis',c:['Meus dentes estão ficando moles.||My teeth are getting loose.'],f:['Bolsas de 5 a 6 mm||5 to 6 mm pockets','Sangramento à sondagem e mobilidade grau I||Bleeding on probing and grade I mobility','Cálculo subgengival||Subgingival calculus'],fr:['Perda óssea horizontal até o terço médio das raízes||Horizontal bone loss to the middle third of the roots'],e:'Perda de inserção e bolsas: terapia periodontal com raspagem e alisamento radicular.||Attachment loss and pockets: periodontal therapy with scaling and root planing.'}),
+C('mancha',2,{ph:null,teeth:[0],pr:['prof','clar'],w:2,dx:'Alteração de cor generalizada, dentes hígidos||Generalised discolouration, healthy teeth',c:['Queria deixar meus dentes mais brancos para o meu casamento.||I would like whiter teeth for my wedding.'],f:['Dentes sem cárie nem restaurações||No caries or fillings','Amarelamento generalizado que não sai com polimento||Overall yellowing that does not polish off','Gengiva saudável||Healthy gums'],e:'Dentes saudáveis com escurecimento generalizado: profilaxia primeiro (remove manchas extrínsecas e biofilme) e depois clareamento. O orçamento tem os dois.||Healthy teeth with overall darkening: cleaning first (removes extrinsic stain and plaque), then whitening. The plan includes both.'}),
+C('fratura',2,{ph:'fratura_photo',teeth:[11],pr:['rest'],w:2,dx:'Fratura de esmalte e dentina sem exposição pulpar||Enamel-dentine fracture without pulp exposure',c:['Caí de bicicleta e quebrei um pedaço do dente da frente.||I fell off my bike and chipped my front tooth.'],f:['Fragmento perdido no ângulo incisal do {T}||Missing fragment at the incisal angle of {T}','Sem exposição pulpar||No pulp exposure','Responde normalmente ao frio||Normal response to cold'],fr:['Sem fratura radicular||No root fracture'],e:'Fratura não complicada: restauração em resina (ou colagem do fragmento) e acompanhar a vitalidade.||Uncomplicated fracture: composite restoration (or reattach the fragment) and monitor vitality.'}),
+C('coroa',2,{ph:null,rx:'endo_rx',teeth:[36,46],pr:['coroa'],w:2,dx:'Dente com canal e grande destruição coronária||Root-filled tooth with major crown loss',c:['Fiz canal nesse dente e agora ele está quebrando.||I had a root canal on this tooth and now it is breaking.'],f:['Mais da metade da coroa do {T} perdida||More than half of the crown of {T} lost','Sem dor||No pain'],fr:['Canal bem obturado, sem lesão no ápice||Well-filled canal, no lesion at the apex'],e:'Dente tratado e muito destruído precisa de coroa para não fraturar.||A root-filled, badly broken tooth needs a crown to avoid fracture.'}),
+C('abscesso',3,{ph:null,rx:'periapical_rx',teeth:[14,15,24,25],pr:['drena','endo'],w:2,dx:'Abscesso periapical agudo||Acute periapical abscess',c:['A gengiva inchou e o dente parece mais alto.||My gum is swollen and the tooth feels high.'],f:['Edema na gengiva acima do {T}||Swelling on the gum above {T}','Dente escurecido, sem resposta ao frio||Darkened tooth, no response to cold','Dor forte à percussão||Severe pain on percussion'],fr:['Área radiolúcida no ápice do {T}||Radiolucent area at the apex of {T}'],e:'Urgência: drenar e abrir a câmara pulpar; depois, tratamento de canal. O orçamento precisa ter os dois. Sem febre nem disseminação, antibiótico não é indicado.||Emergency: drain and open the pulp chamber; then root canal treatment. The plan needs both. Without fever or spread, antibiotics are not indicated.'}),
+C('periapical',3,{ph:'abscesso_photo',rx:'pulpite_rx',teeth:[36,46],pr:['endo'],w:2,dx:'Necrose pulpar com abscesso apical crônico (fístula)||Pulp necrosis with chronic apical abscess (sinus tract)',c:['Apareceu uma bolinha na gengiva que às vezes solta um gosto ruim.||A little bump appeared on my gum and sometimes leaks a bad taste.'],f:['Fístula na gengiva vestibular perto do {T}||Sinus tract on the buccal gum near {T}','Cárie extensa no {T}, sem resposta ao frio||Extensive caries on {T}, no response to cold','Sem dor nem inchaço no rosto||No pain or facial swelling'],fr:['Lesão radiolúcida no ápice do {T}||Radiolucent lesion at the apex of {T}'],e:'Fístula em dente necrosado é abscesso apical crônico: o tratamento é o canal, e a fístula fecha sozinha depois. Antibiótico não é indicado.||A sinus tract on a necrotic tooth is a chronic apical abscess: treat with a root canal and the tract heals afterwards. Antibiotics are not indicated.'}),
+C('avulsao',2,{ph:null,teeth:[11,21],ag:[8,13],pr:['reimp'],w:2,dx:'Avulsão de dente permanente||Avulsion of a permanent tooth',c:['Caí na escola e o dente da frente saiu inteiro. Minha mãe guardou no leite.||I fell at school and my front tooth came out whole. My mum kept it in milk.'],f:['Alvéolo do {T} vazio, com coágulo recente||Empty socket at {T} with a fresh clot','Dente guardado em leite há 40 minutos||Tooth kept in milk for 40 minutes','Raiz íntegra||Intact root'],fr:['Alvéolo íntegro, sem fratura óssea||Intact socket, no bone fracture'],e:'Avulsão de permanente: reimplantar o quanto antes e manter contenção flexível por 2 semanas (IADT 2020). Leite é um bom meio de transporte.||Permanent avulsion: replant as soon as possible and keep a flexible splint for 2 weeks (IADT 2020). Milk is a good storage medium.'}),
+C('avuldec',2,{ph:null,teeth:[51,61],kid:1,pr:['orient'],w:2,dx:'Avulsão de dente decíduo||Avulsion of a primary tooth',c:['Caí brincando e o dentinho da frente saiu.||I fell while playing and my front baby tooth came out.'],f:['Alvéolo do {T} vazio||Empty socket at {T}','Dente trazido num guardanapo||Tooth brought in a napkin','Sem outras lesões||No other injuries'],fr:['Germe do permanente em posição, sem lesão||Permanent tooth germ in place, undamaged'],e:'Decíduo avulsionado NÃO se reimplanta, pelo risco de lesar o germe do permanente: orientar a família e acompanhar (IADT 2020).||An avulsed primary tooth is NOT replanted, to protect the permanent germ: advise the family and follow up (IADT 2020).'}),
+C('celulite',3,{ph:null,rx:'periapical_rx',teeth:[36,46],pr:['drena','endo','atb'],w:2,dx:'Abscesso apical agudo com disseminação (celulite)||Acute apical abscess with spreading infection (cellulitis)',c:['Meu rosto inchou muito, estou com febre e mal consigo abrir a boca.||My face is very swollen, I have a fever and can barely open my mouth.'],f:['Edema difuso a partir da região do {T}, chegando à face||Diffuse swelling from the {T} area spreading to the face','Febre de 38,5 °C e trismo||38.5 °C fever and trismus','Dente {T} necrosado, com dor à percussão||Necrotic {T}, tender to percussion'],fr:['Lesão radiolúcida no ápice do {T}||Radiolucent lesion at the apex of {T}'],e:'Com disseminação (febre, celulite, trismo), além de drenar e abrir o canal prescreve-se antibiótico, por exemplo amoxicilina 500 mg de 8 em 8 h por 3 a 7 dias. Sem esses sinais, antibiótico não é indicado.||With spread (fever, cellulitis, trismus), besides draining and opening the canal, an antibiotic is prescribed, e.g. amoxicillin 500 mg every 8 h for 3 to 7 days. Without these signs, antibiotics are not indicated.'}),
+C('siso',3,{ph:'siso_photo',rx:'siso_rx',teeth:[48],pr:['exo3'],w:2,dx:'Siso semi-incluso com pericoronarite recorrente||Partly erupted wisdom tooth with recurrent pericoronitis',c:['O siso vive inflamando e dói para abrir a boca.||My wisdom tooth keeps flaring up and it hurts to open my mouth.'],f:['Capuz gengival inflamado sobre o {T}||Inflamed gum flap over {T}','Terceira crise neste ano||Third episode this year'],fr:['Siso mesioangulado, sem espaço para erupcionar||Mesioangular wisdom tooth with no room to erupt'],e:'Crises repetidas em siso sem espaço: extração após controlar a fase aguda.||Repeated episodes on a wisdom tooth with no room: removal once the acute phase settles.'}),
+C('leuco',3,{ph:'leuco_photo',teeth:[0],pr:['bio'],w:1,dx:'Lesão potencialmente maligna (leucoplasia)||Potentially malignant lesion (leukoplakia)',c:['Apareceu uma mancha branca na boca que não sai.||A white patch appeared in my mouth and will not go away.'],f:['Placa branca que não sai ao raspar||White plaque that does not rub off','Fumante há 20 anos||Smoker for 20 years','Presente há mais de um mês||Present for over a month'],e:'Placa branca não removível em fumante: biópsia para descartar displasia ou câncer.||A non-removable white patch in a smoker: biopsy to rule out dysplasia or cancer.'}),
+C('ausencia',3,{ph:'ausencia_photo',rx:null,teeth:[26],pr:['impl'],w:1,dx:'Ausência dentária unitária||Single missing tooth',c:['Perdi esse dente há um ano e queria repor sem desgastar os vizinhos.||I lost this tooth a year ago and want to replace it without grinding the neighbours.'],f:['Espaço do {T} sem dente||Gap where {T} was','Dentes vizinhos hígidos||Healthy neighbouring teeth'],fr:['Altura e espessura óssea adequadas||Adequate bone height and width'],e:'Espaço unitário com osso adequado e vizinhos hígidos: implante.||Single gap with enough bone and healthy neighbours: implant.'})];
+const CK=Object.fromEntries(CONDS.map((c,i)=>[c.k,i]));
 const NAMES=['Ana','Bruno','Carla','Diego','Eduarda','Felipe','Gabriela','Heitor','Isabela','João','Karina','Lucas','Mariana','Nicolas','Olívia','Paulo','Rafaela','Samuel','Tatiane','Vinícius','Yasmin','Caio','Lívia','Renato','Sônia','Marcos'];
 const KIDS=['Miguel','Théo','Davi','Arthur','Bento'];
 const SKIN=['#f1c7a5','#d9a27b','#b07650','#7c4f32','#e8b896'],SHIRT=['#3b82f6','#e2508a','#8b5cf6','#ef4444','#10b981','#f59e0b','#0ea5e9'],HAIR=['#2b1d14','#5a3a22','#111','#a0522d','#d4b26a'];
 
 /* ---------- estado ---------- */
+const need=l=>30*(l-1)*l;
+const lvlOf=xp=>{let l=1;while(xp>=need(l+1))l++;return l};
+const maxD=l=>l>=4?3:l>=2?2:1;
 const newToday=f=>({rev:0,spend:0,seen:0,ok:0,lost:0,f0:f});
-const fresh=()=>({day:1,min:480,open:false,cash:12000,fame:20,stock:{kit:15,anes:20,res:8,gel:0},own:{},staff:{},prices:Object.fromEntries(PROCS.map(p=>[p.id,p.p])),ads:[],wait:[],chairs:[null,null],log:[],today:newToday(20),week:0,hist:[],uid:0});
-let S=store.get('oe.sim',null),mode=null,speed=1,modal=null,tab='clinica',P={n:0,hit:0},toastT=null;
+const fresh=()=>({day:1,min:480,open:false,cash:12000,fame:20,xp:0,stock:{kit:15,anes:20,res:8,gel:0},own:{},courses:{},staff:{},prices:Object.fromEntries(PROCS.map(p=>[p.id,p.p])),ads:[],wait:[],chairs:[null,null],log:[],today:newToday(20),week:0,hist:[],uid:0});
+let S=store.get('oe.sim2',null),mode=null,speed=1,modal=null,tab='clinica',P=store.get('oe.simp',{xp:0,n:0,perf:0}),toastT=null;
+if(S&&!S.courses)S=null;
+const G=()=>mode==='practice'?P:S;
+const lvl=()=>lvlOf(G()?G().xp:0);
 const nCh=()=>S.own.chair2?2:1;
-const save=()=>{if(mode==='clinic')store.set('oe.sim',S)};
+const save=()=>{if(mode==='clinic'&&S)store.set('oe.sim2',S);store.set('oe.simp',P)};
 const log=s=>{S.log.unshift([S.min,s]);S.log.length=Math.min(S.log.length,40)};
+const has=r=>mode==='practice'||(r.startsWith('c_')?!!S.courses[r.slice(2)]:!!S.own[r]);
+const reqName=r=>r.startsWith('c_')?t('Curso de ||Course: ')+t(COURSES[r.slice(2)].n):t(EQUIP[r].n);
+const avail=id=>PI[id].req.every(has);
 const priceIdx=()=>PROCS.reduce((a,p)=>a+S.prices[p.id]/p.p,0)/PROCS.length;
 const adMult=()=>1+S.ads.reduce((a,x)=>a+x.b,0);
 const lambda=()=>(0.6+S.fame/40)*adMult()*Math.pow(1/priceIdx(),1.5)*(S.staff.rec?1.15:1);
 const goal=()=>5000+1000*Math.floor((S.day-1)/7);
-const newPatient=()=>{let ci;const tot=CONDS.reduce((a,c)=>a+c.w,0);let r=Math.random()*tot;for(ci=0;ci<CONDS.length;ci++){r-=CONDS[ci].w;if(r<=0)break}ci=Math.min(ci,CONDS.length-1);
- const kid=!!CONDS[ci].kid,pm=(kid?70:90)*(S&&S.staff.rec?1.5:1);
- return {id:S?++S.uid:Math.random(),name:kid?rnd(KIDS):rnd(NAMES),age:kid?3+Math.floor(Math.random()*4):18+Math.floor(Math.random()*55),kid,ci,cv:Math.floor(Math.random()*CONDS[ci].c.length),skin:rnd(SKIN),shirt:rnd(SHIRT),hair:rnd(HAIR),pat:pm,pmax:pm}};
+const pickCond=(l,only)=>{const pool=CONDS.map((c,i)=>i).filter(i=>CONDS[i].d<=maxD(l)&&(!only||only.includes(CONDS[i].k)));const tot=pool.reduce((a,i)=>a+CONDS[i].w,0);let r=Math.random()*tot;for(const i of pool){r-=CONDS[i].w;if(r<=0)return i}return pool[pool.length-1]};
+const newPatient=()=>{const l=lvl(),ci=pickCond(l),c=CONDS[ci],kid=!!c.kid,probs=[{ci,tooth:rnd(c.teeth)}];
+ if(!kid&&l>=2&&Math.random()<.35&&!['saudavel','gengivite','perio','mancha'].includes(c.k)){const sk=Math.random()<.5?'carie':'gengivite',si=CK[sk];const tt=CONDS[si].teeth.filter(x=>x!==probs[0].tooth);probs.push({ci:si,tooth:rnd(tt)})}
+ const young=kid||!!c.ag,pm=(kid?70:90)*(S&&mode==='clinic'&&S.staff.rec?1.5:1);
+ return {young,id:mode==='clinic'&&S?++S.uid:Math.floor(Math.random()*1e9),name:kid||c.ag?rnd(KIDS):rnd(NAMES),age:c.ag?c.ag[0]+Math.floor(Math.random()*(c.ag[1]-c.ag[0]+1)):kid?3+Math.floor(Math.random()*4):18+Math.floor(Math.random()*55),kid,probs,cv:Math.floor(Math.random()*c.c.length),skin:rnd(SKIN),shirt:rnd(SHIRT),hair:rnd(HAIR),pat:pm,pmax:pm}};
 
+/* ---------- cena ---------- */
 /* ---------- cena ---------- */
 const person=(p,x,y,sc)=>{const s=sc||1,k=p.kid?.75:1,z=s*k,f=p.pat/p.pmax,col=f>.5?'#22c55e':f>.25?'#f59e0b':'#ef4444';
  return `<g class="p" data-pt="${p.id}" transform="translate(${x} ${y}) scale(${z})"><rect x="-16" y="-2" width="32" height="12" rx="5" fill="#334155"/><rect x="-14" y="8" width="10" height="34" rx="4" fill="#334155"/><rect x="4" y="8" width="10" height="34" rx="4" fill="#334155"/><rect x="-18" y="-50" width="36" height="52" rx="14" fill="${p.shirt}"/><circle cx="0" cy="-64" r="14" fill="${p.skin}"/><path d="M-14 -66a14 14 0 0 1 28 0c-6-5-20-6-28 0z" fill="${p.hair}"/><rect x="-18" y="-96" width="36" height="7" rx="3.5" fill="#e5e7eb"/><rect x="-18" y="-96" width="${36*f}" height="7" rx="3.5" fill="${col}"/></g>`};
@@ -226,55 +283,122 @@ const scene=()=>{const n=S?nCh():1,mn=S?S.min:480,ang=a=>a*Math.PI/180,hA=ang(((
   else if(S&&S.open)s+=staffFig(x0+40,'#fff','#14b8a6',0)}
  return s};
 
+
+
+/* ---------- imagens ---------- */
+const fallback=(k,rx)=>`<svg viewBox="0 0 320 210" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${rx?'Radiografia ilustrativa||Illustrative X-ray':'Ilustração||Illustration'}"><rect width="320" height="210" fill="${rx?'#1f2937':'#fbe3e8'}"/>${rx?'<rect x="40" y="20" width="240" height="170" rx="10" fill="#374151"/>':''}<g transform="translate(160 100) scale(2.6)"><path d="M-14-16C-22-16-24-4-20 6C-17 14-15 24-10 24C-6 24-6 12 0 12C6 12 6 24 10 24C15 24 17 14 20 6C24-4 22-16 14-16C8-16 6-12 0-12C-6-12-8-16-14-16Z" fill="${rx?'#d1d5db':'#fffdf6'}" stroke="${rx?'#9ca3af':'#d9a184'}" stroke-width="1.5"/>${k==='carie'||k==='pulpirr'||k==='pulprev'?`<circle cx="4" cy="-8" r="${k==='pulpirr'?6:4}" fill="${rx?'#4b5563':'#6b3f1d'}"/>`:''}${k==='periapical'||k==='abscesso'?'<circle cx="-10" cy="25" r="6" fill="#4b5563"/>':''}</g></svg>`;
+const fig=(key,ck,rx)=>{const c=key&&CRED[key];
+ if(c)return `<figure><img src="img/${esc(c.file)}" alt="${esc(c.shows||'')}" loading="lazy"><figcaption>${rx?t('Radiografia||X-ray'):t('Foto||Photo')}: <a href="${esc(c.page)}" target="_blank" rel="noopener">${esc(c.author)}</a>, ${esc(c.license)}, Wikimedia Commons</figcaption></figure>`;
+ return `<figure>${fallback(ck,rx)}<figcaption>${rx?t('Radiografia ilustrativa||Illustrative X-ray'):t('Ilustração||Illustration')}</figcaption></figure>`};
+
 /* ---------- interface ---------- */
-const TABS=[['clinica','Consultório||Practice'],['precos','Preços||Prices'],['marketing','Marketing||Marketing'],['loja','Loja||Shop'],['equipe','Equipe||Staff'],['relatorios','Relatórios||Reports']];
-const hud=()=>{const h=$('#hud');if(mode==='practice'){h.innerHTML=`<div class="s"><span>${t('Casos||Cases')}</span><b>${P.n}</b></div><div class="s"><span>${t('Acertos||Correct')}</span><b>${P.hit}</b></div><div class="s"><span>${t('Aproveitamento||Score')}</span><b>${P.n?Math.round(P.hit/(P.n*2)*100):0}%</b></div><div class="sp"><button class="btn" data-act="menu">${t('Menu||Menu')}</button></div>`;return}
- if(!S){h.innerHTML='';return}
- h.innerHTML=`<div class="s"><span>${t('Dia||Day')}</span><b>${S.day}</b></div><div class="s"><span>${t('Hora||Time')}</span><b>${S.open?hm(S.min):'--:--'}</b></div><div class="s"><span>${t('Caixa||Cash')}</span><b style="color:${S.cash<0?'var(--bad)':'inherit'}">${R(S.cash)}</b></div><div class="s"><span>${t('Fama||Fame')} ${Math.round(S.fame)}</span><i class="fame"><s style="width:${S.fame}%"></s></i></div>
- <div class="sp"><div class="seg" role="group" aria-label="${t('Velocidade||Speed')}">${[0,1,2,3].map(v=>`<button data-speed="${v}" aria-pressed="${speed===v}">${v?v+'x':'II'}</button>`).join('')}</div><button class="btn" data-act="menu">${t('Menu||Menu')}</button></div>`};
+const TABS=[['clinica','Consultório||Practice'],['precos','Preços||Prices'],['marketing','Marketing||Marketing'],['loja','Loja||Shop'],['cursos','Cursos||Courses'],['equipe','Equipe||Staff'],['relatorios','Relatórios||Reports']];
+const lvBox=()=>{const g=G(),l=lvl(),a=need(l),b=need(l+1),f=(g.xp-a)/(b-a);return `<div class="s"><span>${t('Nível||Level')} ${l}</span><b>${g.xp} XP</b><i class="xpb"><s style="width:${Math.round(f*100)}%"></s></i></div>`};
+const hud=()=>{const h=$('#hud');
+ if(mode==='practice'){h.innerHTML=`${lvBox()}<div class="s"><span>${t('Casos||Cases')}</span><b>${P.n}</b></div><div class="s"><span>${t('Perfeitos||Perfect')}</span><b>${P.perf}</b></div><div class="sp"><button class="btn" data-act="menu">${t('Menu||Menu')}</button></div>`;return}
+ if(!S||!mode){h.innerHTML='';return}
+ h.innerHTML=`${lvBox()}<div class="s"><span>${t('Dia||Day')}</span><b>${S.day}</b></div><div class="s"><span>${t('Hora||Time')}</span><b>${S.open?hm(S.min):'--:--'}</b></div><div class="s"><span>${t('Caixa||Cash')}</span><b style="color:${S.cash<0?'var(--bad)':'inherit'}">${R(S.cash)}</b></div><div class="s"><span>${t('Fama||Fame')} ${Math.round(S.fame)}</span><i class="fame"><s style="width:${S.fame}%"></s></i></div>
+ <div class="sp"><div class="seg" role="group" aria-label="${t('Velocidade||Speed')}">${[0,1,2,3].map(v=>`<button data-speed="${v}" aria-pressed="${speed===v}" aria-label="${v?v+'x':t('Pausar||Pause')}">${v?v+'x':'II'}</button>`).join('')}</div><button class="btn" data-act="menu">${t('Menu||Menu')}</button></div>`};
 const wl=()=>{const el=$('#wl');
- if(mode==='practice'){el.innerHTML=`<div class="row"><p class="muted">${t('Modo prática: sem dinheiro, só diagnóstico e conduta.||Practice mode: no money, just diagnosis and treatment.')}</p><button class="btn pri" data-act="next">${t('Chamar próximo paciente||Call next patient')}</button></div>`;return}
- if(!S){el.innerHTML='';return}
- el.innerHTML=`<h3>${t('Sala de espera||Waiting room')} (${S.wait.length}/5)</h3>${S.wait.length?`<div class="pl">${S.wait.map(p=>{const f=p.pat/p.pmax;return `<button data-pt="${p.id}">${esc(p.name)}, ${p.age}<small>${t('Toque para atender||Tap to treat')}</small><i class="pb"><s style="width:${f*100}%;background:${f>.5?'#22c55e':f>.25?'#f59e0b':'#ef4444'}"></s></i></button>`}).join('')}</div>`:`<p class="muted">${S.open?t('Ninguém esperando. Os pacientes chegam ao longo do dia.||Nobody waiting. Patients arrive during the day.'):t('A clínica está fechada.||The clinic is closed.')}</p>`}`};
+ if(mode==='practice'){el.innerHTML=`<div class="row"><p class="muted">${t('Modo prática: sem dinheiro, todos os procedimentos liberados.||Practice mode: no money, every procedure available.')}</p><button class="btn pri" data-act="next">${t('Chamar próximo paciente||Call next patient')}</button></div>`;return}
+ if(!S||!mode){el.innerHTML='';return}
+ el.innerHTML=`<h3>${t('Sala de espera||Waiting room')} (${S.wait.length}/5)</h3>${S.wait.length?`<div class="pl">${S.wait.map(p=>{const f=p.pat/p.pmax;return `<button data-pt="${p.id}">${esc(p.name)}, ${p.age}<small>${t('Toque para atender||Tap to treat')}${p.probs.length>1?' · '+t('2 queixas||2 problems'):''}</small><i class="pb"><s style="width:${f*100}%;background:${f>.5?'#22c55e':f>.25?'#f59e0b':'#ef4444'}"></s></i></button>`}).join('')}</div>`:`<p class="muted">${S.open?t('Ninguém esperando. Os pacientes chegam ao longo do dia.||Nobody waiting. Patients arrive during the day.'):t('A clínica está fechada.||The clinic is closed.')}</p>`}`};
+const item=(name,sub,btn)=>`<div class="item"><div>${name}${sub?`<small>${sub}</small>`:''}</div>${btn}</div>`;
 const pane=()=>{const el=$('#pane'),tb=$('#tabs');
- if(mode==='practice'){tb.innerHTML=`<button aria-selected="true">${t('Prática||Practice')}</button>`;el.innerHTML=`<h2>${t('Casos clínicos||Clinical cases')}</h2><p class="muted">${t('Cada paciente traz uma queixa e o exame clínico. Escolha o diagnóstico e o procedimento: o laudo explica a resposta.||Each patient brings a complaint and the clinical exam. Pick the diagnosis and the treatment: the report explains the answer.')}</p><p>${t('Diagnósticos certos||Correct diagnoses')}: <b>${P.dx||0}</b> · ${t('Condutas certas||Correct treatments')}: <b>${P.pr||0}</b></p><button class="btn pri" data-act="next">${t('Chamar próximo paciente||Call next patient')}</button>`;return}
- if(!S){tb.innerHTML='';el.innerHTML='';return}
+ if(mode==='practice'){tb.innerHTML=`<button aria-selected="true">${t('Prática||Practice')}</button>`;const l=lvl();
+  el.innerHTML=`<h2>${t('Casos clínicos||Clinical cases')}</h2><p class="muted">${t('Cada atendimento: foto e queixa, localizar o dente, pedir raio-X, diagnosticar e montar o orçamento. O laudo explica cada resposta.||Each visit: photo and complaint, find the tooth, order an X-ray, diagnose and build the treatment plan. The report explains every answer.')}</p>
+  <p>${t('Nível||Level')} <b>${l}</b>: ${t('casos de dificuldade até||cases up to difficulty')} <b>${maxD(l)}</b> ${t('de 3||of 3')}. ${l<4?t('Próximo nível em||Next level at')+' '+need(l+1)+' XP.':''}</p><button class="btn pri" data-act="next">${t('Chamar próximo paciente||Call next patient')}</button>`;return}
+ if(!S||!mode){tb.innerHTML='';el.innerHTML='';return}
  tb.innerHTML=TABS.map(([id,n])=>`<button role="tab" data-tab="${id}" aria-selected="${tab===id}">${t(n)}</button>`).join('');
- let h='';
+ let h='';const L=lvl();
  if(tab==='clinica'){const g=goal(),wd=((S.day-1)%7)+1;
-  h=`<div><h2>${S.open?t('Clínica aberta||Clinic open'):t('Dia||Day')+' '+S.day}</h2><p class="muted">${S.open?t('Toque em um paciente na sala de espera para atender. O tempo para enquanto você examina.||Tap a patient in the waiting room to treat them. Time stops while you examine.'):t('Revise preços, estoque e anúncios antes de abrir. Os pacientes chegam das 08:00 às 17:00.||Check prices, stock and ads before opening. Patients arrive from 08:00 to 17:00.')}</p></div>
+  h=`<div><h2>${S.open?t('Clínica aberta||Clinic open'):t('Dia||Day')+' '+S.day}</h2><p class="muted">${S.open?t('Toque em um paciente na sala de espera. O tempo para enquanto você examina.||Tap a patient in the waiting room. Time stops while you examine.'):t('Revise preços, estoque, cursos e anúncios antes de abrir. Os pacientes chegam das 08:00 às 17:00.||Check prices, stock, courses and ads before opening. Patients arrive from 08:00 to 17:00.')}</p></div>
   ${S.open?'':`<button class="btn pri" data-act="open">${t('Abrir clínica||Open clinic')}</button>`}
   <div><div class="row"><b>${t('Meta da semana||Weekly goal')}: ${t('faturar||earn')} ${R(g)}</b><span class="muted">${t('dia||day')} ${wd}/7</span></div><div class="goal" style="margin-top:6px"><s style="width:${Math.min(100,S.week/g*100)}%"></s></div><p class="muted" style="font-size:14px;margin-top:4px">${R(S.week)} / ${R(g)} · ${t('prêmio||reward')} ${R(750)} + 5 ${t('de fama||fame')}</p></div>
-  <div><h3>${t('Estoque||Stock')}</h3>${Object.entries(MATS).map(([k,m])=>`<div class="item"><div>${t(m.n)}<small>${S.stock[k]} ${t('em estoque||in stock')}</small></div><button class="btn sm" data-buy="${k}" ${S.cash<m.p?'disabled':''}>+${m.q} · ${R(m.p)}</button></div>`).join('')}</div>
+  <div><h3>${t('Estoque||Stock')}</h3>${Object.entries(MATS).map(([k,m])=>item(t(m.n),`${S.stock[k]} ${t('em estoque||in stock')}`,`<button class="btn sm" data-buy="${k}" ${S.cash<m.p?'disabled':''}>+${m.q} · ${R(m.p)}</button>`)).join('')}</div>
   <div><h3>${t('Acontecimentos||Events')}</h3>${S.log.length?`<ul class="log">${S.log.slice(0,14).map(([m,s])=>`<li><b>${hm(m)}</b><span>${esc(t(s))}</span></li>`).join('')}</ul>`:`<p class="muted">${t('Nada ainda hoje.||Nothing yet today.')}</p>`}</div>`}
- else if(tab==='precos'){const pi=priceIdx();h=`<div><h2>${t('Tabela de preços||Price list')}</h2><p class="muted">${t('Preço acima da referência traz menos pacientes, e acima de 1,5x alguns recusam o orçamento.||Prices above the reference bring fewer patients, and above 1.5x some refuse the quote.')} ${t('Índice atual||Current index')}: <b>${pi.toFixed(2).replace('.',lang==='pt'?',':'.')}x</b></p></div>
+ else if(tab==='precos'){h=`<div><h2>${t('Tabela de preços||Price list')}</h2><p class="muted">${t('Preço acima da referência traz menos pacientes e mais recusas de orçamento.||Prices above the reference bring fewer patients and more refused quotes.')} ${t('Índice atual||Current index')}: <b>${priceIdx().toFixed(2).replace('.',lang==='pt'?',':'.')}x</b></p></div>
   <div>${PROCS.map(p=>`<div class="pr"><span>${t(p.n)}<small class="muted" style="display:block;font-size:13px">${t('referência||reference')} ${R(p.p)} · ${p.m} min</small></span><b id="pv-${p.id}">${R(S.prices[p.id])}</b><input type="range" min="${Math.round(p.p*.5/10)*10}" max="${p.p*2}" step="10" value="${S.prices[p.id]}" data-price="${p.id}" aria-label="${esc(t(p.n))}"></div>`).join('')}</div><button class="btn" data-act="resetprices">${t('Voltar aos preços de referência||Reset to reference prices')}</button>`}
  else if(tab==='marketing'){h=`<div><h2>Marketing</h2><p class="muted">${t('Movimento esperado||Expected demand')}: <b>${lambda().toFixed(1).replace('.',lang==='pt'?',':'.')}</b> ${t('pacientes por hora||patients per hour')}</p></div>
-  ${ADS.map(a=>{const on=S.ads.find(x=>x.id===a.id);return `<div class="item"><div><b>${t(a.n)}</b><small>+${Math.round(a.b*100)}% ${t('pacientes por||patients for')} ${a.d} ${t('dias||days')}</small>${on?`<span class="tag">${t('Ativo||Active')}: ${on.d} ${t('dias restantes||days left')}</span>`:''}</div><button class="btn sm ${on?'':'pri'}" data-ad="${a.id}" ${on||S.cash<a.p?'disabled':''}>${R(a.p)}</button></div>`}).join('')}`}
- else if(tab==='loja'){h=`<div><h2>${t('Equipamentos||Equipment')}</h2><p class="muted">${t('Sem o equipamento, o procedimento fica bloqueado e o paciente precisa ser encaminhado.||Without the equipment the procedure is locked and the patient has to be referred.')}</p></div>
-  <div>${Object.entries(EQUIP).map(([k,e])=>`<div class="item"><div><b>${t(e.n)}</b><small>${t(e.d)}</small></div>${S.own[k]?`<span class="tag">${t('Comprado||Owned')}</span>`:`<button class="btn sm pri" data-eq="${k}" ${S.cash<e.p?'disabled':''}>${R(e.p)}</button>`}</div>`).join('')}</div>
-  <div><h3>${t('Materiais||Supplies')}</h3>${Object.entries(MATS).map(([k,m])=>`<div class="item"><div>${t(m.n)}<small>${S.stock[k]} ${t('em estoque||in stock')}</small></div><button class="btn sm" data-buy="${k}" ${S.cash<m.p?'disabled':''}>+${m.q} · ${R(m.p)}</button></div>`).join('')}</div>`}
+  ${ADS.map(a=>{const on=S.ads.find(x=>x.id===a.id);return item(`<b>${t(a.n)}</b>`,`+${Math.round(a.b*100)}% ${t('pacientes por||patients for')} ${a.d} ${t('dias||days')}${on?` · ${t('ativo||active')}, ${on.d} ${t('dias restantes||days left')}`:''}`,`<button class="btn sm ${on?'':'pri'}" data-ad="${a.id}" ${on||S.cash<a.p?'disabled':''}>${R(a.p)}</button>`)}).join('')}`}
+ else if(tab==='loja'){h=`<div><h2>${t('Equipamentos||Equipment')}</h2><p class="muted">${t('Sem o equipamento, o procedimento fica bloqueado e o paciente é encaminhado.||Without the equipment the procedure is locked and the patient is referred.')}</p></div>
+  <div>${Object.entries(EQUIP).map(([k,e])=>item(`<b>${t(e.n)}</b>`,t(e.d),S.own[k]?`<span class="tag">${t('Comprado||Owned')}</span>`:`<button class="btn sm pri" data-eq="${k}" ${S.cash<e.p?'disabled':''}>${R(e.p)}</button>`)).join('')}</div>
+  <div><h3>${t('Materiais||Supplies')}</h3>${Object.entries(MATS).map(([k,m])=>item(t(m.n),`${S.stock[k]} ${t('em estoque||in stock')}`,`<button class="btn sm" data-buy="${k}" ${S.cash<m.p?'disabled':''}>+${m.q} · ${R(m.p)}</button>`)).join('')}</div>`}
+ else if(tab==='cursos'){h=`<div><h2>${t('Cursos||Courses')}</h2><p class="muted">${t('Cada curso libera procedimentos (alguns também pedem equipamento) e dá +3 de fama. Alguns exigem nível mínimo.||Each course unlocks procedures (some also need equipment) and gives +3 fame. Some need a minimum level.')}</p></div>
+  ${Object.entries(COURSES).map(([k,c])=>{const lk=L<c.lv;return item(`<b>${t(c.n)}</b>`,`${t('Libera||Unlocks')}: ${c.u.split(',').map(x=>t(PI[x].n)).join(', ')}${lk?` · ${t('nível||level')} ${c.lv}`:''}`,S.courses[k]?`<span class="tag">${t('Concluído||Done')}</span>`:`<button class="btn sm pri" data-course="${k}" ${lk||S.cash<c.p?'disabled':''}>${R(c.p)}</button>`)}).join('')}`}
  else if(tab==='equipe'){h=`<div><h2>${t('Equipe||Staff')}</h2><p class="muted">${t('Salários são pagos no fim de cada dia, junto com o aluguel de||Wages are paid at the end of each day, with the rent of')} ${R(RENT)}.</p></div>
-  ${Object.entries(STAFF).map(([k,e])=>`<div class="item"><div><b>${t(e.n)}</b><small>${t(e.d)} · ${R(e.s)}/${t('dia||day')}</small></div><button class="btn sm ${S.staff[k]?'':'pri'}" data-st="${k}">${S.staff[k]?t('Dispensar||Let go'):t('Contratar||Hire')}</button></div>`).join('')}`}
- else{h=`<div><h2>${t('Relatórios||Reports')}</h2><p class="muted">${t('Resultado de cada dia: receita menos aluguel, salários e compras.||Each day\'s result: revenue minus rent, wages and purchases.')}</p></div>${S.hist.length?`<div class="scroll"><table><thead><tr><th>${t('Dia||Day')}</th><th>${t('Atend.||Seen')}</th><th>${t('Receita||Revenue')}</th><th>${t('Custos||Costs')}</th><th>${t('Resultado||Result')}</th><th>${t('Fama||Fame')}</th></tr></thead><tbody>${S.hist.slice().reverse().map(r=>`<tr><td>${r.day}</td><td>${r.ok}/${r.seen+r.lost}</td><td>${R(r.rev)}</td><td>${R(r.cost)}</td><td style="color:${r.rev-r.cost<0?'var(--bad)':'var(--ok)'}">${R(r.rev-r.cost)}</td><td>${Math.round(r.f1)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="muted">${t('O primeiro relatório aparece ao fim do dia 1.||The first report appears at the end of day 1.')}</p>`}`}
+  ${Object.entries(STAFF).map(([k,e])=>item(`<b>${t(e.n)}</b>`,`${t(e.d)} · ${R(e.s)}/${t('dia||day')}`,`<button class="btn sm ${S.staff[k]?'':'pri'}" data-st="${k}">${S.staff[k]?t('Dispensar||Let go'):t('Contratar||Hire')}</button>`)).join('')}`}
+ else{h=`<div><h2>${t('Relatórios||Reports')}</h2><p class="muted">${t('Resultado de cada dia: receita menos aluguel, salários e compras.||Each day\'s result: revenue minus rent, wages and purchases.')}</p></div>${S.hist.length?`<div class="scroll"><table><thead><tr><th>${t('Dia||Day')}</th><th>${t('Atend.||Seen')}</th><th>${t('Receita||Revenue')}</th><th>${t('Custos||Costs')}</th><th>${t('Resultado||Result')}</th></tr></thead><tbody>${S.hist.slice().reverse().map(r=>`<tr><td>${r.day}</td><td>${r.ok}/${r.seen+r.lost}</td><td>${R(r.rev)}</td><td>${R(r.cost)}</td><td style="color:${r.rev-r.cost<0?'var(--bad)':'var(--ok)'}">${R(r.rev-r.cost)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="muted">${t('O primeiro relatório aparece ao fim do dia 1.||The first report appears at the end of day 1.')}</p>`}`}
  el.innerHTML=h};
 const draw=()=>{$('#sc').innerHTML=scene();hud();wl()};
 const full=()=>{draw();pane();$('#ttl').textContent=t('Simulador de Consultório||Dental Clinic Simulator');document.title=$('#ttl').textContent;document.documentElement.lang=lang==='en'?'en':'pt-BR';$('#lpt').setAttribute('aria-pressed',lang==='pt');$('#len').setAttribute('aria-pressed',lang==='en');dlg()};
 const toast=s=>{let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=s;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),2600)};
 
+/* ---------- exame ---------- */
+const QUAD=kid=>kid?[[55,54,53,52,51],[61,62,63,64,65],[85,84,83,82,81],[71,72,73,74,75]]:[[18,17,16,15,14,13,12,11],[21,22,23,24,25,26,27,28],[48,47,46,45,44,43,42,41],[31,32,33,34,35,36,37,38]];
+const QN=['Superior direito||Upper right','Superior esquerdo||Upper left','Inferior direito||Lower right','Inferior esquerdo||Lower left'];
+const fill=(s,T)=>t(s).replace(/\{T\}/g,T);
+const GRP=[['carie','pulprev','pulpirr','periapical','abscesso','celulite','hipersens','fratura','manchabranca'],['fratura','avulsao','avuldec','raiz'],['gengivite','perio','saudavel','mancha','hipersens','leuco'],['alveolite','raiz','siso','coroa','ausencia','periapical','abscesso','celulite']];
+const exam=(pt,chair)=>{const opts=pt.probs.map(pb=>{const k=CONDS[pb.ci].k,ok=i=>i!==pb.ci&&CONDS[i].dx!==CONDS[pb.ci].dx;
+  const near=shuffle([...new Set(GRP.filter(g=>g.includes(k)).flat())].map(x=>CK[x]).filter(ok)),rest=shuffle(CONDS.map((_,i)=>i).filter(i=>ok(i)&&!near.includes(i)));
+  return shuffle([pb.ci,...near.concat(rest).slice(0,3)])});
+ modal={type:'exam',pt,chair,opts,tooth:null,rx:null,dx:pt.probs.map(()=>null),plan:[],ref:false,res:null};if(mode==='clinic')S.chairs[chair]={pt,proc:null};draw();dlg()};
+const rxPossible=pt=>pt.probs.some(pb=>CONDS[pb.ci].rx||CONDS[pb.ci].fr);
+const examHTML=m=>{const pt=m.pt,main=CONDS[pt.probs[0].ci],T0=pt.probs[0].tooth;let h='';
+ h+=`<h2>${esc(pt.name)}, ${pt.age} ${t('anos||years old')}</h2>${pt.kid||pt.young?`<p class="muted">${t('Veio com o responsável.||Came with a parent.')}</p>`:''}<p class="quote">“${esc(t(main.c[pt.cv]))}”</p>`;
+ h+=`<div class="ph">${pt.probs.map(pb=>fig(CONDS[pb.ci].ph,CONDS[pb.ci].k,false)).join('')}</div>`;
+ h+=`<b>${t('Exame clínico||Clinical exam')}</b><ul class="find">${pt.probs.map(pb=>CONDS[pb.ci].f.map(x=>`<li>${esc(fill(x,pb.tooth))}</li>`).join('')).join('')}</ul>`;
+ /* 1. localizar */
+ h+=`<p class="stepl">1. ${t('Onde está a queixa principal?||Where is the main complaint?')}</p><div class="og">${QUAD(pt.kid).map((q,i)=>`<div class="q"><span>${t(QN[i])}</span><div style="--n:${q.length}">${q.map(n=>`<button data-tooth="${n}" ${m.tooth!==null?'disabled':''} class="${m.tooth===null?'':n===T0?'right':n===m.tooth?'wrong':''}">${n}</button>`).join('')}</div></div>`).join('')}</div>
+ <div class="gen"><button class="btn sm ${m.tooth===0&&T0===0?'pri':''}" data-tooth="0" ${m.tooth!==null?'disabled':''} style="${m.tooth!==null&&T0===0?'border-color:var(--ok)':m.tooth===0?'border-color:var(--bad)':''}">${t('Generalizado / não é um dente só||Generalised / not a single tooth')}</button>${m.tooth!==null?` <span class="${m.tooth===T0?'tag':'lock'}">${m.tooth===T0?t('Certo!||Right!'):t('A queixa é||The complaint is')+' '+(T0?T0:t('generalizada||generalised'))}</span>`:''}</div>`;
+ if(m.tooth===null)return h;
+ /* 2. raio-x */
+ const canRx=has('rx');h+=`<p class="stepl">2. ${t('Radiografia||X-ray')}</p>`;
+ if(m.rx===null)h+=`<div class="row" style="justify-content:flex-start">${canRx?`<button class="btn pri sm" data-rx="1">${t('Pedir radiografia (+10 min)||Order an X-ray (+10 min)')}</button>`:`<span class="lock">${t('A clínica não tem raio-X (Loja).||The clinic has no X-ray (Shop).')}</span>`}<button class="btn sm" data-rx="0">${t('Seguir sem radiografia||Continue without X-ray')}</button></div>`;
+ else if(m.rx){h+=`<div class="ph">${pt.probs.filter(pb=>CONDS[pb.ci].rx).map(pb=>fig(CONDS[pb.ci].rx,CONDS[pb.ci].k,true)).join('')||''}</div><ul class="find">${pt.probs.map(pb=>(CONDS[pb.ci].fr||[]).map(x=>`<li>${esc(fill(x,pb.tooth))}</li>`).join('')).join('')||`<li>${t('Sem alterações radiográficas relevantes||No relevant radiographic findings')}</li>`}</ul>`}
+ else h+=`<p class="muted">${t('Sem radiografia.||No X-ray.')}${rxPossible(pt)?' '+t('Este caso tinha achados que só a radiografia mostra.||This case had findings only an X-ray shows.'):''}</p>`;
+ if(m.rx===null)return h;
+ /* 3. diagnóstico */
+ pt.probs.forEach((pb,j)=>{h+=`<p class="stepl">3${pt.probs.length>1?'ABC'[j]:''}. ${pt.probs.length>1?(j?t('Diagnóstico do outro achado||Diagnosis of the other finding'):t('Diagnóstico da queixa principal||Diagnosis of the main complaint')):t('Qual o diagnóstico?||What is the diagnosis?')}</p><div class="opts">${m.opts[j].map(i=>`<button data-dx="${j}:${i}" ${m.dx[j]!==null?'disabled':''} class="${m.dx[j]===null?'':i===pb.ci?'right':i===m.dx[j]?'wrong':''}">${esc(t(CONDS[i].dx))}</button>`).join('')}</div>`});
+ if(m.dx.some(x=>x===null))return h;
+ /* 4. orçamento */
+ const pr=mode==='clinic',needed=new Set(pt.probs.flatMap(pb=>CONDS[pb.ci].pr)),done=!!m.res;
+ h+=`<p class="stepl">4. ${t('Plano de tratamento e orçamento||Treatment plan and quote')}</p><p class="muted" style="font-size:14px">${t('Marque tudo o que o paciente precisa, nem mais nem menos.||Tick everything the patient needs, no more and no less.')}</p><div class="plan">${PROCS.map(p=>{const ok=!pr||avail(p.id),on=m.plan.includes(p.id),cls=done?(needed.has(p.id)?'need':on?'extra':''):'';
+  return `<label class="${ok?'':'dis'} ${cls}"><input type="checkbox" data-plan="${p.id}" ${on?'checked':''} ${!ok||done?'disabled':''}><span>${esc(t(p.n))}<small>${pr?R(S.prices[p.id])+' · ':''}${Math.round(p.m*(pr&&S.staff.asb?.7:1))} min${ok?'':' · '+t('precisa||needs')+': '+p.req.filter(r=>!has(r)).map(reqName).join(', ')}</small></span></label>`}).join('')}</div>`;
+ if(pr)h+=`<label class="tog row" style="justify-content:flex-start;margin-top:8px;gap:8px"><input type="checkbox" data-ref="1" ${m.ref?'checked':''} ${done?'disabled':''} style="width:20px;height:20px;accent-color:var(--or)"> ${t('Encaminhar a um colega o que não faço aqui||Refer what I cannot do here to a colleague')}</label>`;
+ const sum=m.plan.reduce((a,id)=>a+(pr?S.prices[id]:PI[id].p),0),mins=m.plan.reduce((a,id)=>a+PI[id].m,0);
+ h+=`<div class="tot"><span>${m.plan.length} ${t('procedimento(s)||procedure(s)')} · ${Math.round(mins*(pr&&S.staff.asb?.7:1))} min</span>${pr?`<b>${R(sum)}</b>`:''}${done?'':`<button class="btn pri" data-act="quote" ${m.plan.length||m.ref?'':'disabled'}>${pr?t('Apresentar orçamento||Present quote'):t('Confirmar plano||Confirm plan')}</button>`}</div>`;
+ if(m.res){const r=m.res;h+=`<div class="res ${r.perfect?'good':''}"><p><b>${t('Laudo||Report')}</b></p>${pt.probs.map((pb,j)=>{const c=CONDS[pb.ci];return `<p>${pt.probs.length>1?'ABC'[j]+') ':''}<b>${esc(t(c.dx))}</b>${pb.tooth?` (${pb.tooth})`:''} → ${c.pr.map(x=>esc(t(PI[x].n))).join(' + ')}. ${esc(t(c.e))}</p>`}).join('')}${r.msgs.map(x=>`<p><b>${esc(t(x))}</b></p>`).join('')}<p class="muted">+${r.xp} XP${r.lvUp?' · '+t('Subiu para o nível||Reached level')+' '+r.lvUp+'!':''}</p></div><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn pri" data-act="done">${mode==='practice'?t('Próximo caso||Next case'):t('Continuar||Continue')}</button></div>`}
+ return h};
+const submit=()=>{const m=modal,pt=m.pt,pr=mode==='clinic',needed=[...new Set(pt.probs.flatMap(pb=>CONDS[pb.ci].pr))],chosen=m.plan;
+ if(pr){const use={};chosen.forEach(id=>Object.entries(PI[id].mat).forEach(([k,q])=>use[k]=(use[k]||0)+q));const short=Object.keys(use).filter(k=>S.stock[k]<use[k]);if(short.length){toast(t('Falta material||Missing supplies')+': '+short.map(k=>t(MATS[k].n)).join(', '));return}}
+ const missing=needed.filter(id=>!chosen.includes(id)),referred=missing.filter(id=>pr&&!avail(id)&&m.ref),miss2=missing.filter(id=>!referred.includes(id)),extra=chosen.filter(id=>!needed.includes(id));
+ const dxOk=pt.probs.map((pb,j)=>m.dx[j]===pb.ci),dmax=Math.max(...pt.probs.map(pb=>CONDS[pb.ci].d)),perfect=!miss2.length&&!extra.length&&dxOk.every(Boolean)&&m.tooth===pt.probs[0].tooth;
+ let xp=(m.tooth===pt.probs[0].tooth?5:0)+(m.rx&&rxPossible(pt)?5:0)+dxOk.filter(Boolean).length*10*dmax+(!miss2.length&&!extra.length?10*dmax:0);
+ const msgs=[];const g=G(),l0=lvlOf(g.xp);g.xp+=xp;const l1=lvlOf(g.xp);
+ if(!miss2.length&&!extra.length)msgs.push('Plano de tratamento correto.||Correct treatment plan.');
+ if(miss2.length)msgs.push(`Faltou no plano: ${miss2.map(x=>L2(PI[x].n,0)).join(', ')}.||Missing from the plan: ${miss2.map(x=>L2(PI[x].n,1)).join(', ')}.`);
+ if(extra.length)msgs.push(`Sobretratamento (antiético): ${extra.map(x=>L2(PI[x].n,0)).join(', ')}.||Overtreatment (unethical): ${extra.map(x=>L2(PI[x].n,1)).join(', ')}.`);
+ if(referred.length)msgs.push(`Encaminhado a um colega: ${referred.map(x=>L2(PI[x].n,0)).join(', ')}.||Referred to a colleague: ${referred.map(x=>L2(PI[x].n,1)).join(', ')}.`);
+ if(!pr){P.n++;if(perfect)P.perf++;m.res={perfect,msgs,xp,lvUp:l1>l0?l1:0};save();hud();pane();dlg();return}
+ S.today.seen++;const ref=needed.reduce((a,id)=>a+PI[id].p,0)||1,sum=chosen.reduce((a,id)=>a+S.prices[id],0),ratio=sum/Math.max(1,chosen.reduce((a,id)=>a+PI[id].p,0));
+ let fd=(perfect?1.5*dmax:0)-1.5*miss2.length-2*extra.length;
+ if(chosen.length&&Math.random()>Math.min(.97,1.2-.5*ratio+S.fame/500)){msgs.push(`${pt.name} achou o orçamento caro (${R(sum)}) e não fechou.||${pt.name} found the quote too expensive (${R(sum)}) and declined.`);S.chairs[m.chair]=null;S.today.lost++;log(`${pt.name} recusou o orçamento||${pt.name} declined the quote`);fd=Math.min(fd,0)}
+ else if(chosen.length){chosen.forEach(id=>Object.entries(PI[id].mat).forEach(([k,q])=>S.stock[k]-=q));const mins=(chosen.reduce((a,id)=>a+PI[id].m,0)+(m.rx?10:0))*(S.staff.asb?.7:1);S.chairs[m.chair]={pt,proc:chosen.join('+'),left:mins,tot:mins,price:sum};if(!miss2.length)S.today.ok++;
+  msgs.push(`Orçamento aprovado: ${R(sum)}. Atendimento em andamento.||Quote accepted: ${R(sum)}. Treatment under way.`);log(`${pt.name} aprovou ${R(sum)}||${pt.name} accepted ${R(sum)}`)}
+ else{S.chairs[m.chair]=null;log(`${pt.name} foi encaminhado||${pt.name} was referred`)}
+ S.fame=clamp(S.fame+fd);if(fd)msgs.push(`${fd>0?'+':''}${fd.toFixed(1).replace('.',',')} de fama.||${fd>0?'+':''}${fd.toFixed(1)} fame.`);
+ m.res={perfect,msgs,xp,lvUp:l1>l0?l1:0};draw();dlg();save()};
+
 /* ---------- diálogos ---------- */
 const dlg=()=>{const o=$('#ov');if(!modal){o.innerHTML='';return}let h='';
- if(modal.type==='start'){const sv=store.get('oe.sim',null);
-  h=`<h2>${t('Como você quer jogar?||How do you want to play?')}</h2><p class="muted">${t('Simulador de consultório para treinar diagnóstico e conduta.||A dental practice simulator to train diagnosis and treatment.')}</p>
-  <div class="modes"><button class="mode" data-mode="clinic"><b>${t('Abrir minha clínica||Run my clinic')}</b><span>${t('Gestão completa: pacientes, preços, marketing, estoque, equipamentos e equipe.||Full management: patients, prices, marketing, stock, equipment and staff.')}</span></button><button class="mode" data-mode="practice"><b>${t('Praticar casos clínicos||Practise clinical cases')}</b><span>${t('Só diagnóstico e conduta, sem dinheiro. Caso atrás de caso, com laudo.||Only diagnosis and treatment, no money. Case after case, with a report.')}</span></button></div>
-  ${sv?`<div class="row"><span class="muted">${t('Jogo salvo||Saved game')}: ${t('dia||day')} ${sv.day}, ${R(sv.cash)}</span><div class="row"><button class="btn" data-act="newgame">${t('Começar do zero||Start over')}</button><button class="btn pri" data-mode="clinic">${t('Continuar||Continue')}</button></div></div>`:''}`}
- else if(modal.type==='exam'){const m=modal,c=CONDS[m.pt.ci],pr=mode==='clinic';
-  h=`<h2>${esc(m.pt.name)}, ${m.pt.age} ${t('anos||years old')}</h2>${m.pt.kid?`<p class="muted">${t('Veio com o responsável.||Came with a parent.')}</p>`:''}<p class="quote">“${esc(t(c.c[m.pt.cv]))}”</p><b>${t('Exame clínico||Clinical exam')}</b><ul class="find">${c.f.map(x=>`<li>${esc(t(x))}</li>`).join('')}</ul>
-  <p class="stepl">1. ${t('Qual o diagnóstico?||What is the diagnosis?')}</p><div class="opts">${m.opts.map(i=>`<button data-dx="${i}" ${m.dx!==null?'disabled':''} class="${m.dx===null?'':i===m.pt.ci?'right':i===m.dx?'wrong':''}">${esc(t(CONDS[i].dx))}</button>`).join('')}</div>`;
-  if(m.dx!==null){h+=`<p class="stepl">2. ${t('Qual procedimento?||Which procedure?')}</p><div class="procs">${PROCS.map(p=>{const lock=pr&&p.req&&!S.own[p.req],miss=pr&&Object.entries(p.mat).some(([k,q])=>S.stock[k]<q),sel=m.pr===p.id,right=m.pr!==null&&p.id===c.pr;
-    return `<button data-pr="${p.id}" ${m.pr!==null||lock||miss?'disabled':''} style="${right?'border-color:var(--ok);opacity:1':sel?'border-color:var(--bad);opacity:1':''}">${esc(t(p.n))}<small>${pr?`${R(S.prices[p.id])} · ${Math.round(p.m*(S.staff.asb?.7:1))} min`:`${p.m} min`}${lock?' · '+t('precisa de||needs')+' '+esc(t(EQUIP[p.req].n)):miss?' · '+t('sem material||out of stock'):''}</small></button>`}).join('')}</div>
-   ${pr&&m.pr===null?`<div class="row" style="margin-top:10px"><span class="muted">${t('Não tem como fazer aqui?||Cannot do it here?')}</span><button class="btn sm" data-pr="__ref">${t('Encaminhar a um colega||Refer to a colleague')}</button></div>`:''}`}
-  if(m.res){const r=m.res,good=r.dx&&r.pr;h+=`<div class="res ${good?'good':''}"><p><b>${t('Laudo||Report')}:</b> ${esc(t(c.dx))} → ${esc(t(PI[c.pr].n))}.</p><p>${esc(t(c.e))}</p><p><b>${esc(t(r.msg))}</b></p></div><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn pri" data-act="done">${mode==='practice'?t('Próximo caso||Next case'):t('Continuar||Continue')}</button></div>`}}
+ if(modal.type==='start'){const sv=store.get('oe.sim2',null);
+  h=`<h2>${t('Como você quer jogar?||How do you want to play?')}</h2><p class="muted">${t('Simulador de consultório para treinar diagnóstico, plano de tratamento e gestão.||A dental practice simulator to train diagnosis, treatment planning and management.')}</p>
+  <div class="modes"><button class="mode" data-mode="clinic"><b>${t('Abrir minha clínica||Run my clinic')}</b><span>${t('Gestão completa: pacientes, orçamentos, preços, marketing, cursos, equipamentos e equipe.||Full management: patients, quotes, prices, marketing, courses, equipment and staff.')}</span></button><button class="mode" data-mode="practice"><b>${t('Praticar casos clínicos||Practise clinical cases')}</b><span>${t('Só exame, diagnóstico e plano, sem dinheiro. Caso atrás de caso, com laudo.||Only exam, diagnosis and plan, no money. Case after case, with a report.')}</span></button></div>
+  ${sv?`<div class="row"><span class="muted">${t('Jogo salvo||Saved game')}: ${t('dia||day')} ${sv.day}, ${R(sv.cash)}, ${t('nível||level')} ${lvlOf(sv.xp)}</span><div class="row"><button class="btn" data-act="newgame">${t('Começar do zero||Start over')}</button><button class="btn pri" data-mode="clinic">${t('Continuar||Continue')}</button></div></div>`:''}
+  <div class="row" style="margin-top:12px;justify-content:flex-start"><button class="btn sm" data-act="credits">${t('Créditos das imagens||Image credits')}</button></div>`}
+ else if(modal.type==='credits'){const ks=Object.keys(CRED);h=`<h2>${t('Créditos das imagens||Image credits')}</h2><p class="muted">${t('Fotos clínicas do Wikimedia Commons, usadas conforme a licença de cada autor.||Clinical photos from Wikimedia Commons, used under each author\'s licence.')}</p><div class="cred">${ks.length?ks.map(k=>{const c=CRED[k];return `<div><a href="${esc(c.page)}" target="_blank" rel="noopener">${esc(c.title)}</a><br><span class="muted">${esc(c.author)}, ${esc(c.license)}</span></div>`}).join(''):`<p class="muted">${t('Nenhuma foto carregada.||No photos loaded.')}</p>`}</div><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn pri" data-act="start">${t('Voltar||Back')}</button></div>`}
+ else if(modal.type==='exam')h=examHTML(modal);
  else if(modal.type==='report'){const r=modal.r;h=`<h2>${t('Fim do dia||End of day')} ${r.day}</h2><div class="scroll"><table><tbody>
   <tr><td>${t('Pacientes atendidos com sucesso||Patients treated successfully')}</td><td>${r.ok}</td></tr><tr><td>${t('Pacientes perdidos ou encaminhados||Patients lost or referred')}</td><td>${r.lost+(r.seen-r.ok)}</td></tr>
   <tr><td>${t('Receita||Revenue')}</td><td>${R(r.rev)}</td></tr><tr><td>${t('Aluguel e salários||Rent and wages')}</td><td>-${R(r.fixed)}</td></tr><tr><td>${t('Compras do dia||Purchases')}</td><td>-${R(r.spend)}</td></tr>
@@ -283,27 +407,13 @@ const dlg=()=>{const o=$('#ov');if(!modal){o.innerHTML='';return}let h='';
   ${S.cash<0?`<p class="res">${t('Caixa negativo: reduza custos ou aumente o movimento antes que a dívida cresça.||Negative cash: cut costs or bring in more patients before the debt grows.')}</p>`:''}
   <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn pri" data-act="closerep">${t('Ir para o dia||Go to day')} ${S.day}</button></div>`}
  else if(modal.type==='confirm'){h=`<h2>${t('Começar do zero?||Start over?')}</h2><p class="muted">${t('O jogo salvo será apagado.||The saved game will be deleted.')}</p><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" data-act="start">${t('Cancelar||Cancel')}</button><button class="btn pri" data-act="reallynew">${t('Apagar e começar||Delete and start')}</button></div>`}
- o.innerHTML=`<div class="ov"><div class="dlg" role="dialog" aria-modal="true">${h}</div></div>`};
+ const keep=o.querySelector('.dlg')?.scrollTop||0,same=o.dataset.k===modal.type+(modal.pt?modal.pt.id:'');
+ o.innerHTML=`<div class="ov"><div class="dlg" role="dialog" aria-modal="true">${h}</div></div>`;o.dataset.k=modal.type+(modal.pt?modal.pt.id:'');if(same)o.querySelector('.dlg').scrollTop=keep};
 
-/* ---------- lógica ---------- */
-const exam=(pt,chair)=>{const others=shuffle(CONDS.map((_,i)=>i).filter(i=>i!==pt.ci&&CONDS[i].dx!==CONDS[pt.ci].dx)).slice(0,3);
- modal={type:'exam',pt,chair,opts:shuffle([pt.ci,...others]),dx:null,pr:null,res:null};if(mode==='clinic')S.chairs[chair]={pt,proc:null};draw();dlg()};
+/* ---------- tempo ---------- */
 const pickPatient=id=>{if(!S.open){toast(t('Abra a clínica primeiro.||Open the clinic first.'));return}const p=S.wait.find(x=>x.id===id);if(!p)return;
  const ch=[0,1].slice(0,nCh()).find(i=>!S.chairs[i]);if(ch===undefined){toast(t('Todas as cadeiras estão ocupadas.||All chairs are busy.'));return}
  S.wait=S.wait.filter(x=>x!==p);exam(p,ch)};
-const choose=pid=>{const m=modal,c=CONDS[m.pt.ci],dxOk=m.dx===m.pt.ci;let msg,ok=false;
- if(mode==='practice'){m.pr=pid;ok=pid===c.pr;P.n++;P.dx=(P.dx||0)+(dxOk?1:0);P.pr=(P.pr||0)+(ok?1:0);P.hit+=(dxOk?1:0)+(ok?1:0);
-  msg=ok?(dxOk?'Diagnóstico e conduta certos!||Diagnosis and treatment both right!':'Conduta certa, mas reveja o diagnóstico.||Right treatment, but review the diagnosis.'):'Conduta incorreta. Veja o laudo acima.||Wrong treatment. See the report above.';m.res={dx:dxOk,pr:ok,msg};hud();pane();dlg();return}
- if(pid==='__ref'){m.pr='__ref';S.today.seen++;const locked=PI[c.pr].req&&!S.own[PI[c.pr].req];msg=locked?'Encaminhado: sem o equipamento, foi a decisão certa. Sem receita.||Referred: without the equipment it was the right call. No revenue.':'Encaminhado sem necessidade: a clínica podia ter feito. Sem receita.||Referred needlessly: the clinic could have done it. No revenue.';
-  if(!locked)S.fame=clamp(S.fame-.5);S.chairs[m.chair]=null;log(`${m.pt.name} foi encaminhado||${m.pt.name} was referred`);m.res={dx:dxOk,pr:locked,msg};draw();dlg();return}
- m.pr=pid;ok=pid===c.pr;S.today.seen++;
- if(ok){const ratio=S.prices[pid]/PI[pid].p;
-  if(ratio>1.5&&Math.random()<Math.min(.8,(ratio-1.4)*1.2)){msg=`Conduta certa, mas ${m.pt.name} achou caro (${R(S.prices[pid])}) e foi embora.||Right treatment, but ${m.pt.name} found it too expensive (${R(S.prices[pid])}) and left.`;S.chairs[m.chair]=null;S.today.lost++;log(`${m.pt.name} recusou o orçamento||${m.pt.name} refused the quote`)}
-  else{Object.entries(PI[pid].mat).forEach(([k,q])=>S.stock[k]-=q);const mins=PI[pid].m*(S.staff.asb?.7:1);S.chairs[m.chair]={pt:m.pt,proc:pid,left:mins,tot:mins,price:S.prices[pid]};S.today.ok++;S.fame=clamp(S.fame+(dxOk?1.2:.6));
-   msg=(dxOk?'Diagnóstico e conduta certos!':'Conduta certa, diagnóstico errado.')+` Procedimento em andamento: ${R(S.prices[pid])}.||`+(dxOk?'Diagnosis and treatment both right!':'Right treatment, wrong diagnosis.')+` Procedure under way: ${R(S.prices[pid])}.`;
-   log(`${m.pt.name}: ${L2(PI[pid].n,0)} iniciado||${m.pt.name}: ${L2(PI[pid].n,1)} started`)}}
- else{S.fame=clamp(S.fame-2);S.today.lost++;S.chairs[m.chair]=null;msg=`Conduta errada: ${m.pt.name} saiu insatisfeito e não pagou. -2 de fama.||Wrong treatment: ${m.pt.name} left unhappy without paying. -2 fame.`;log(`${m.pt.name} saiu insatisfeito||${m.pt.name} left unhappy`)}
- m.res={dx:dxOk,pr:ok,msg};draw();dlg();save()};
 const arrive=()=>{const p=newPatient();if(S.wait.length>=5){S.today.lost++;log(`${p.name} chegou, mas a sala estava cheia||${p.name} arrived but the room was full`);return}S.wait.push(p);log(`${p.name}, ${p.age}, chegou||${p.name}, ${p.age}, arrived`)};
 const endDay=()=>{const sal=Object.keys(S.staff).filter(k=>S.staff[k]).reduce((a,k)=>a+STAFF[k].s,0),fixed=RENT+sal;S.cash-=fixed;
  const r={day:S.day,ok:S.today.ok,seen:S.today.seen,lost:S.today.lost,rev:S.today.rev,fixed,spend:S.today.spend,cost:fixed+S.today.spend,f0:S.today.f0,f1:S.fame};S.hist.push(r);
@@ -325,31 +435,39 @@ const spend=v=>{S.cash-=v;S.today.spend+=v;save()};
 /* ---------- eventos ---------- */
 document.addEventListener('click',e=>{const el=e.target.closest('button,.p');if(!el)return;const d=el.dataset;
  if(el.id==='lpt'||el.id==='len'){lang=el.id==='lpt'?'pt':'en';store.set('oe.lang',lang);full();return}
- if(d.mode){mode=d.mode;if(mode==='clinic'){if(!S)S=fresh();S.chairs=S.chairs.map(c=>c&&c.proc?c:null);modal=null;tab='clinica';speed=1}else{modal=null;P={n:0,hit:0};exam(newPatient(),0)}full();return}
+ if(d.mode){mode=d.mode;if(mode==='clinic'){if(!S)S=fresh();S.chairs=S.chairs.map(c=>c&&c.proc?c:null);modal=null;tab='clinica';speed=1;full()}else{modal=null;full();exam(newPatient(),0)}return}
  if(d.act==='newgame'){modal={type:'confirm'};dlg();return}
- if(d.act==='reallynew'){S=fresh();store.set('oe.sim',S);modal={type:'start'};dlg();return}
- if(d.act==='start'||d.act==='menu'){save();modal={type:'start'};dlg();return}
+ if(d.act==='reallynew'){S=fresh();store.set('oe.sim2',S);modal={type:'start'};dlg();return}
+ if(d.act==='start'||d.act==='menu'){save();if(mode==='clinic'&&modal&&modal.type==='exam'&&!modal.res){S.wait.unshift(modal.pt);S.chairs[modal.chair]=null}modal={type:'start'};dlg();return}
+ if(d.act==='credits'){modal={type:'credits'};dlg();return}
  if(d.act==='next'){exam(newPatient(),0);return}
  if(d.act==='open'){S.open=true;S.min=480;S.today=newToday(S.fame);log('Clínica aberta||Clinic opened');speed=speed||1;full();return}
- if(d.act==='done'){const m=modal;modal=null;if(mode==='practice'){exam(newPatient(),0);return}if(m&&!m.res)S.chairs[m.chair]=null;full();return}
+ if(d.act==='done'){modal=null;if(mode==='practice'){exam(newPatient(),0);return}full();return}
  if(d.act==='closerep'){modal=null;tab='clinica';full();return}
+ if(d.act==='quote'){submit();return}
  if(d.act==='resetprices'){PROCS.forEach(p=>S.prices[p.id]=p.p);save();pane();return}
- if(d.dx){modal.dx=+d.dx;dlg();return}
- if(d.pr){if(modal.dx===null)return;choose(d.pr);return}
+ if(d.tooth!==undefined&&modal){modal.tooth=+d.tooth;dlg();return}
+ if(d.rx!==undefined&&modal){modal.rx=d.rx==='1';dlg();return}
+ if(d.dx&&modal){const [j,i]=d.dx.split(':').map(Number);modal.dx[j]=i;dlg();return}
  if(d.speed!==undefined){speed=+d.speed;hud();return}
  if(d.tab){tab=d.tab;pane();return}
  if(d.go){tab=d.go;pane();$('#pane').scrollIntoView({behavior:'smooth',block:'nearest'});return}
  if(d.pt!==undefined&&mode==='clinic'){pickPatient(+d.pt);return}
  if(d.buy){const m=MATS[d.buy];if(S.cash<m.p)return;spend(m.p);S.stock[d.buy]+=m.q;toast(`+${m.q} ${t(m.n)}`);draw();pane();return}
  if(d.eq){const q=EQUIP[d.eq];if(S.cash<q.p||S.own[d.eq])return;spend(q.p);S.own[d.eq]=true;toast(t(q.n)+' ✓');draw();pane();return}
+ if(d.course){const c=COURSES[d.course];if(S.cash<c.p||S.courses[d.course]||lvl()<c.lv)return;spend(c.p);S.courses[d.course]=true;S.fame=clamp(S.fame+3);toast(t(c.n)+' ✓');draw();pane();return}
  if(d.ad){const a=ADS.find(x=>x.id===d.ad);if(S.cash<a.p)return;spend(a.p);S.ads.push({id:a.id,b:a.b,d:a.d});toast(t(a.n)+' ✓');draw();pane();return}
  if(d.st){S.staff[d.st]=!S.staff[d.st];save();draw();pane();return}});
+document.addEventListener('change',e=>{const el=e.target,d=el.dataset;
+ if(d.plan&&modal){modal.plan=el.checked?[...modal.plan,d.plan]:modal.plan.filter(x=>x!==d.plan);dlg();return}
+ if(d.ref&&modal){modal.ref=el.checked;dlg();return}
+ if(d.price)save()});
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset.price){S.prices[el.dataset.price]=+el.value;$('#pv-'+el.dataset.price).textContent=R(+el.value)}});
-document.addEventListener('change',e=>{if(e.target.dataset.price)save()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal&&modal.type==='exam'&&modal.res){$('[data-act=done]')?.click()}});
 addEventListener('pagehide',save);
 
 modal={type:'start'};full();
+fetch('img/credits.json').then(r=>r.ok?r.json():{}).then(j=>{CRED=j||{};if(modal)dlg()}).catch(()=>{});
 }
 </script>
 </body>
