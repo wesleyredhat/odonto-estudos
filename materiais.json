@@ -1,0 +1,1617 @@
+{
+  "items": [
+    {
+      "discipline": "Anatomia de cabeça e pescoço / anatomia dental",
+      "title": "Anatomy and Physiology 2e",
+      "publisher": "OpenStax (Rice University)",
+      "year": "2022",
+      "lang": "en",
+      "type": "livro",
+      "access": "CC BY 4.0",
+      "url": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+      "pt": "Livro-texto aberto de anatomia e fisiologia; cap. 23.3 cobre boca, dentes, glândulas salivares, língua e palato.",
+      "en": "Open anatomy & physiology textbook; section 23.3 covers the mouth, teeth, salivary glands, tongue and palate."
+    },
+    {
+      "discipline": "Anatomia de cabeça e pescoço / anatomia dental",
+      "title": "Dental anatomy",
+      "publisher": "Wikipedia",
+      "year": "contínuo",
+      "lang": "en",
+      "type": "site",
+      "access": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Dental_anatomy",
+      "pt": "Anatomia dental: sistemas de notação (FDI, Universal, Palmer), superfícies, raízes e morfologia por grupo dentário.",
+      "en": "Dental anatomy: notation systems (FDI, Universal, Palmer), surfaces, roots and morphology by tooth type."
+    },
+    {
+      "discipline": "Anatomia de cabeça e pescoço / anatomia dental",
+      "title": "Mandibular nerve",
+      "publisher": "Wikipedia",
+      "year": "contínuo",
+      "lang": "en",
+      "type": "site",
+      "access": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Mandibular_nerve",
+      "pt": "Nervo mandibular (V3): trajeto pelo forame oval, ramos sensitivos e motores relevantes para anestesia e cirurgia.",
+      "en": "Mandibular nerve (V3): course through the foramen ovale, sensory and motor branches relevant to anaesthesia and surgery."
+    },
+    {
+      "discipline": "Histologia e embriologia",
+      "title": "Human tooth development",
+      "publisher": "Wikipedia",
+      "year": "contínuo",
+      "lang": "en",
+      "type": "site",
+      "access": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Human_tooth_development",
+      "pt": "Odontogênese detalhada: estágios (botão, capuz, campânula), órgão do esmalte, bainha de Hertwig e cronologia.",
+      "en": "Detailed odontogenesis: bud, cap and bell stages, enamel organ, Hertwig's root sheath and chronology."
+    },
+    {
+      "discipline": "Histologia e embriologia",
+      "title": "Odontogênese",
+      "publisher": "Wikipédia",
+      "year": "contínuo",
+      "lang": "pt",
+      "type": "site",
+      "access": "CC BY-SA 4.0",
+      "url": "https://pt.wikipedia.org/wiki/Odontog%C3%AAnese",
+      "pt": "Verbete em português sobre a formação dos dentes, útil para revisão rápida de embriologia dental.",
+      "en": "Portuguese article on tooth formation, useful for a quick review of dental embryology."
+    },
+    {
+      "discipline": "Histologia e embriologia",
+      "title": "Tooth enamel",
+      "publisher": "Wikipedia",
+      "year": "contínuo",
+      "lang": "en",
+      "type": "site",
+      "access": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Tooth_enamel",
+      "pt": "Histologia do esmalte: composição mineral, prismas, estrias de Retzius, amelogênese e desmineralização.",
+      "en": "Enamel histology: mineral content, rods, striae of Retzius, amelogenesis and demineralisation."
+    },
+    {
+      "discipline": "Cariologia e flúor",
+      "title": "Guia de recomendações para o uso de fluoretos no Brasil",
+      "publisher": "Ministério da Saúde",
+      "year": "2009",
+      "lang": "pt",
+      "type": "PDF",
+      "access": "gratuito, órgão público",
+      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_recomendacoes_uso_fluoretos.pdf",
+      "pt": "Guia oficial do MS: fluoretação da água, dentifrícios, bochechos, géis, vernizes, toxicidade e fluorose.",
+      "en": "Brazilian MoH guide on water fluoridation, toothpastes, rinses, gels, varnishes, toxicity and fluorosis."
+    },
+    {
+      "discipline": "Cariologia e flúor",
+      "title": "ICDAS II criteria (International Caries Detection and Assessment System): a review",
+      "publisher": "Journal of Istanbul University Faculty of Dentistry (via PMC)",
+      "year": "2015",
+      "lang": "en",
+      "type": "artigo",
+      "access": "CC BY-NC-ND 4.0",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5573507/",
+      "pt": "Revisão dos códigos ICDAS II (0–6) para fóssulas/fissuras, superfícies lisas e raízes, com correlação histológica.",
+      "en": "Review of ICDAS II codes (0–6) for pits/fissures, smooth surfaces and roots, with histological correlation."
+    },
+    {
+      "discipline": "Cariologia e flúor",
+      "title": "Global oral health status report: towards universal health coverage for oral health by 2030",
+      "publisher": "World Health Organization",
+      "year": "2022",
+      "lang": "en",
+      "type": "PDF",
+      "access": "CC BY-NC-SA 3.0 IGO",
+      "url": "https://www.who.int/publications/i/item/9789240061484",
+      "pt": "Relatório global da OMS sobre carga de cárie, doença periodontal, perda dentária e câncer bucal por país.",
+      "en": "WHO global report on the burden of caries, periodontal disease, tooth loss and oral cancer by country."
+    },
+    {
+      "discipline": "Cariologia e flúor",
+      "title": "Oral health – fact sheet",
+      "publisher": "World Health Organization",
+      "year": "2025",
+      "lang": "en",
+      "type": "site",
+      "access": "gratuito, órgão público (OMS)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/oral-health",
+      "pt": "Ficha técnica da OMS com números-chave de doenças bucais e recomendações de prevenção (flúor, açúcar).",
+      "en": "WHO fact sheet with key oral disease figures and prevention advice (fluoride, sugar)."
+    },
+    {
+      "discipline": "Dentística e materiais",
+      "title": "Minimal intervention dentistry for managing dental caries – a review (FDI task group)",
+      "publisher": "International Dental Journal (manuscrito no PMC)",
+      "year": "2012",
+      "lang": "en",
+      "type": "artigo",
+      "access": "acesso livre no PMC (manuscrito do autor)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3490231/",
+      "pt": "Revisão da FDI sobre odontologia de mínima intervenção: remineralização, selantes, ART e longevidade de restaurações.",
+      "en": "FDI review of minimal intervention dentistry: remineralisation, sealants, ART and restoration survival."
+    },
+    {
+      "discipline": "Dentística e materiais",
+      "title": "Commercially Available Fluoride-Releasing Restorative Materials: A Review and a Proposal for Classification",
+      "publisher": "Materials (MDPI), via PMC",
+      "year": "2020",
+      "lang": "en",
+      "type": "artigo",
+      "access": "CC BY 4.0",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7287768/",
+      "pt": "Revisão de CIV, CIV modificado por resina, compômeros, giômeros e híbridos: composição, presa e liberação de flúor.",
+      "en": "Review of GIC, RMGIC, compomers, giomers and hybrids: composition, setting and fluoride release."
+    },
+    {
+      "discipline": "Periodontia",
+      "title": "2017 Classification of Periodontal and Peri-Implant Diseases and Conditions",
+      "publisher": "American Academy of Periodontology / EFP",
+      "year": "2018",
+      "lang": "en",
+      "type": "site",
+      "access": "gratuito (AAP)",
+      "url": "https://www.perio.org/research-science/2017-classification-of-periodontal-and-peri-implant-diseases-and-conditions/",
+      "pt": "Portal da nova classificação periodontal e peri-implantar, com FAQs, quadros-resumo e acesso aos consensos.",
+      "en": "Hub for the new periodontal and peri-implant classification, with FAQs, summary charts and consensus papers."
+    },
+    {
+      "discipline": "Periodontia",
+      "title": "Staging and Grading Periodontitis (chart)",
+      "publisher": "American Academy of Periodontology",
+      "year": "2018",
+      "lang": "en",
+      "type": "PDF",
+      "access": "gratuito (AAP)",
+      "url": "https://www.perio.org/wp-content/uploads/2019/08/Staging-and-Grading-Periodontitis.pdf",
+      "pt": "Quadro de estadiamento (I–IV) e graduação (A–C) da periodontite, ideal para casos clínicos.",
+      "en": "One-page staging (I–IV) and grading (A–C) chart for periodontitis, ideal for clinical cases."
+    },
+    {
+      "discipline": "Periodontia",
+      "title": "Treatment of stage I–III periodontitis – The EFP S3 level clinical practice guideline",
+      "publisher": "Journal of Clinical Periodontology (EFP), via PMC",
+      "year": "2020",
+      "lang": "en",
+      "type": "artigo",
+      "access": "CC BY-NC 4.0",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/",
+      "pt": "Diretriz europeia S3 com os 4 passos do tratamento periodontal, metas terapêuticas e terapia de suporte.",
+      "en": "European S3 guideline with the 4-step periodontal therapy, treatment endpoints and supportive care."
+    },
+    {
+      "discipline": "Endodontia",
+      "title": "Endodontic Diagnosis (Colleagues for Excellence)",
+      "publisher": "American Association of Endodontists",
+      "year": "2013",
+      "lang": "en",
+      "type": "PDF",
+      "access": "gratuito (AAE)",
+      "url": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2023/12/Fall2013-EndoDiagnosis.pdf",
+      "pt": "Terminologia diagnóstica pulpar e periapical da AAE com testes clínicos e exemplos.",
+      "en": "AAE pulpal and periapical diagnostic terminology with clinical tests and examples."
+    },
+    {
+      "discipline": "Endodontia",
+      "title": "Treatment of pulpal and apical disease: The European Society of Endodontology (ESE) S3-level clinical practice guideline",
+      "publisher": "International Endodontic Journal (ESE)",
+      "year": "2023",
+      "lang": "en",
+      "type": "artigo",
+      "access": "CC BY-NC 4.0",
+      "url": "https://doi.org/10.1111/iej.13974",
+      "pt": "Diretriz europeia S3 para tratamento de pulpite, necrose e periodontite apical (terapia vital, canal, cirurgia).",
+      "en": "European S3 guideline on treating pulpitis, necrosis and apical periodontitis (vital pulp therapy, RCT, surgery)."
+    },
+    {
+      "discipline": "Endodontia",
+      "title": "Evidence-based clinical practice guideline on antibiotic use for the urgent management of pulpal- and periapical-related dental pain and intraoral swelling",
+      "publisher": "American Dental Association / JADA (manuscrito no PMC)",
+      "year": "2019",
+      "lang": "en",
+      "type": "artigo",
+      "access": "acesso livre no PMC (manuscrito do autor)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8270006/",
+      "pt": "Diretriz da ADA: quando NÃO prescrever antibiótico em dor pulpar/periapical e esquemas quando indicado.",
+      "en": "ADA guideline: when NOT to prescribe antibiotics for pulpal/periapical pain and regimens when indicated."
+    },
+    {
+      "discipline": "Cirurgia e anestesia local",
+      "title": "Local Anesthesia Techniques in Dentistry and Oral Surgery (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "year": "atualização contínua",
+      "lang": "en",
+      "type": "artigo",
+      "access": "CC BY-NC-ND 4.0",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK580480/",
+      "pt": "Técnicas de bloqueio e infiltração em odontologia (alveolar inferior, alveolares superiores, palatinos) e complicações.",
+      "en": "Dental block and infiltration techniques (inferior alveolar, superior alveolar, palatal) and complications."
+    },
+    {
+      "discipline": "Cirurgia e anestesia local",
+      "title": "Efficacy of dental local anesthetics: A review",
+      "publisher": "Journal of Dental Anesthesia and Pain Medicine, via PMC",
+      "year": "2018",
+      "lang": "en",
+      "type": "artigo",
+      "access": "CC BY-NC 4.0",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6323041/",
+      "pt": "Revisão comparando lidocaína, articaína, mepivacaína, prilocaína e bupivacaína em bloqueios e infiltrações.",
+      "en": "Review comparing lidocaine, articaine, mepivacaine, prilocaine and bupivacaine in blocks and infiltrations."
+    },
+    {
+      "discipline": "Farmacologia (antibióticos, analgésicos, profilaxia)",
+      "title": "Evidence-based clinical practice guideline for the pharmacologic management of acute dental pain in adolescents, adults, and older adults",
+      "publisher": "ADA Science & Research Institute / JADA, via PMC",
+      "year": "2024",
+      "lang": "en",
+      "type": "artigo",
+      "access": "CC BY-NC-ND 4.0",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10919895/",
+      "pt": "Diretriz de analgesia pós-exodontia e dor de dente: AINE ± paracetamol como 1ª linha, opioides só como exceção.",
+      "en": "Guideline for post-extraction and toothache analgesia: NSAID ± paracetamol first line, opioids only as exception."
+    },
+    {
+      "discipline": "Farmacologia (antibióticos, analgésicos, profilaxia)",
+      "title": "The WHO AWaRe (Access, Watch, Reserve) antibiotic book",
+      "publisher": "World Health Organization",
+      "year": "2022",
+      "lang": "en",
+      "type": "PDF",
+      "access": "CC BY-NC-SA 3.0 IGO",
+      "url": "https://www.who.int/publications/i/item/9789240062382",
+      "pt": "Guia da OMS de escolha, dose e duração de antibióticos, com capítulo de infecções bucais e dentárias.",
+      "en": "WHO guide to antibiotic choice, dose and duration, with a chapter on oral and dental infections."
+    },
+    {
+      "discipline": "Farmacologia (antibióticos, analgésicos, profilaxia)",
+      "title": "Prevention of Viridans Group Streptococcal Infective Endocarditis: A Scientific Statement From the American Heart Association",
+      "publisher": "American Heart Association / Circulation",
+      "year": "2021",
+      "lang": "en",
+      "type": "artigo",
+      "access": "acesso gratuito (AHA)",
+      "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000000969",
+      "pt": "Declaração da AHA sobre profilaxia antibiótica de endocardite em procedimentos odontológicos.",
+      "en": "AHA statement on antibiotic prophylaxis of infective endocarditis for dental procedures."
+    },
+    {
+      "discipline": "Radiologia",
+      "title": "Dental Radiographic Examinations: Recommendations for Patient Selection and Limiting Radiation Exposure",
+      "publisher": "American Dental Association / U.S. FDA",
+      "year": "2012",
+      "lang": "en",
+      "type": "PDF",
+      "access": "gratuito, órgão público (FDA)",
+      "url": "https://www.fda.gov/media/84818/download",
+      "pt": "Critérios de seleção de exames radiográficos por idade/risco e medidas de proteção (ALARA, colimação, receptores).",
+      "en": "Radiograph selection criteria by age/risk and protection measures (ALARA, collimation, receptors)."
+    },
+    {
+      "discipline": "Radiologia",
+      "title": "A Review of Doses for Dental Imaging in 2010–2020 and Development of a Web Dose Calculator",
+      "publisher": "Hindawi, via PMC",
+      "year": "2021",
+      "lang": "en",
+      "type": "artigo",
+      "access": "CC BY 4.0",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8767401/",
+      "pt": "Revisão de doses efetivas e de órgãos em radiografia intraoral, panorâmica e TCFC.",
+      "en": "Review of effective and organ doses for intraoral, panoramic and CBCT imaging."
+    },
+    {
+      "discipline": "Radiologia",
+      "title": "Dental radiography",
+      "publisher": "Wikipedia",
+      "year": "contínuo",
+      "lang": "en",
+      "type": "site",
+      "access": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Dental_radiography",
+      "pt": "Visão geral das técnicas radiográficas odontológicas (periapical, interproximal, oclusal, panorâmica, TCFC).",
+      "en": "Overview of dental radiographic techniques (periapical, bitewing, occlusal, panoramic, CBCT)."
+    },
+    {
+      "discipline": "Odontopediatria e traumatismo dentário",
+      "title": "IADT Guidelines for the Evaluation and Management of Traumatic Dental Injuries (2020)",
+      "publisher": "International Association of Dental Traumatology",
+      "year": "2020",
+      "lang": "en",
+      "type": "site",
+      "access": "acesso gratuito (IADT); artigos CC BY-NC-ND",
+      "url": "https://iadt-dentaltrauma.org/guidelines-and-resources/guidelines/",
+      "pt": "Diretrizes internacionais de traumatismo dentário: fraturas, luxações, avulsão e dentição decídua.",
+      "en": "International dental trauma guidelines: fractures, luxations, avulsion and primary dentition."
+    },
+    {
+      "discipline": "Odontopediatria e traumatismo dentário",
+      "title": "Diretrizes da IADT 2020 – tradução para o português",
+      "publisher": "International Association of Dental Traumatology",
+      "year": "2020",
+      "lang": "pt",
+      "type": "PDF",
+      "access": "acesso gratuito (IADT)",
+      "url": "https://iadt-dentaltrauma.org/wp-content/uploads/2024/02/Portuguese_IADT_Guidelines_FULL2020.pdf",
+      "pt": "Versão completa em português das diretrizes IADT, com tabelas de contenção e acompanhamento.",
+      "en": "Full Portuguese version of the IADT guidelines, with splinting and follow-up tables."
+    },
+    {
+      "discipline": "Odontopediatria e traumatismo dentário",
+      "title": "Oral Health Policies & Recommendations (The Reference Manual of Pediatric Dentistry)",
+      "publisher": "American Academy of Pediatric Dentistry",
+      "year": "contínuo",
+      "lang": "en",
+      "type": "site",
+      "access": "gratuito (AAPD)",
+      "url": "https://www.aapd.org/research/oral-health-policies--recommendations/",
+      "pt": "Políticas e diretrizes da AAPD: risco de cárie, flúor, comportamento, sedação e trauma em crianças.",
+      "en": "AAPD policies and guidelines: caries risk, fluoride, behaviour, sedation and trauma in children."
+    },
+    {
+      "discipline": "Ortodontia",
+      "title": "Orthodontics, Malocclusion (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "year": "atualização contínua",
+      "lang": "en",
+      "type": "artigo",
+      "access": "CC BY-NC-ND 4.0",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK592395/",
+      "pt": "Revisão de má oclusão: classificação de Angle, etiologia, diagnóstico e tratamento.",
+      "en": "Review of malocclusion: Angle classification, aetiology, diagnosis and treatment."
+    },
+    {
+      "discipline": "Ortodontia",
+      "title": "Malocclusion",
+      "publisher": "Wikipedia",
+      "year": "contínuo",
+      "lang": "en",
+      "type": "site",
+      "access": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Malocclusion",
+      "pt": "Visão geral de má oclusão, classes de Angle, mordidas cruzada/aberta e índices.",
+      "en": "Overview of malocclusion, Angle classes, cross/open bites and indices."
+    },
+    {
+      "discipline": "Ortodontia",
+      "title": "Dental Press Journal of Orthodontics",
+      "publisher": "Dental Press / SciELO",
+      "year": "contínuo",
+      "lang": "en",
+      "type": "artigo",
+      "access": "acesso aberto (CC BY)",
+      "url": "https://www.scielo.br/j/dpjo/",
+      "pt": "Periódico brasileiro de ortodontia em acesso aberto no SciELO, com artigos clínicos e revisões.",
+      "en": "Open-access Brazilian orthodontic journal on SciELO with clinical articles and reviews."
+    },
+    {
+      "discipline": "Prótese e implantes",
+      "title": "Manual de Especialidades em Saúde Bucal",
+      "publisher": "Ministério da Saúde",
+      "year": "2008",
+      "lang": "pt",
+      "type": "PDF",
+      "access": "gratuito, órgão público",
+      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/manual_especialidades_saude_bucal.pdf",
+      "pt": "Protocolos clínicos e de regulação dos CEO: estomatologia, periodontia, cirurgia, endodontia, prótese, ortodontia e implantodontia.",
+      "en": "Clinical and referral protocols for Brazilian specialty centres: oral medicine, perio, surgery, endo, prosthodontics, ortho and implants."
+    },
+    {
+      "discipline": "Prótese e implantes",
+      "title": "Dental implant",
+      "publisher": "Wikipedia",
+      "year": "contínuo",
+      "lang": "en",
+      "type": "site",
+      "access": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Dental_implant",
+      "pt": "Implantes dentários: osseointegração, indicações, etapas cirúrgicas/protéticas e complicações.",
+      "en": "Dental implants: osseointegration, indications, surgical/prosthetic phases and complications."
+    },
+    {
+      "discipline": "Estomatologia / câncer bucal",
+      "title": "Diagnóstico precoce do câncer de boca",
+      "publisher": "Instituto Nacional de Câncer (INCA)",
+      "year": "2022",
+      "lang": "pt",
+      "type": "PDF",
+      "access": "gratuito, órgão público",
+      "url": "https://ninho.inca.gov.br/jspui/handle/123456789/9496",
+      "pt": "Livro do INCA para a atenção primária: epidemiologia, exame da boca, biópsia, diagnóstico diferencial e desordens potencialmente malignas.",
+      "en": "INCA book for primary care: epidemiology, oral examination, biopsy, differential diagnosis and potentially malignant disorders."
+    },
+    {
+      "discipline": "Estomatologia / câncer bucal",
+      "title": "Câncer de boca",
+      "publisher": "Instituto Nacional de Câncer (INCA)",
+      "year": "contínuo",
+      "lang": "pt",
+      "type": "site",
+      "access": "gratuito, órgão público",
+      "url": "https://www.gov.br/inca/pt-br/assuntos/cancer/tipos/boca",
+      "pt": "Página oficial do INCA com fatores de risco, sinais de alerta, estimativas e prevenção do câncer de boca.",
+      "en": "Official INCA page on oral cancer risk factors, warning signs, estimates and prevention."
+    },
+    {
+      "discipline": "Estomatologia / câncer bucal",
+      "title": "Introduction to Dental Medicine",
+      "publisher": "University of Pennsylvania (Coursera)",
+      "year": "contínuo",
+      "lang": "en",
+      "type": "curso",
+      "access": "gratuito para auditar (certificado pago)",
+      "url": "https://www.coursera.org/learn/dental-medicine-penn",
+      "pt": "Curso introdutório da Penn Dental Medicine (docentes de medicina oral) sobre saúde bucal e sistêmica.",
+      "en": "Penn Dental Medicine introductory course (oral medicine faculty) on oral and systemic health."
+    },
+    {
+      "discipline": "Saúde coletiva / SUS / epidemiologia",
+      "title": "Cadernos de Atenção Básica nº 17 – Saúde Bucal",
+      "publisher": "Ministério da Saúde",
+      "year": "2008 (1ª ed. 2006)",
+      "lang": "pt",
+      "type": "PDF",
+      "access": "gratuito, órgão público",
+      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal.pdf",
+      "pt": "Organização da saúde bucal na atenção básica/ESF: ciclos de vida, gestantes, câncer bucal, TRA e risco.",
+      "en": "Oral health in Brazilian primary care/Family Health Strategy: life cycles, pregnancy, oral cancer, ART and risk."
+    },
+    {
+      "discipline": "Saúde coletiva / SUS / epidemiologia",
+      "title": "SB Brasil 2010 – Pesquisa Nacional de Saúde Bucal: resultados principais",
+      "publisher": "Ministério da Saúde",
+      "year": "2012",
+      "lang": "pt",
+      "type": "PDF",
+      "access": "gratuito, órgão público",
+      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/pesquisa_nacional_saude_bucal.pdf",
+      "pt": "Levantamento epidemiológico nacional: CPO-D/ceo-d, periodontia, prótese, oclusão e fluorose por idade e região.",
+      "en": "National oral health survey: DMFT/dmft, periodontal status, prostheses, occlusion and fluorosis by age and region."
+    },
+    {
+      "discipline": "Saúde coletiva / SUS / epidemiologia",
+      "title": "A saúde bucal no Sistema Único de Saúde",
+      "publisher": "Ministério da Saúde",
+      "year": "2018",
+      "lang": "pt",
+      "type": "PDF",
+      "access": "gratuito, órgão público",
+      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf",
+      "pt": "Compêndio do MS sobre a PNSB/Brasil Sorridente com protocolos clínicos (endo, perio, prótese, pacientes especiais).",
+      "en": "MoH compendium on Brazil's oral health policy with clinical protocols (endo, perio, prosthodontics, special patients)."
+    },
+    {
+      "discipline": "Saúde coletiva / SUS / epidemiologia",
+      "title": "UNA-SUS/UFMA – cursos livres de saúde bucal",
+      "publisher": "Universidade Aberta do SUS / UFMA",
+      "year": "contínuo",
+      "lang": "pt",
+      "type": "curso",
+      "access": "gratuito, órgão público (verificar ofertas abertas)",
+      "url": "https://unasus.ufma.br/",
+      "pt": "Portal de cursos autoinstrucionais gratuitos (urgências odontológicas, gestantes, pessoa com deficiência etc.).",
+      "en": "Portal of free self-paced courses (dental urgencies, pregnancy, people with disabilities, etc.)."
+    },
+    {
+      "discipline": "Biossegurança",
+      "title": "Serviços Odontológicos: Prevenção e Controle de Riscos",
+      "publisher": "ANVISA / Ministério da Saúde",
+      "year": "2006",
+      "lang": "pt",
+      "type": "PDF",
+      "access": "gratuito, órgão público",
+      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/manual_odonto.pdf",
+      "pt": "Manual da ANVISA de biossegurança odontológica: esterilização, desinfecção, resíduos, EPI e acidentes biológicos.",
+      "en": "ANVISA dental biosafety manual: sterilisation, disinfection, waste, PPE and occupational exposures."
+    },
+    {
+      "discipline": "Biossegurança",
+      "title": "PCDT para Profilaxia Pós-Exposição (PEP) de risco à infecção pelo HIV, IST e hepatites virais",
+      "publisher": "Ministério da Saúde",
+      "year": "2024",
+      "lang": "pt",
+      "type": "PDF",
+      "access": "gratuito, órgão público",
+      "url": "https://www.gov.br/saude/pt-br/assuntos/pcdt/p/profilaxia-pos-exposicao-de-risco-pep-a-infeccao-pelo-hiv",
+      "pt": "Protocolo vigente do MS para conduta após acidente com material biológico (PEP, hepatite B, seguimento).",
+      "en": "Current Brazilian MoH protocol after occupational exposure (HIV PEP, hepatitis B, follow-up)."
+    },
+    {
+      "discipline": "Urgências / emergências médicas no consultório",
+      "title": "Emergency drugs and equipment in primary dental care",
+      "publisher": "Scottish Government",
+      "year": "2024",
+      "lang": "en",
+      "type": "site",
+      "access": "Open Government Licence v3.0",
+      "url": "https://www.gov.scot/publications/emergency-drugs-equipment-primary-dental-care/",
+      "pt": "Lista oficial de medicamentos e equipamentos de emergência do consultório odontológico com apresentações.",
+      "en": "Official list of emergency drugs and equipment for the dental practice, with presentations."
+    },
+    {
+      "discipline": "Urgências / emergências médicas no consultório",
+      "title": "Quality standards: Primary dental care",
+      "publisher": "Resuscitation Council UK",
+      "year": "2013 (atualizado 2020)",
+      "lang": "en",
+      "type": "site",
+      "access": "gratuito",
+      "url": "https://www.resus.org.uk/library/quality-standards-cpr/primary-dental-care",
+      "pt": "Padrões de ressuscitação no consultório: DEA, treinamento anual, oxigênio e equipamentos.",
+      "en": "Resuscitation standards for dental practices: AED, annual training, oxygen and equipment."
+    }
+  ],
+  "facts": [
+    {
+      "discipline": "Anatomia de cabeça e pescoço / anatomia dental",
+      "fact_pt": "A dentição decídua tem 20 dentes (início da erupção por volta dos 6 meses) e a permanente 32, substituindo os decíduos aproximadamente entre 6 e 12 anos.",
+      "fact_en": "The deciduous dentition has 20 teeth (eruption begins around 6 months) and the permanent dentition 32, replacing them roughly between ages 6 and 12.",
+      "source_title": "Anatomy and Physiology 2e (OpenStax)",
+      "source_url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+    },
+    {
+      "discipline": "Anatomia de cabeça e pescoço / anatomia dental",
+      "fact_pt": "Dentição permanente: 8 incisivos, 4 caninos, 8 pré-molares e 12 molares (os terceiros molares são os sisos).",
+      "fact_en": "Permanent dentition: 8 incisors, 4 canines, 8 premolars and 12 molars (third molars are the wisdom teeth).",
+      "source_title": "Anatomy and Physiology 2e (OpenStax)",
+      "source_url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+    },
+    {
+      "discipline": "Anatomia de cabeça e pescoço / anatomia dental",
+      "fact_pt": "O ducto parotídeo (de Stensen) abre-se na mucosa jugal próximo ao segundo molar superior.",
+      "fact_en": "The parotid (Stensen's) duct opens into the cheek mucosa near the upper second molar.",
+      "source_title": "Anatomy and Physiology 2e (OpenStax)",
+      "source_url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+    },
+    {
+      "discipline": "Anatomia de cabeça e pescoço / anatomia dental",
+      "fact_pt": "As glândulas salivares produzem 1 a 1,5 L de saliva por dia, composta por cerca de 99,4% de água; a amilase salivar inicia a digestão de carboidratos.",
+      "fact_en": "Salivary glands produce 1–1.5 L of saliva per day, about 99.4% water; salivary amylase starts carbohydrate digestion.",
+      "source_title": "Anatomy and Physiology 2e (OpenStax)",
+      "source_url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+    },
+    {
+      "discipline": "Anatomia de cabeça e pescoço / anatomia dental",
+      "fact_pt": "O palato duro é formado pelos ossos maxilares e palatinos; o palato mole é predominantemente muscular e termina na úvula.",
+      "fact_en": "The hard palate is formed by the maxillary and palatine bones; the soft palate is mainly muscular and ends in the uvula.",
+      "source_title": "Anatomy and Physiology 2e (OpenStax)",
+      "source_url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+    },
+    {
+      "discipline": "Anatomia de cabeça e pescoço / anatomia dental",
+      "fact_pt": "O nervo mandibular (V3) sai do crânio pelo forame oval.",
+      "fact_en": "The mandibular nerve (V3) leaves the skull through the foramen ovale.",
+      "source_title": "Mandibular nerve (Wikipedia)",
+      "source_url": "https://en.wikipedia.org/wiki/Mandibular_nerve"
+    },
+    {
+      "discipline": "Anatomia de cabeça e pescoço / anatomia dental",
+      "fact_pt": "O V3 inerva os músculos da mastigação, o milo-hióideo, o ventre anterior do digástrico, o tensor do tímpano e o tensor do véu palatino.",
+      "fact_en": "V3 supplies the muscles of mastication, mylohyoid, anterior belly of digastric, tensor tympani and tensor veli palatini.",
+      "source_title": "Mandibular nerve (Wikipedia)",
+      "source_url": "https://en.wikipedia.org/wiki/Mandibular_nerve"
+    },
+    {
+      "discipline": "Anatomia de cabeça e pescoço / anatomia dental",
+      "fact_pt": "Notação FDI: 1º dígito = quadrante (1–4 permanentes, 5–8 decíduos), 2º dígito = posição a partir da linha média; o dente 11 é o incisivo central superior direito permanente.",
+      "fact_en": "FDI notation: first digit = quadrant (1–4 permanent, 5–8 primary), second = position from the midline; tooth 11 is the permanent upper right central incisor.",
+      "source_title": "Dental anatomy (Wikipedia)",
+      "source_url": "https://en.wikipedia.org/wiki/Dental_anatomy"
+    },
+    {
+      "discipline": "Anatomia de cabeça e pescoço / anatomia dental",
+      "fact_pt": "No sistema Universal, permanentes são numerados 1–32 (1 = terceiro molar superior direito) e decíduos recebem letras A–T.",
+      "fact_en": "In the Universal system permanent teeth are numbered 1–32 (1 = upper right third molar) and primary teeth lettered A–T.",
+      "source_title": "Dental anatomy (Wikipedia)",
+      "source_url": "https://en.wikipedia.org/wiki/Dental_anatomy"
+    },
+    {
+      "discipline": "Anatomia de cabeça e pescoço / anatomia dental",
+      "fact_pt": "Em geral o primeiro pré-molar superior e os molares inferiores têm 2 raízes, e os molares superiores 3; o tubérculo de Carabelli é uma 5ª cúspide do primeiro molar superior.",
+      "fact_en": "Usually the maxillary first premolar and mandibular molars have 2 roots and maxillary molars 3; Carabelli's cusp is a fifth cusp of the maxillary first molar.",
+      "source_title": "Dental anatomy (Wikipedia)",
+      "source_url": "https://en.wikipedia.org/wiki/Dental_anatomy"
+    },
+    {
+      "discipline": "Histologia e embriologia",
+      "fact_pt": "A formação dos dentes decíduos começa entre a 6ª e a 8ª semana de vida intrauterina; a dos permanentes, por volta da 20ª semana.",
+      "fact_en": "Primary teeth start forming between the 6th and 8th week in utero; permanent teeth begin around the 20th week.",
+      "source_title": "Human tooth development (Wikipedia)",
+      "source_url": "https://en.wikipedia.org/wiki/Human_tooth_development"
+    },
+    {
+      "discipline": "Histologia e embriologia",
+      "fact_pt": "Os estágios da odontogênese são iniciação, botão, capuz, campânula e coroa (maturação); o estágio de botão ocorre por volta da 8ª semana.",
+      "fact_en": "Odontogenesis stages are initiation, bud, cap, bell and crown (maturation); the bud stage occurs around week 8.",
+      "source_title": "Human tooth development (Wikipedia)",
+      "source_url": "https://en.wikipedia.org/wiki/Human_tooth_development"
+    },
+    {
+      "discipline": "Histologia e embriologia",
+      "fact_pt": "O germe dentário deriva do ectoderma do 1º arco faríngeo e do ectomesênquima da crista neural.",
+      "fact_en": "The tooth germ derives from first pharyngeal arch ectoderm and neural crest ectomesenchyme.",
+      "source_title": "Human tooth development (Wikipedia)",
+      "source_url": "https://en.wikipedia.org/wiki/Human_tooth_development"
+    },
+    {
+      "discipline": "Histologia e embriologia",
+      "fact_pt": "O órgão do esmalte tem epitélio externo, epitélio interno, retículo estrelado e estrato intermediário; a alça cervical é a junção dos epitélios interno e externo.",
+      "fact_en": "The enamel organ has outer and inner enamel epithelium, stellate reticulum and stratum intermedium; the cervical loop is where inner and outer epithelia meet.",
+      "source_title": "Human tooth development (Wikipedia)",
+      "source_url": "https://en.wikipedia.org/wiki/Human_tooth_development"
+    },
+    {
+      "discipline": "Histologia e embriologia",
+      "fact_pt": "A bainha epitelial radicular de Hertwig origina-se da alça cervical e determina a forma da raiz.",
+      "fact_en": "Hertwig's epithelial root sheath grows from the cervical loop and determines root shape.",
+      "source_title": "Human tooth development (Wikipedia)",
+      "source_url": "https://en.wikipedia.org/wiki/Human_tooth_development"
+    },
+    {
+      "discipline": "Histologia e embriologia",
+      "fact_pt": "Ameloblastos derivam do epitélio interno do esmalte; odontoblastos diferenciam-se da papila dentária; o cemento acelular provém do folículo dentário.",
+      "fact_en": "Ameloblasts derive from the inner enamel epithelium; odontoblasts differentiate from the dental papilla; acellular cementum comes from the dental follicle.",
+      "source_title": "Human tooth development (Wikipedia)",
+      "source_url": "https://en.wikipedia.org/wiki/Human_tooth_development"
+    },
+    {
+      "discipline": "Histologia e embriologia",
+      "fact_pt": "A calcificação do primeiro molar permanente inicia-se ao nascimento; a coroa completa-se aos 2,5–3 anos e a raiz aos 9–10 anos.",
+      "fact_en": "Calcification of the first permanent molar starts at birth; the crown is complete at 2.5–3 years and the root at 9–10 years.",
+      "source_title": "Human tooth development (Wikipedia)",
+      "source_url": "https://en.wikipedia.org/wiki/Human_tooth_development"
+    },
+    {
+      "discipline": "Histologia e embriologia",
+      "fact_pt": "O esmalte é o tecido mais mineralizado do corpo (cerca de 96% de mineral, principalmente hidroxiapatita), organizado em prismas (bastões).",
+      "fact_en": "Enamel is the most mineralised tissue in the body (about 96% mineral, mainly hydroxyapatite), organised in rods (prisms).",
+      "source_title": "Tooth enamel (Wikipedia)",
+      "source_url": "https://en.wikipedia.org/wiki/Tooth_enamel"
+    },
+    {
+      "discipline": "Histologia e embriologia",
+      "fact_pt": "O esmalte maduro é acelular e não se regenera: os ameloblastos são perdidos antes da erupção, após o estágio de maturação.",
+      "fact_en": "Mature enamel is acellular and cannot regenerate: ameloblasts are lost before eruption, after the maturation stage.",
+      "source_title": "Tooth enamel (Wikipedia)",
+      "source_url": "https://en.wikipedia.org/wiki/Tooth_enamel"
+    },
+    {
+      "discipline": "Histologia e embriologia",
+      "fact_pt": "O pH crítico de desmineralização do esmalte é geralmente aceito como 5,5; a espessura chega a cerca de 2,5 mm nas cúspides.",
+      "fact_en": "The critical pH for enamel demineralisation is generally accepted as 5.5; thickness reaches about 2.5 mm at the cusps.",
+      "source_title": "Tooth enamel (Wikipedia)",
+      "source_url": "https://en.wikipedia.org/wiki/Tooth_enamel"
+    },
+    {
+      "discipline": "Cariologia e flúor",
+      "fact_pt": "Teor ideal de flúor na água de abastecimento: 0,7 ppm (0,7 mg F/L) na maior parte do Brasil e 0,8 ppm na maior parte da Região Sul; o VMP legal é 1,5 ppm.",
+      "fact_en": "Optimal water fluoride: 0.7 ppm (0.7 mg F/L) in most of Brazil and 0.8 ppm in most of the South; the legal maximum is 1.5 ppm.",
+      "source_title": "Guia de recomendações para o uso de fluoretos no Brasil",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_recomendacoes_uso_fluoretos.pdf"
+    },
+    {
+      "discipline": "Cariologia e flúor",
+      "fact_pt": "Dentifrício convencional tem 1.000–1.100 ppm F; a norma brasileira (Res. 79/2000) limita a no máximo 0,15% F (1.500 ppm); dentifrícios de baixa concentração (~500 ppm) não são recomendados.",
+      "fact_en": "Conventional toothpaste has 1,000–1,100 ppm F; Brazilian rules (Res. 79/2000) cap it at 0.15% F (1,500 ppm); low-fluoride (~500 ppm) pastes are not recommended.",
+      "source_title": "Guia de recomendações para o uso de fluoretos no Brasil",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_recomendacoes_uso_fluoretos.pdf"
+    },
+    {
+      "discipline": "Cariologia e flúor",
+      "fact_pt": "Crianças devem usar pequena quantidade de dentifrício fluoretado, cerca de 0,3 g (grão de arroz/ervilha), escovação até 2x/dia supervisionada e cuspir o excesso.",
+      "fact_en": "Children should use a small amount of fluoride toothpaste, about 0.3 g (rice grain/pea), brushing up to twice daily under supervision and spitting out the excess.",
+      "source_title": "Guia de recomendações para o uso de fluoretos no Brasil",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_recomendacoes_uso_fluoretos.pdf"
+    },
+    {
+      "discipline": "Cariologia e flúor",
+      "fact_pt": "Bochecho de NaF: 0,05% diário ou 0,2% semanal; 10 mL por 1 minuto; contraindicado em pré-escolares; em programas, pelo menos 25 bochechos semanais por ano.",
+      "fact_en": "NaF mouthrinse: 0.05% daily or 0.2% weekly; 10 mL for 1 minute; contraindicated in preschool children; programmes need at least 25 weekly rinses per year.",
+      "source_title": "Guia de recomendações para o uso de fluoretos no Brasil",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_recomendacoes_uso_fluoretos.pdf"
+    },
+    {
+      "discipline": "Cariologia e flúor",
+      "fact_pt": "Métodos coletivos de flúor (bochecho, gel) são indicados quando: água sem flúor ou ≤0,54 ppm, CPO-D médio >3 aos 12 anos, <30% livres de cárie aos 12 anos ou baixa exposição a dentifrício.",
+      "fact_en": "Community fluoride programmes (rinse, gel) are indicated when water is unfluoridated or ≤0.54 ppm, mean DMFT >3 at age 12, <30% caries-free at 12, or low toothpaste exposure.",
+      "source_title": "Guia de recomendações para o uso de fluoretos no Brasil",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_recomendacoes_uso_fluoretos.pdf"
+    },
+    {
+      "discipline": "Cariologia e flúor",
+      "fact_pt": "Gel de flúor-fosfato acidulado (FFA): 1,23% F em ácido ortofosfórico 0,1 M por 4 minutos; uso populacional semestral ou quadrimestral.",
+      "fact_en": "Acidulated phosphate fluoride (APF) gel: 1.23% F in 0.1 M orthophosphoric acid for 4 minutes; community use every 6 or 4 months.",
+      "source_title": "Guia de recomendações para o uso de fluoretos no Brasil",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_recomendacoes_uso_fluoretos.pdf"
+    },
+    {
+      "discipline": "Cariologia e flúor",
+      "fact_pt": "Verniz fluoretado com eficácia documentada: NaF 2,26% (23.000 ppm F) em verniz de colofônia; ≥2 aplicações/ano em pacientes com atividade de cárie (2–4/ano em programas); redução média de cárie de ~46%.",
+      "fact_en": "Fluoride varnish with documented efficacy: 2.26% NaF (23,000 ppm F) in colophony varnish; ≥2 applications/year for caries-active patients (2–4/year in programmes); mean caries reduction ~46%.",
+      "source_title": "Guia de recomendações para o uso de fluoretos no Brasil",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_recomendacoes_uso_fluoretos.pdf"
+    },
+    {
+      "discipline": "Cariologia e flúor",
+      "fact_pt": "A Dose Provavelmente Tóxica (DPT) de flúor é 5,0 mg F/kg de peso corporal.",
+      "fact_en": "The Probably Toxic Dose (PTD) of fluoride is 5.0 mg F/kg body weight.",
+      "source_title": "Guia de recomendações para o uso de fluoretos no Brasil",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_recomendacoes_uso_fluoretos.pdf"
+    },
+    {
+      "discipline": "Cariologia e flúor",
+      "fact_pt": "Fluorose esteticamente aceitável: limite de ingestão de 0,05–0,07 mg F/kg/dia; período crítico de exposição do nascimento até cerca de 8 anos.",
+      "fact_en": "Aesthetically acceptable fluorosis threshold: intake of 0.05–0.07 mg F/kg/day; critical exposure window from birth to about 8 years.",
+      "source_title": "Guia de recomendações para o uso de fluoretos no Brasil",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_recomendacoes_uso_fluoretos.pdf"
+    },
+    {
+      "discipline": "Cariologia e flúor",
+      "fact_pt": "A prescrição de flúor pré-natal (gestantes) não é recomendada por falta de evidência de efeito anticárie nos dentes decíduos.",
+      "fact_en": "Prenatal fluoride supplements are not recommended due to lack of evidence of anticaries effect on primary teeth.",
+      "source_title": "Guia de recomendações para o uso de fluoretos no Brasil",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_recomendacoes_uso_fluoretos.pdf"
+    },
+    {
+      "discipline": "Cariologia e flúor",
+      "fact_pt": "ICDAS II: código 0 = hígido; 1 = primeira alteração visual vista só após ~5 s de secagem; 2 = alteração visível já úmida; 3 = ruptura localizada do esmalte sem dentina visível; 4 = sombra escura de dentina; 5 = cavidade com dentina visível; 6 = cavidade extensa.",
+      "fact_en": "ICDAS II: 0 = sound; 1 = first visual change seen only after ~5 s air-drying; 2 = distinct change visible when wet; 3 = localised enamel breakdown without visible dentine; 4 = underlying dark dentine shadow; 5 = distinct cavity with visible dentine; 6 = extensive cavity.",
+      "source_title": "ICDAS II criteria (International Caries Detection and Assessment System): a review",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5573507/"
+    },
+    {
+      "discipline": "Cariologia e flúor",
+      "fact_pt": "Mancha branca visível apenas após secagem limita-se à metade externa do esmalte; cavidades com dentina visível atingem o terço interno da dentina (correlação de Ekstrand).",
+      "fact_en": "A white spot visible only after air-drying is limited to the outer half of enamel; cavities with visible dentine reach the inner third of dentine (Ekstrand correlation).",
+      "source_title": "ICDAS II criteria (International Caries Detection and Assessment System): a review",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5573507/"
+    },
+    {
+      "discipline": "Cariologia e flúor",
+      "fact_pt": "A OMS recomenda escovação 2x/dia com dentifrício de 1.000 a 1.500 ppm F; as doenças bucais afetam quase 3,7 bilhões de pessoas.",
+      "fact_en": "WHO recommends twice-daily brushing with 1,000–1,500 ppm F toothpaste; oral diseases affect nearly 3.7 billion people.",
+      "source_title": "Oral health – WHO fact sheet",
+      "source_url": "https://www.who.int/news-room/fact-sheets/detail/oral-health"
+    },
+    {
+      "discipline": "Dentística e materiais",
+      "fact_pt": "TRA (Tratamento Restaurador Atraumático): preparo sem anestesia, remoção do tecido cariado amolecido com instrumentos manuais e selamento com cimento de ionômero de vidro.",
+      "fact_en": "ART (Atraumatic Restorative Treatment): no anaesthesia, removal of softened carious tissue with hand instruments and sealing with glass-ionomer cement.",
+      "source_title": "Cadernos de Atenção Básica nº 17 – Saúde Bucal",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal.pdf"
+    },
+    {
+      "discipline": "Dentística e materiais",
+      "fact_pt": "Restaurações de ionômero de vidro de alta viscosidade em superfícies de esforço tiveram sobrevida igual ou superior à de restaurações de amálgama comparáveis (revisão sistemática citada pela FDI).",
+      "fact_en": "High-viscosity glass-ionomer restorations on stress-bearing surfaces showed survival equal to or higher than comparable amalgam restorations (systematic review cited by FDI).",
+      "source_title": "Minimal intervention dentistry for managing dental caries – a review (FDI)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3490231/"
+    },
+    {
+      "discipline": "Dentística e materiais",
+      "fact_pt": "Restaurações ART de múltiplas superfícies em molares decíduos têm sobrevida menor que as de superfície única.",
+      "fact_en": "Multiple-surface ART restorations in primary molars have lower survival than single-surface ones.",
+      "source_title": "Minimal intervention dentistry for managing dental caries – a review (FDI)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3490231/"
+    },
+    {
+      "discipline": "Dentística e materiais",
+      "fact_pt": "Selantes ART de ionômero de alta viscosidade mostraram incidência média de lesões em dentina de 1% ao ano nos primeiros 3 anos.",
+      "fact_en": "High-viscosity glass-ionomer ART sealants showed a mean dentine lesion incidence of 1% per year over the first 3 years.",
+      "source_title": "Minimal intervention dentistry for managing dental caries – a review (FDI)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3490231/"
+    },
+    {
+      "discipline": "Dentística e materiais",
+      "fact_pt": "Não há evidência de ensaios clínicos randomizados a favor ou contra o efeito anticárie (cárie secundária) de restaurações de CIV/CIVMR; a retenção de selantes ionoméricos é menor que a dos resinosos.",
+      "fact_en": "There is no RCT evidence for or against an anticaries (secondary caries) effect of GIC/RMGIC restorations; glass-ionomer sealants have lower retention than resin sealants.",
+      "source_title": "Guia de recomendações para o uso de fluoretos no Brasil",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_recomendacoes_uso_fluoretos.pdf"
+    },
+    {
+      "discipline": "Dentística e materiais",
+      "fact_pt": "Os principais íons liberados pelos cimentos de ionômero de vidro são flúor, alumínio e cálcio; a família dos CIV é capaz de se 'recarregar' de flúor.",
+      "fact_en": "The main ions released by glass-ionomer cements are fluoride, aluminium and calcium; GICs can be 'recharged' with fluoride.",
+      "source_title": "Commercially Available Fluoride-Releasing Restorative Materials: A Review and a Proposal for Classification",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7287768/"
+    },
+    {
+      "discipline": "Dentística e materiais",
+      "fact_pt": "CIV convencionais, de alta viscosidade e modificados por resina apresentam pico inicial de liberação de flúor; compômeros e giômeros não apresentam esse pico.",
+      "fact_en": "Conventional, high-viscosity and resin-modified GICs show an initial fluoride-release burst; compomers and giomers do not.",
+      "source_title": "Commercially Available Fluoride-Releasing Restorative Materials: A Review and a Proposal for Classification",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7287768/"
+    },
+    {
+      "discipline": "Dentística e materiais",
+      "fact_pt": "Compômeros não têm versões bulk-fill e devem ser inseridos em camadas de 2 mm.",
+      "fact_en": "Compomers have no bulk-fill versions and must be placed in 2 mm increments.",
+      "source_title": "Commercially Available Fluoride-Releasing Restorative Materials: A Review and a Proposal for Classification",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7287768/"
+    },
+    {
+      "discipline": "Dentística e materiais",
+      "fact_pt": "Em aumento de coroa clínica, o padrão normal do espaço biológico considerado é de 3 mm (usar a distância JCE–crista óssea do dente vizinho como referência).",
+      "fact_en": "In crown lengthening, the normal biological width reference is 3 mm (use the CEJ–bone crest distance of the adjacent tooth as reference).",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Periodontia",
+      "fact_pt": "Estágio I: perda de inserção clínica (CAL) interproximal de 1–2 mm, perda óssea radiográfica no terço coronal (<15%), sem perda dentária, profundidade de sondagem máxima ≤4 mm.",
+      "fact_en": "Stage I: interdental CAL 1–2 mm, radiographic bone loss in the coronal third (<15%), no tooth loss, maximum probing depth ≤4 mm.",
+      "source_title": "Staging and Grading Periodontitis (AAP/EFP 2017 World Workshop)",
+      "source_url": "https://www.perio.org/wp-content/uploads/2019/08/Staging-and-Grading-Periodontitis.pdf"
+    },
+    {
+      "discipline": "Periodontia",
+      "fact_pt": "Estágio II: CAL 3–4 mm, perda óssea de 15–33%, sem perda dentária por periodontite, sondagem máxima ≤5 mm, perda óssea majoritariamente horizontal.",
+      "fact_en": "Stage II: CAL 3–4 mm, bone loss 15–33%, no tooth loss due to periodontitis, max probing depth ≤5 mm, mostly horizontal bone loss.",
+      "source_title": "Staging and Grading Periodontitis (AAP/EFP 2017 World Workshop)",
+      "source_url": "https://www.perio.org/wp-content/uploads/2019/08/Staging-and-Grading-Periodontitis.pdf"
+    },
+    {
+      "discipline": "Periodontia",
+      "fact_pt": "Estágio III: CAL ≥5 mm, perda óssea até o terço médio da raiz ou além, perda de ≤4 dentes por periodontite; complexidade: sondagem ≥6 mm, defeito vertical ≥3 mm, furca classe II/III.",
+      "fact_en": "Stage III: CAL ≥5 mm, bone loss to the middle third of the root or beyond, loss of ≤4 teeth to periodontitis; complexity: PD ≥6 mm, vertical defect ≥3 mm, class II/III furcation.",
+      "source_title": "Staging and Grading Periodontitis (AAP/EFP 2017 World Workshop)",
+      "source_url": "https://www.perio.org/wp-content/uploads/2019/08/Staging-and-Grading-Periodontitis.pdf"
+    },
+    {
+      "discipline": "Periodontia",
+      "fact_pt": "Estágio IV: perda de ≥5 dentes por periodontite e necessidade de reabilitação complexa (disfunção mastigatória, mobilidade grau 2, colapso de mordida, <20 dentes remanescentes/10 pares antagonistas).",
+      "fact_en": "Stage IV: loss of ≥5 teeth to periodontitis and need for complex rehabilitation (masticatory dysfunction, mobility degree 2, bite collapse, <20 remaining teeth/10 opposing pairs).",
+      "source_title": "Staging and Grading Periodontitis (AAP/EFP 2017 World Workshop)",
+      "source_url": "https://www.perio.org/wp-content/uploads/2019/08/Staging-and-Grading-Periodontitis.pdf"
+    },
+    {
+      "discipline": "Periodontia",
+      "fact_pt": "Extensão: localizada (<30% dos dentes), generalizada, ou padrão molar/incisivo.",
+      "fact_en": "Extent: localised (<30% of teeth), generalised, or molar/incisor pattern.",
+      "source_title": "Staging and Grading Periodontitis (AAP/EFP 2017 World Workshop)",
+      "source_url": "https://www.perio.org/wp-content/uploads/2019/08/Staging-and-Grading-Periodontitis.pdf"
+    },
+    {
+      "discipline": "Periodontia",
+      "fact_pt": "Graduação: assumir grau B e buscar evidência para A ou C; razão % perda óssea/idade <0,25 = A, 0,25–1,0 = B, >1,0 = C; evidência direta em 5 anos: sem perda = A, <2 mm = B, ≥2 mm = C.",
+      "fact_en": "Grading: assume grade B and seek evidence for A or C; % bone loss/age <0.25 = A, 0.25–1.0 = B, >1.0 = C; direct 5-year evidence: no loss = A, <2 mm = B, ≥2 mm = C.",
+      "source_title": "Staging and Grading Periodontitis (AAP/EFP 2017 World Workshop)",
+      "source_url": "https://www.perio.org/wp-content/uploads/2019/08/Staging-and-Grading-Periodontitis.pdf"
+    },
+    {
+      "discipline": "Periodontia",
+      "fact_pt": "Modificadores de grau: fumante de <10 cigarros/dia = grau B, ≥10/dia = grau C; diabético com HbA1c <7,0% = B, ≥7,0% = C.",
+      "fact_en": "Grade modifiers: smoker <10 cigarettes/day = grade B, ≥10/day = grade C; diabetic with HbA1c <7.0% = B, ≥7.0% = C.",
+      "source_title": "Staging and Grading Periodontitis (AAP/EFP 2017 World Workshop)",
+      "source_url": "https://www.perio.org/wp-content/uploads/2019/08/Staging-and-Grading-Periodontitis.pdf"
+    },
+    {
+      "discipline": "Periodontia",
+      "fact_pt": "Na classificação de 2017/2018, periodontite crônica e agressiva foram reagrupadas sob o termo único 'periodontite', descrita por estágio e grau.",
+      "fact_en": "In the 2017/2018 classification, chronic and aggressive periodontitis were merged into a single 'periodontitis', described by stage and grade.",
+      "source_title": "2017 Classification of Periodontal and Peri-Implant Diseases and Conditions (AAP)",
+      "source_url": "https://www.perio.org/research-science/2017-classification-of-periodontal-and-peri-implant-diseases-and-conditions/"
+    },
+    {
+      "discipline": "Periodontia",
+      "fact_pt": "EFP S3: a meta do tratamento é o fechamento de bolsas (PS ≤4 mm sem sangramento); se persistirem bolsas >4 mm com sangramento ou ≥6 mm, indica-se o 3º passo (cirúrgico).",
+      "fact_en": "EFP S3: the treatment endpoint is pocket closure (PPD ≤4 mm without bleeding); if pockets >4 mm with BOP or ≥6 mm persist, step 3 (surgery) is indicated.",
+      "source_title": "Treatment of stage I–III periodontitis – The EFP S3 level clinical practice guideline",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/"
+    },
+    {
+      "discipline": "Periodontia",
+      "fact_pt": "EFP S3: antibióticos sistêmicos não são recomendados rotineiramente como adjuvantes à instrumentação subgengival.",
+      "fact_en": "EFP S3: systemic antibiotics are not recommended routinely as adjuncts to subgingival instrumentation.",
+      "source_title": "Treatment of stage I–III periodontitis – The EFP S3 level clinical practice guideline",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/"
+    },
+    {
+      "discipline": "Periodontia",
+      "fact_pt": "EFP S3: recomenda-se cirurgia regenerativa para bolsas residuais profundas associadas a defeitos intraósseos de 3 mm ou mais.",
+      "fact_en": "EFP S3: regenerative surgery is recommended for residual deep pockets associated with intrabony defects of 3 mm or deeper.",
+      "source_title": "Treatment of stage I–III periodontitis – The EFP S3 level clinical practice guideline",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/"
+    },
+    {
+      "discipline": "Endodontia",
+      "fact_pt": "Pulpite irreversível sintomática: dor aguda ao estímulo térmico, dor que persiste (frequentemente ≥30 s após remover o estímulo), espontânea e/ou referida; a polpa vital inflamada não cicatriza e indica-se tratamento endodôntico.",
+      "fact_en": "Symptomatic irreversible pulpitis: sharp thermal pain that lingers (often ≥30 s after stimulus removal), spontaneous and/or referred pain; the inflamed vital pulp cannot heal and root canal treatment is indicated.",
+      "source_title": "Endodontic Diagnosis – AAE Colleagues for Excellence",
+      "source_url": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2023/12/Fall2013-EndoDiagnosis.pdf"
+    },
+    {
+      "discipline": "Endodontia",
+      "fact_pt": "Pulpite reversível: diagnóstico clínico em que a inflamação deve se resolver e a polpa voltar ao normal após remoção da causa.",
+      "fact_en": "Reversible pulpitis: clinical diagnosis in which inflammation should resolve and the pulp return to normal once the cause is removed.",
+      "source_title": "Endodontic Diagnosis – AAE Colleagues for Excellence",
+      "source_url": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2023/12/Fall2013-EndoDiagnosis.pdf"
+    },
+    {
+      "discipline": "Endodontia",
+      "fact_pt": "Periodontite apical assintomática: inflamação e destruição do periodonto apical de origem pulpar, com radiolucidez apical e sem sintomas clínicos.",
+      "fact_en": "Asymptomatic apical periodontitis: inflammation and destruction of the apical periodontium of pulpal origin, with apical radiolucency and no clinical symptoms.",
+      "source_title": "Endodontic Diagnosis – AAE Colleagues for Excellence",
+      "source_url": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2023/12/Fall2013-EndoDiagnosis.pdf"
+    },
+    {
+      "discipline": "Endodontia",
+      "fact_pt": "ADA 2019: não prescrever antibiótico sistêmico para adultos imunocompetentes com pulpite irreversível sintomática, com ou sem periodontite apical sintomática (recomendação forte).",
+      "fact_en": "ADA 2019: do not prescribe systemic antibiotics for immunocompetent adults with symptomatic irreversible pulpitis, with or without symptomatic apical periodontitis (strong recommendation).",
+      "source_title": "Evidence-based clinical practice guideline on antibiotic use for the urgent management of pulpal- and periapical-related dental pain and intraoral swelling (ADA)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8270006/"
+    },
+    {
+      "discipline": "Endodontia",
+      "fact_pt": "ADA 2019: na necrose pulpar com abscesso apical agudo com envolvimento sistêmico, fazer tratamento definitivo urgente (pulpectomia/drenagem) associado a amoxicilina 500 mg 3x/dia ou penicilina V 500 mg 4x/dia por 3–7 dias.",
+      "fact_en": "ADA 2019: for pulp necrosis with acute apical abscess and systemic involvement, provide urgent definitive treatment (pulpectomy/drainage) plus amoxicillin 500 mg TID or penicillin VK 500 mg QID for 3–7 days.",
+      "source_title": "Evidence-based clinical practice guideline on antibiotic use for the urgent management of pulpal- and periapical-related dental pain and intraoral swelling (ADA)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8270006/"
+    },
+    {
+      "discipline": "Endodontia",
+      "fact_pt": "Protocolo do MS: o comprimento real de trabalho (CRT) é estabelecido 1 mm aquém do ápice radiográfico.",
+      "fact_en": "Brazilian MoH protocol: working length is set 1 mm short of the radiographic apex.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Endodontia",
+      "fact_pt": "Medicação intracanal (MS): polpa viva – neomicina + polimixina B (curativo de demora) ou pasta de hidróxido de cálcio; polpa necrosada – pasta de hidróxido de cálcio, clorexidina gel ou pasta iodoformada.",
+      "fact_en": "Intracanal medication (MoH): vital pulp – neomycin + polymyxin B dressing or calcium hydroxide paste; necrotic pulp – calcium hydroxide paste, chlorhexidine gel or iodoform paste.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Endodontia",
+      "fact_pt": "Antibiótico sistêmico em endodontia só é recomendado com sinais de disseminação local (celulite, linfadenite, trismo) ou sistêmica (febre, taquicardia) e em imunodeprimidos.",
+      "fact_en": "Systemic antibiotics in endodontics are only recommended with signs of local spread (cellulitis, lymphadenitis, trismus) or systemic involvement (fever, tachycardia), and in immunocompromised patients.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Endodontia",
+      "fact_pt": "Lesões endo-periodontais: tratar primeiro o canal e aguardar 30–90 dias de cicatrização antes da raspagem/alisamento radicular.",
+      "fact_en": "Endo-periodontal lesions: treat the root canal first and wait 30–90 days for healing before scaling and root planing.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Cirurgia e anestesia local",
+      "fact_pt": "Gestantes: anestésico de escolha é lidocaína 2% com epinefrina 1:100.000, limite de 3,6 mL (2 tubetes) por sessão; prilocaína e felipressina são contraindicadas.",
+      "fact_en": "Pregnant patients: drug of choice is 2% lidocaine with 1:100,000 epinephrine, limit 3.6 mL (2 cartridges) per session; prilocaine and felypressin are contraindicated.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Cirurgia e anestesia local",
+      "fact_pt": "Cardiopatas: usar vasoconstritor em baixa concentração (1:100.000 ou 1:200.000) na maioria dos casos, evitar sessões longas/estressantes e manter o paciente sentado alguns minutos ao final.",
+      "fact_en": "Cardiac patients: use low-concentration vasoconstrictor (1:100,000 or 1:200,000) in most cases, avoid long/stressful sessions and keep the patient seated for a few minutes at the end.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Cirurgia e anestesia local",
+      "fact_pt": "Antissepsia pré-operatória: extrabucal com clorexidina 2% ou 4% ou PVPI degermante; intrabucal com bochecho de clorexidina 0,12% por 1 minuto.",
+      "fact_en": "Pre-operative antisepsis: extraoral with 2% or 4% chlorhexidine or povidone-iodine scrub; intraoral 0.12% chlorhexidine rinse for 1 minute.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Cirurgia e anestesia local",
+      "fact_pt": "Pós-operatório de cirurgia oral: gelo nas primeiras 24–48 h, calor após 48 h, dieta líquida/pastosa fria por 1–2 dias e não bochechar nas primeiras 24–48 h.",
+      "fact_en": "After oral surgery: ice for the first 24–48 h, heat after 48 h, cold liquid/soft diet for 1–2 days and no rinsing in the first 24–48 h.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Cirurgia e anestesia local",
+      "fact_pt": "Clorexidina 0,12% (15 mL) de 12 em 12 horas durante os 7 dias em que a sutura estiver em posição.",
+      "fact_en": "0.12% chlorhexidine (15 mL) every 12 hours for the 7 days the sutures remain in place.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Cirurgia e anestesia local",
+      "fact_pt": "No momento da biópsia, se a pressão arterial estiver acima de 160 mmHg (sistólica) ou 110 mmHg (diastólica), o procedimento deve ser suspenso e o paciente encaminhado ao médico.",
+      "fact_en": "At biopsy, if blood pressure exceeds 160 mmHg systolic or 110 mmHg diastolic, the procedure should be postponed and the patient referred to the physician.",
+      "source_title": "Diagnóstico precoce do câncer de boca (INCA)",
+      "source_url": "https://ninho.inca.gov.br/jspui/handle/123456789/9496"
+    },
+    {
+      "discipline": "Cirurgia e anestesia local",
+      "fact_pt": "Meta-análise citada: articaína 4% teve maior probabilidade de sucesso anestésico que a lidocaína na região do primeiro molar (risco relativo 1,31); não é recomendada em menores de 4 anos.",
+      "fact_en": "Meta-analysis cited: 4% articaine was more likely than lidocaine to achieve anaesthetic success in the first-molar region (relative risk 1.31); not recommended under 4 years of age.",
+      "source_title": "Efficacy of dental local anesthetics: A review (J Dent Anesth Pain Med)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6323041/"
+    },
+    {
+      "discipline": "Cirurgia e anestesia local",
+      "fact_pt": "Na infiltração maxilar com lidocaína + epinefrina, 1,2 mL produziu início mais rápido, maior sucesso e maior duração que volumes <1,0 mL.",
+      "fact_en": "In maxillary infiltration with lidocaine + epinephrine, 1.2 mL gave faster onset, higher success and longer duration than volumes <1.0 mL.",
+      "source_title": "Efficacy of dental local anesthetics: A review (J Dent Anesth Pain Med)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6323041/"
+    },
+    {
+      "discipline": "Cirurgia e anestesia local",
+      "fact_pt": "O bloqueio infraorbitário intraoral foi ineficaz para anestesia pulpar de incisivos centrais/laterais e do primeiro molar, mas alcançou 75–92% em canino e pré-molares.",
+      "fact_en": "The intraoral infraorbital block was ineffective for pulpal anaesthesia of central/lateral incisors and first molar, but reached 75–92% for canine and premolars.",
+      "source_title": "Efficacy of dental local anesthetics: A review (J Dent Anesth Pain Med)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6323041/"
+    },
+    {
+      "discipline": "Farmacologia (antibióticos, analgésicos, profilaxia)",
+      "fact_pt": "ADA 2024: para exodontia simples/cirúrgica e dor de dente, 1ª linha = AINE (ibuprofeno 400 mg ou naproxeno sódico 440 mg) isolado ou associado a paracetamol 500 mg.",
+      "fact_en": "ADA 2024: for simple/surgical extraction and toothache, first line = NSAID (ibuprofen 400 mg or naproxen sodium 440 mg) alone or combined with acetaminophen 500 mg.",
+      "source_title": "Evidence-based clinical practice guideline for the pharmacologic management of acute dental pain in adolescents, adults, and older adults (ADA/Pitt/Penn)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10919895/"
+    },
+    {
+      "discipline": "Farmacologia (antibióticos, analgésicos, profilaxia)",
+      "fact_pt": "Doses diárias máximas citadas: ibuprofeno 2.400 mg, naproxeno sódico 1.100 mg e paracetamol (acetaminofeno) 4.000 mg.",
+      "fact_en": "Maximum daily doses cited: ibuprofen 2,400 mg, naproxen sodium 1,100 mg and acetaminophen 4,000 mg.",
+      "source_title": "Evidence-based clinical practice guideline for the pharmacologic management of acute dental pain in adolescents, adults, and older adults (ADA/Pitt/Penn)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10919895/"
+    },
+    {
+      "discipline": "Farmacologia (antibióticos, analgésicos, profilaxia)",
+      "fact_pt": "Se AINE contraindicado: paracetamol isolado em dose terapêutica plena (ex.: 1.000 mg); opioides apenas quando a 1ª linha falha ou é contraindicada, evitando prescrição 'por via das dúvidas'.",
+      "fact_en": "If NSAIDs are contraindicated: acetaminophen alone at full dose (e.g., 1,000 mg); opioids only when first line fails or is contraindicated, avoiding 'just-in-case' prescribing.",
+      "source_title": "Evidence-based clinical practice guideline for the pharmacologic management of acute dental pain in adolescents, adults, and older adults (ADA/Pitt/Penn)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10919895/"
+    },
+    {
+      "discipline": "Farmacologia (antibióticos, analgésicos, profilaxia)",
+      "fact_pt": "ADA 2019 – alérgicos à penicilina (com anafilaxia/angioedema/urticária): azitromicina 500 mg no 1º dia e 250 mg por mais 4 dias, ou clindamicina 300 mg 4x/dia por 3–7 dias.",
+      "fact_en": "ADA 2019 – penicillin-allergic (anaphylaxis/angioedema/hives): azithromycin 500 mg on day 1 then 250 mg for 4 more days, or clindamycin 300 mg QID for 3–7 days.",
+      "source_title": "Evidence-based clinical practice guideline on antibiotic use for the urgent management of pulpal- and periapical-related dental pain and intraoral swelling (ADA)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8270006/"
+    },
+    {
+      "discipline": "Farmacologia (antibióticos, analgésicos, profilaxia)",
+      "fact_pt": "A clindamicina aumenta substancialmente o risco de infecção por Clostridioides difficile mesmo após dose única; a azitromicina tem taxas de resistência mais altas.",
+      "fact_en": "Clindamycin substantially increases Clostridioides difficile infection risk even after a single dose; azithromycin has higher resistance rates.",
+      "source_title": "Evidence-based clinical practice guideline on antibiotic use for the urgent management of pulpal- and periapical-related dental pain and intraoral swelling (ADA)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8270006/"
+    },
+    {
+      "discipline": "Farmacologia (antibióticos, analgésicos, profilaxia)",
+      "fact_pt": "Reavaliar o paciente em até 3 dias e suspender o antibiótico 24 horas após a resolução dos sintomas.",
+      "fact_en": "Re-evaluate the patient within 3 days and stop the antibiotic 24 hours after symptoms resolve.",
+      "source_title": "Evidence-based clinical practice guideline on antibiotic use for the urgent management of pulpal- and periapical-related dental pain and intraoral swelling (ADA)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8270006/"
+    },
+    {
+      "discipline": "Farmacologia (antibióticos, analgésicos, profilaxia)",
+      "fact_pt": "Profilaxia de endocardite (MS, adaptado da AHA): dose única 30–60 min antes – amoxicilina 2 g (criança 50 mg/kg); alternativas orais: cefalexina 2 g (50 mg/kg), clindamicina 600 mg (20 mg/kg) ou azitromicina 500 mg (15 mg/kg).",
+      "fact_en": "Endocarditis prophylaxis (MoH, adapted from AHA): single dose 30–60 min before – amoxicillin 2 g (child 50 mg/kg); oral alternatives: cephalexin 2 g (50 mg/kg), clindamycin 600 mg (20 mg/kg) or azithromycin 500 mg (15 mg/kg).",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Farmacologia (antibióticos, analgésicos, profilaxia)",
+      "fact_pt": "AHA 2021: a manutenção de boa saúde bucal e cuidados odontológicos regulares são muito mais importantes para prevenir endocardite por estreptococos viridans do que a profilaxia antibiótica para um procedimento.",
+      "fact_en": "AHA 2021: maintaining good oral health and regular dental care is far more important to prevent viridans streptococcal endocarditis than antibiotic prophylaxis for a procedure.",
+      "source_title": "Prevention of Viridans Group Streptococcal Infective Endocarditis – AHA Scientific Statement",
+      "source_url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000000969"
+    },
+    {
+      "discipline": "Farmacologia (antibióticos, analgésicos, profilaxia)",
+      "fact_pt": "Gestantes: analgésicos indicados paracetamol ou dipirona; antibióticos penicilinas e cefalosporinas; evitar anti-inflamatórios.",
+      "fact_en": "Pregnancy: recommended analgesics are paracetamol or dipyrone; antibiotics penicillins and cephalosporins; avoid NSAIDs.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Farmacologia (antibióticos, analgésicos, profilaxia)",
+      "fact_pt": "Infecção pós-operatória periodontal/cirúrgica (MS): amoxicilina 500 mg 8/8 h ou, em alérgicos, clindamicina 300 mg 6/6 h, ambas por 7 dias.",
+      "fact_en": "Post-operative periodontal/surgical infection (MoH): amoxicillin 500 mg every 8 h or, if allergic, clindamycin 300 mg every 6 h, both for 7 days.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Radiologia",
+      "fact_pt": "Interproximais posteriores em retorno: crianças/adolescentes com cárie clínica ou risco aumentado a cada 6–12 meses; adultos com risco aumentado a cada 6–18 meses (se as proximais não puderem ser vistas ou sondadas).",
+      "fact_en": "Recall posterior bitewings: children/adolescents with clinical caries or increased risk every 6–12 months; adults with increased risk every 6–18 months (if proximal surfaces cannot be seen or probed).",
+      "source_title": "Dental Radiographic Examinations: Recommendations for Patient Selection and Limiting Radiation Exposure (ADA/FDA)",
+      "source_url": "https://www.fda.gov/media/84818/download"
+    },
+    {
+      "discipline": "Radiologia",
+      "fact_pt": "Sem cárie clínica nem risco aumentado: interproximais a cada 12–24 meses (dentição decídua/mista), 18–36 meses (adolescente) e 24–36 meses (adulto).",
+      "fact_en": "No clinical caries and no increased risk: bitewings every 12–24 months (primary/mixed dentition), 18–36 months (adolescent) and 24–36 months (adult).",
+      "source_title": "Dental Radiographic Examinations: Recommendations for Patient Selection and Limiting Radiation Exposure (ADA/FDA)",
+      "source_url": "https://www.fda.gov/media/84818/download"
+    },
+    {
+      "discipline": "Radiologia",
+      "fact_pt": "Na dentição decídua a cárie leva cerca de 1 ano para atravessar a metade externa do esmalte e mais ~1 ano a interna; no permanente, em média mais de 3 anos para atravessar o esmalte.",
+      "fact_en": "In primary teeth caries takes about 1 year through the outer half of enamel and ~1 more year through the inner half; in permanent teeth, on average over 3 years through enamel.",
+      "source_title": "Dental Radiographic Examinations: Recommendations for Patient Selection and Limiting Radiation Exposure (ADA/FDA)",
+      "source_url": "https://www.fda.gov/media/84818/download"
+    },
+    {
+      "discipline": "Radiologia",
+      "fact_pt": "Colimação retangular reduz a dose em até 5 vezes em relação à circular; o feixe não deve exceder o receptor em mais de 2% da distância fonte-receptor.",
+      "fact_en": "Rectangular collimation reduces dose up to fivefold versus circular; the beam should not exceed the receptor by more than 2% of the source-to-image distance.",
+      "source_title": "Dental Radiographic Examinations: Recommendations for Patient Selection and Limiting Radiation Exposure (ADA/FDA)",
+      "source_url": "https://www.fda.gov/media/84818/download"
+    },
+    {
+      "discipline": "Radiologia",
+      "fact_pt": "Filme F-speed reduz a exposição em 20–50% em relação ao E-speed; distância fonte-pele de 40 cm (vs 20 cm) reduz a exposição em 10–25%.",
+      "fact_en": "F-speed film reduces exposure by 20–50% compared with E-speed; a 40 cm (vs 20 cm) source-to-skin distance reduces exposure by 10–25%.",
+      "source_title": "Dental Radiographic Examinations: Recommendations for Patient Selection and Limiting Radiation Exposure (ADA/FDA)",
+      "source_url": "https://www.fda.gov/media/84818/download"
+    },
+    {
+      "discipline": "Radiologia",
+      "fact_pt": "Protetores de tireoide e aventais devem ser usados quando apropriado e guardados pendurados ou estendidos, nunca dobrados (princípio ALARA).",
+      "fact_en": "Thyroid collars and aprons should be used when appropriate and stored hung or flat, never folded (ALARA principle).",
+      "source_title": "Dental Radiographic Examinations: Recommendations for Patient Selection and Limiting Radiation Exposure (ADA/FDA)",
+      "source_url": "https://www.fda.gov/media/84818/download"
+    },
+    {
+      "discipline": "Radiologia",
+      "fact_pt": "Doses efetivas médias (2010–2020): intraoral 1,32 µSv, panorâmica 17,93 µSv e TCFC 121,09 µSv (intraoral ≈1% e panorâmica ≈15% da TCFC).",
+      "fact_en": "Mean effective doses (2010–2020): intraoral 1.32 µSv, panoramic 17.93 µSv and CBCT 121.09 µSv (intraoral ≈1% and panoramic ≈15% of CBCT).",
+      "source_title": "A Review of Doses for Dental Imaging in 2010–2020 and Development of a Web Dose Calculator",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8767401/"
+    },
+    {
+      "discipline": "Radiologia",
+      "fact_pt": "Na TCFC, campo de visão grande (>150 cm²) gera dose efetiva cerca de 1,6 vez maior que campo pequeno (<50 cm²).",
+      "fact_en": "In CBCT, a large field of view (>150 cm²) gives about 1.6 times the effective dose of a small field (<50 cm²).",
+      "source_title": "A Review of Doses for Dental Imaging in 2010–2020 and Development of a Web Dose Calculator",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8767401/"
+    },
+    {
+      "discipline": "Radiologia",
+      "fact_pt": "Na gestação, o 1º trimestre é o período menos adequado ao tratamento e devem-se evitar, principalmente, tomadas radiográficas.",
+      "fact_en": "In pregnancy, the first trimester is the least suitable period for treatment and radiographs in particular should be avoided.",
+      "source_title": "Cadernos de Atenção Básica nº 17 – Saúde Bucal",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal.pdf"
+    },
+    {
+      "discipline": "Odontopediatria e traumatismo dentário",
+      "fact_pt": "Dentes decíduos avulsionados não devem ser reimplantados.",
+      "fact_en": "Avulsed primary teeth must not be replanted.",
+      "source_title": "Diretrizes da IADT para o manejo de lesões dentárias traumáticas (tradução em português, 2020)",
+      "source_url": "https://iadt-dentaltrauma.org/wp-content/uploads/2024/02/Portuguese_IADT_Guidelines_FULL2020.pdf"
+    },
+    {
+      "discipline": "Odontopediatria e traumatismo dentário",
+      "fact_pt": "Meios de armazenamento do dente avulsionado, em ordem de preferência: leite, HBSS, saliva e soro fisiológico; água é ruim, mas melhor que deixar o dente seco.",
+      "fact_en": "Storage media for an avulsed tooth, in order of preference: milk, HBSS, saliva and saline; water is poor but better than keeping the tooth dry.",
+      "source_title": "Diretrizes da IADT para o manejo de lesões dentárias traumáticas (tradução em português, 2020)",
+      "source_url": "https://iadt-dentaltrauma.org/wp-content/uploads/2024/02/Portuguese_IADT_Guidelines_FULL2020.pdf"
+    },
+    {
+      "discipline": "Odontopediatria e traumatismo dentário",
+      "fact_pt": "Após 30 minutos de tempo extra-alveolar a seco, a maioria das células do ligamento periodontal está inviável; >60 min extra-alveolar = células provavelmente inviáveis.",
+      "fact_en": "After 30 minutes of dry extra-oral time most PDL cells are non-viable; >60 min extra-oral = cells probably non-viable.",
+      "source_title": "Diretrizes da IADT para o manejo de lesões dentárias traumáticas (tradução em português, 2020)",
+      "source_url": "https://iadt-dentaltrauma.org/wp-content/uploads/2024/02/Portuguese_IADT_Guidelines_FULL2020.pdf"
+    },
+    {
+      "discipline": "Odontopediatria e traumatismo dentário",
+      "fact_pt": "Dente permanente reimplantado: contenção flexível por 2 semanas (fio até 0,016\" / 0,4 mm ou nylon 0,13–0,25 mm); com fratura alveolar, contenção mais rígida por cerca de 4 semanas.",
+      "fact_en": "Replanted permanent tooth: flexible splint for 2 weeks (wire up to 0.016\" / 0.4 mm or 0.13–0.25 mm nylon); with alveolar fracture, a more rigid splint for about 4 weeks.",
+      "source_title": "Diretrizes da IADT para o manejo de lesões dentárias traumáticas (tradução em português, 2020)",
+      "source_url": "https://iadt-dentaltrauma.org/wp-content/uploads/2024/02/Portuguese_IADT_Guidelines_FULL2020.pdf"
+    },
+    {
+      "discipline": "Odontopediatria e traumatismo dentário",
+      "fact_pt": "Em dente permanente com rizogênese completa reimplantado, iniciar o tratamento endodôntico em até 2 semanas; verificar a proteção antitetânica.",
+      "fact_en": "In a replanted permanent tooth with closed apex, start endodontic treatment within 2 weeks; check tetanus protection.",
+      "source_title": "Diretrizes da IADT para o manejo de lesões dentárias traumáticas (tradução em português, 2020)",
+      "source_url": "https://iadt-dentaltrauma.org/wp-content/uploads/2024/02/Portuguese_IADT_Guidelines_FULL2020.pdf"
+    },
+    {
+      "discipline": "Odontopediatria e traumatismo dentário",
+      "fact_pt": "Fratura radicular: reposicionar e conter com contenção flexível por 4 semanas; se a fratura for próxima à região cervical, a contenção pode ser mantida por até 4 meses.",
+      "fact_en": "Root fracture: reposition and splint flexibly for 4 weeks; if the fracture is near the cervical area, the splint may stay up to 4 months.",
+      "source_title": "Diretrizes da IADT para o manejo de lesões dentárias traumáticas (tradução em português, 2020)",
+      "source_url": "https://iadt-dentaltrauma.org/wp-content/uploads/2024/02/Portuguese_IADT_Guidelines_FULL2020.pdf"
+    },
+    {
+      "discipline": "Odontopediatria e traumatismo dentário",
+      "fact_pt": "Contenção de 2 semanas na luxação extrusiva e de 4 semanas na luxação lateral (dentes permanentes).",
+      "fact_en": "Splint for 2 weeks in extrusive luxation and 4 weeks in lateral luxation (permanent teeth).",
+      "source_title": "Diretrizes da IADT para o manejo de lesões dentárias traumáticas (tradução em português, 2020)",
+      "source_url": "https://iadt-dentaltrauma.org/wp-content/uploads/2024/02/Portuguese_IADT_Guidelines_FULL2020.pdf"
+    },
+    {
+      "discipline": "Odontopediatria e traumatismo dentário",
+      "fact_pt": "Após reimplante, amoxicilina ou penicilina são os antibióticos de 1ª escolha; tetraciclinas (ex.: doxiciclina) em geral não são recomendadas para menores de 12 anos pelo risco de pigmentação.",
+      "fact_en": "After replantation, amoxicillin or penicillin are first-choice antibiotics; tetracyclines (e.g., doxycycline) are generally not recommended under 12 years due to discolouration risk.",
+      "source_title": "Diretrizes da IADT para o manejo de lesões dentárias traumáticas (tradução em português, 2020)",
+      "source_url": "https://iadt-dentaltrauma.org/wp-content/uploads/2024/02/Portuguese_IADT_Guidelines_FULL2020.pdf"
+    },
+    {
+      "discipline": "Odontopediatria e traumatismo dentário",
+      "fact_pt": "Orientar higiene com clorexidina 0,12% sem álcool por 1–2 semanas após o trauma; em crianças pequenas, aplicar com cotonete.",
+      "fact_en": "Advise 0.12% alcohol-free chlorhexidine for 1–2 weeks after trauma; in young children apply with a cotton swab.",
+      "source_title": "Diretrizes da IADT para o manejo de lesões dentárias traumáticas (tradução em português, 2020)",
+      "source_url": "https://iadt-dentaltrauma.org/wp-content/uploads/2024/02/Portuguese_IADT_Guidelines_FULL2020.pdf"
+    },
+    {
+      "discipline": "Odontopediatria e traumatismo dentário",
+      "fact_pt": "Sedação oral em odontopediatria (MS): midazolam 0,3–0,5 mg/kg VO 30–45 min antes; diazepam 0,2–0,3 mg/kg (máx. 20 mg) VO 45–60 min antes.",
+      "fact_en": "Oral sedation in paediatric dentistry (MoH): midazolam 0.3–0.5 mg/kg PO 30–45 min before; diazepam 0.2–0.3 mg/kg (max 20 mg) PO 45–60 min before.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Odontopediatria e traumatismo dentário",
+      "fact_pt": "SB Brasil 2010: aos 5 anos o ceo-d médio foi 2,43, com o componente cariado respondendo por mais de 80% do índice; 46,6% das crianças estavam livres de cárie.",
+      "fact_en": "SB Brasil 2010: at age 5 mean dmft was 2.43, with the decayed component accounting for over 80%; 46.6% of children were caries-free.",
+      "source_title": "SB Brasil 2010 – Pesquisa Nacional de Saúde Bucal: resultados principais",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/pesquisa_nacional_saude_bucal.pdf"
+    },
+    {
+      "discipline": "Ortodontia",
+      "fact_pt": "Classe I de Angle: a cúspide mesiovestibular do 1º molar superior permanente oclui no sulco vestibular do 1º molar inferior; a má oclusão é por posição dentária (apinhamento, mordida aberta/profunda, biprotrusão).",
+      "fact_en": "Angle Class I: the mesiobuccal cusp of the upper first permanent molar occludes in the buccal groove of the lower first molar; malocclusion is dental (crowding, open/deep bite, bimaxillary protrusion).",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Ortodontia",
+      "fact_pt": "Classe II (distoclusão): a cúspide MV do 1º molar superior oclui à frente do sulco vestibular do inferior; divisão 1 = incisivos superiores vestibularizados com overjet aumentado; divisão 2 = centrais verticalizados/lingualizados e laterais vestibularizados, com sobremordida exagerada.",
+      "fact_en": "Class II (distocclusion): the upper first molar MB cusp occludes anterior to the lower buccal groove; division 1 = proclined upper incisors with increased overjet; division 2 = retroclined central and proclined lateral incisors with deep overbite.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Ortodontia",
+      "fact_pt": "Classe III (mesioclusão): a cúspide MV do 1º molar superior oclui posteriormente ao sulco vestibular do inferior, frequentemente com compensação dentária; 'subdivisão' indica alteração unilateral.",
+      "fact_en": "Class III (mesiocclusion): the upper first molar MB cusp occludes posterior to the lower buccal groove, often with dental compensation; 'subdivision' denotes a unilateral relationship.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Ortodontia",
+      "fact_pt": "SB Brasil 2010 aos 5 anos: 77,1% com chave de caninos classe I; mordida aberta anterior 12,1%; mordida cruzada posterior 19,3%; mordida cruzada anterior 3,0%.",
+      "fact_en": "SB Brasil 2010 at age 5: 77.1% with Class I canine relationship; anterior open bite 12.1%; posterior crossbite 19.3%; anterior crossbite 3.0%.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Ortodontia",
+      "fact_pt": "Aos 12 anos, 37,7% apresentavam problemas oclusais: 20,0% leves, 11,2% oclusopatia severa e 6,5% muito severa.",
+      "fact_en": "At age 12, 37.7% had occlusal problems: 20.0% mild, 11.2% severe and 6.5% very severe malocclusion.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Ortodontia",
+      "fact_pt": "O SB Brasil 2010 avaliou oclusão aos 12 e 15–19 anos pelo Índice de Estética Dental (DAI), que combina 11 medidas em três dimensões: dentição, espaço e oclusão.",
+      "fact_en": "SB Brasil 2010 assessed occlusion at 12 and 15–19 years with the Dental Aesthetic Index (DAI), combining 11 measurements across dentition, space and occlusion.",
+      "source_title": "SB Brasil 2010 – Pesquisa Nacional de Saúde Bucal: resultados principais",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/pesquisa_nacional_saude_bucal.pdf"
+    },
+    {
+      "discipline": "Ortodontia",
+      "fact_pt": "Hábitos de sucção não nutritiva (dedo, chupeta) causam principalmente mordida aberta anterior e mordida cruzada posterior.",
+      "fact_en": "Non-nutritive sucking habits (thumb, pacifier) mainly cause anterior open bite and posterior crossbite.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Ortodontia",
+      "fact_pt": "Protocolo do MS: a partir dos 5 anos, com hábito e má oclusão, faz-se remoção ativa do hábito com grade lingual fixa (com ou sem pontas), encaminhando a psicólogo/fonoaudiólogo se persistir.",
+      "fact_en": "MoH protocol: from age 5, with a habit and malocclusion, actively remove the habit with a fixed lingual crib (with or without spurs), referring to psychology/speech therapy if it persists.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Prótese e implantes",
+      "fact_pt": "Prótese total: dimensão vertical de oclusão (DVO) = dimensão vertical de repouso medida com compasso de Willis menos 3–4 mm.",
+      "fact_en": "Complete dentures: occlusal vertical dimension (OVD) = rest vertical dimension measured with a Willis gauge minus 3–4 mm.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Prótese e implantes",
+      "fact_pt": "Pacientes com hiperplasias, cistos ósseos, raízes residuais, dentes inclusos ou lesões crônicas não devem ser moldados para prótese total antes do tratamento cirúrgico.",
+      "fact_en": "Patients with hyperplasia, bone cysts, retained roots, impacted teeth or chronic lesions must not have complete-denture impressions before surgical treatment.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Prótese e implantes",
+      "fact_pt": "Núcleo/pino intrarradicular: comprimento de 2/3 do remanescente, ou ≥ à porção coronária, ou até metade do alvéolo, mantendo pelo menos 3–5 mm de material obturador apical.",
+      "fact_en": "Post: length 2/3 of the remaining root, or ≥ the crown portion, or up to half the alveolar length, keeping at least 3–5 mm of apical root filling.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Prótese e implantes",
+      "fact_pt": "Moldes de alginato: lavar com spray ar/água (remove ~90% das bactérias) e desinfetar borrifando hipoclorito de sódio 1%, mantendo 10 minutos em recipiente fechado.",
+      "fact_en": "Alginate impressions: rinse with air/water spray (removes ~90% of bacteria) and disinfect by spraying 1% sodium hypochlorite, 10 minutes in a closed container.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Prótese e implantes",
+      "fact_pt": "Sobredentadura implantossuportada no SUS: instalação de no mínimo 2 e no máximo 4 implantes; em função tardia, o paciente retorna em 4–6 meses para a prótese definitiva.",
+      "fact_en": "Implant overdenture in the SUS: placement of at least 2 and at most 4 implants; with delayed loading the patient returns after 4–6 months for the definitive prosthesis.",
+      "source_title": "Manual de Especialidades em Saúde Bucal",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/manual_especialidades_saude_bucal.pdf"
+    },
+    {
+      "discipline": "Prótese e implantes",
+      "fact_pt": "Diabetes melito descompensado, detectado pela glicemia de jejum, contraindica o tratamento com implantes osseointegrados; coagulograma avalia uso de anticoagulantes.",
+      "fact_en": "Uncontrolled diabetes mellitus, detected by fasting glucose, contraindicates osseointegrated implants; coagulation tests assess anticoagulant use.",
+      "source_title": "Manual de Especialidades em Saúde Bucal",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/manual_especialidades_saude_bucal.pdf"
+    },
+    {
+      "discipline": "Prótese e implantes",
+      "fact_pt": "SB Brasil 2010 (65–74 anos): 63,1% usavam prótese total superior e 37,5% prótese total inferior; 15,4% necessitavam de prótese total nos dois maxilares.",
+      "fact_en": "SB Brasil 2010 (ages 65–74): 63.1% wore an upper complete denture and 37.5% a lower one; 15.4% needed complete dentures in both jaws.",
+      "source_title": "SB Brasil 2010 – Pesquisa Nacional de Saúde Bucal: resultados principais",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/pesquisa_nacional_saude_bucal.pdf"
+    },
+    {
+      "discipline": "Prótese e implantes",
+      "fact_pt": "No grupo de 65–74 anos o CPO-D foi 27,53, com o componente perdido respondendo por cerca de 92% do índice.",
+      "fact_en": "In the 65–74 age group DMFT was 27.53, with the missing component accounting for about 92% of the index.",
+      "source_title": "SB Brasil 2010 – Pesquisa Nacional de Saúde Bucal: resultados principais",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/pesquisa_nacional_saude_bucal.pdf"
+    },
+    {
+      "discipline": "Estomatologia / câncer bucal",
+      "fact_pt": "Qualquer lesão na boca que não cicatrize em até 15 dias precisa ser investigada; a confirmação diagnóstica é feita por biópsia e exame anatomopatológico.",
+      "fact_en": "Any oral lesion that does not heal within 15 days must be investigated; diagnosis is confirmed by biopsy and histopathology.",
+      "source_title": "Diagnóstico precoce do câncer de boca (INCA)",
+      "source_url": "https://ninho.inca.gov.br/jspui/handle/123456789/9496"
+    },
+    {
+      "discipline": "Estomatologia / câncer bucal",
+      "fact_pt": "O Caderno 17 (2008) recomendava referenciar lesões de tecidos moles que não regredissem em no máximo 3 semanas após remoção de fatores causais (ex.: dentes fraturados, próteses cortantes).",
+      "fact_en": "Caderno 17 (2008) recommended referral of soft-tissue lesions not regressing within 3 weeks after removing causal factors (e.g., fractured teeth, sharp dentures).",
+      "source_title": "Cadernos de Atenção Básica nº 17 – Saúde Bucal",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal.pdf"
+    },
+    {
+      "discipline": "Estomatologia / câncer bucal",
+      "fact_pt": "Tabagismo e etilismo, com efeito sinérgico, estão presentes em aproximadamente 90% dos casos de câncer de boca.",
+      "fact_en": "Smoking and alcohol, with a synergistic effect, are present in approximately 90% of oral cancer cases.",
+      "source_title": "Diagnóstico precoce do câncer de boca (INCA)",
+      "source_url": "https://ninho.inca.gov.br/jspui/handle/123456789/9496"
+    },
+    {
+      "discipline": "Estomatologia / câncer bucal",
+      "fact_pt": "A língua é o sítio mais acometido e o carcinoma de células escamosas (CCE) é o tipo histológico mais frequente; perfil típico: homem, >40 anos, tabagista, baixa renda/escolaridade.",
+      "fact_en": "The tongue is the most affected site and squamous cell carcinoma is the most frequent type; typical profile: male, >40 years, smoker, low income/education.",
+      "source_title": "Diagnóstico precoce do câncer de boca (INCA)",
+      "source_url": "https://ninho.inca.gov.br/jspui/handle/123456789/9496"
+    },
+    {
+      "discipline": "Estomatologia / câncer bucal",
+      "fact_pt": "O Brasil tem a maior incidência de câncer de boca da América do Sul (3,6/100 mil) e a segunda maior mortalidade (1,5/100 mil); mais de 60% dos casos tratados em 2004–2015 estavam no estádio IV.",
+      "fact_en": "Brazil has South America's highest oral cancer incidence (3.6/100,000) and second-highest mortality (1.5/100,000); over 60% of cases treated in 2004–2015 were stage IV.",
+      "source_title": "Diagnóstico precoce do câncer de boca (INCA)",
+      "source_url": "https://ninho.inca.gov.br/jspui/handle/123456789/9496"
+    },
+    {
+      "discipline": "Estomatologia / câncer bucal",
+      "fact_pt": "No Brasil o prazo legal para início do tratamento oncológico após diagnóstico é de 60 dias, mas 50% dos casos de câncer de boca diagnosticados em 2020 foram tratados após esse prazo.",
+      "fact_en": "In Brazil the legal deadline to start cancer treatment after diagnosis is 60 days, yet 50% of oral cancers diagnosed in 2020 were treated later.",
+      "source_title": "Diagnóstico precoce do câncer de boca (INCA)",
+      "source_url": "https://ninho.inca.gov.br/jspui/handle/123456789/9496"
+    },
+    {
+      "discipline": "Estomatologia / câncer bucal",
+      "fact_pt": "HPV oncogênico (principalmente tipos 16 e 18) é fator de risco para CCE de orofaringe (amígdalas e base da língua), e HPV positivo é fator prognóstico favorável.",
+      "fact_en": "Oncogenic HPV (mainly types 16 and 18) is a risk factor for oropharyngeal SCC (tonsils and base of tongue), and HPV positivity is a favourable prognostic factor.",
+      "source_title": "Diagnóstico precoce do câncer de boca (INCA)",
+      "source_url": "https://ninho.inca.gov.br/jspui/handle/123456789/9496"
+    },
+    {
+      "discipline": "Estomatologia / câncer bucal",
+      "fact_pt": "A fibrose submucosa oral é desordem potencialmente maligna de alto risco, com transformação maligna de 1,5% a 15%.",
+      "fact_en": "Oral submucous fibrosis is a high-risk potentially malignant disorder, with malignant transformation of 1.5% to 15%.",
+      "source_title": "Diagnóstico precoce do câncer de boca (INCA)",
+      "source_url": "https://ninho.inca.gov.br/jspui/handle/123456789/9496"
+    },
+    {
+      "discipline": "Estomatologia / câncer bucal",
+      "fact_pt": "Lesões suspeitas a considerar no exame: leucoplasias, queilose actínica e líquen plano erosivo/ulcerado; grupo de maior risco: homens >40 anos, tabagistas e etilistas, exposição solar ocupacional e imunodeficiência.",
+      "fact_en": "Suspicious lesions to look for: leukoplakia, actinic cheilitis and erosive/ulcerated lichen planus; higher-risk group: men >40, smokers and drinkers, occupational sun exposure and immunodeficiency.",
+      "source_title": "Cadernos de Atenção Básica nº 17 – Saúde Bucal",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal.pdf"
+    },
+    {
+      "discipline": "Estomatologia / câncer bucal",
+      "fact_pt": "A OMS estimou 389.846 novos casos e 188.438 mortes por câncer de lábio e cavidade oral no mundo em 2022.",
+      "fact_en": "WHO estimated 389,846 new cases and 188,438 deaths from lip and oral cavity cancer worldwide in 2022.",
+      "source_title": "Oral health – WHO fact sheet",
+      "source_url": "https://www.who.int/news-room/fact-sheets/detail/oral-health"
+    },
+    {
+      "discipline": "Saúde coletiva / SUS / epidemiologia",
+      "fact_pt": "SB Brasil 2010: CPO-D médio de 2,07 aos 12 anos e 4,25 aos 15–19 anos; 43,5% das crianças de 12 anos estavam livres de cárie.",
+      "fact_en": "SB Brasil 2010: mean DMFT 2.07 at age 12 and 4.25 at 15–19; 43.5% of 12-year-olds were caries-free.",
+      "source_title": "SB Brasil 2010 – Pesquisa Nacional de Saúde Bucal: resultados principais",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/pesquisa_nacional_saude_bucal.pdf"
+    },
+    {
+      "discipline": "Saúde coletiva / SUS / epidemiologia",
+      "fact_pt": "Adultos (35–44 anos): CPO-D 16,75, com o componente perdido representando ~44,7%; prevalência de dor de dente de 27,5% nessa faixa.",
+      "fact_en": "Adults (35–44): DMFT 16.75, with the missing component ~44.7%; toothache prevalence 27.5% in this group.",
+      "source_title": "SB Brasil 2010 – Pesquisa Nacional de Saúde Bucal: resultados principais",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/pesquisa_nacional_saude_bucal.pdf"
+    },
+    {
+      "discipline": "Saúde coletiva / SUS / epidemiologia",
+      "fact_pt": "CPO-D aos 12 anos no Brasil: 6,7 (1986), 2,8 (SB Brasil 2003) e 2,1 (2010), queda de 26% em 7 anos – de média (2,7–4,4) para baixa prevalência (1,2–2,6) pela OMS.",
+      "fact_en": "DMFT at age 12 in Brazil: 6.7 (1986), 2.8 (2003) and 2.1 (2010), a 26% drop in 7 years – from moderate (2.7–4.4) to low prevalence (1.2–2.6) by WHO criteria.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Saúde coletiva / SUS / epidemiologia",
+      "fact_pt": "CEO tipo I tem 3 consultórios, tipo II 4–6 e tipo III 7 ou mais; todos devem ofertar diagnóstico bucal com ênfase em câncer, periodontia, cirurgia oral menor, endodontia e atendimento a pessoas com necessidades especiais.",
+      "fact_en": "Specialty dental centre (CEO) type I has 3 dental chairs, type II 4–6 and type III 7 or more; all must offer oral diagnosis with emphasis on cancer, periodontics, minor oral surgery, endodontics and special-needs care.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Saúde coletiva / SUS / epidemiologia",
+      "fact_pt": "Equipe de Saúde Bucal: Modalidade I = CD + ASB ou TSB; Modalidade II = CD + TSB + ASB ou TSB.",
+      "fact_en": "Oral Health Team: Modality I = dentist + oral health assistant or technician; Modality II = dentist + technician + assistant or technician.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Saúde coletiva / SUS / epidemiologia",
+      "fact_pt": "A Política Nacional de Saúde Bucal (Brasil Sorridente) foi lançada em 2004; o MS passou a financiar o Laboratório Regional de Prótese Dentária (LRPD) a partir de 2005.",
+      "fact_en": "Brazil's National Oral Health Policy (Brasil Sorridente) was launched in 2004; the MoH began funding Regional Dental Prosthesis Laboratories (LRPD) in 2005.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Saúde coletiva / SUS / epidemiologia",
+      "fact_pt": "Gestantes: 1º trimestre é o período menos adequado; 2º trimestre o mais adequado para procedimentos; no 3º trimestre há maior risco de síncope, hipertensão, anemia e hipotensão postural – urgências sempre devem ser atendidas.",
+      "fact_en": "Pregnancy: the 1st trimester is least suitable; the 2nd trimester is best for procedures; the 3rd carries higher risk of syncope, hypertension, anaemia and postural hypotension – emergencies must always be treated.",
+      "source_title": "Cadernos de Atenção Básica nº 17 – Saúde Bucal",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal.pdf"
+    },
+    {
+      "discipline": "Saúde coletiva / SUS / epidemiologia",
+      "fact_pt": "Doenças periodontais graves afetam mais de 1 bilhão de pessoas; o edentulismo atinge quase 7% dos adultos ≥20 anos e cerca de 23% dos ≥60 anos (OMS).",
+      "fact_en": "Severe periodontal diseases affect over 1 billion people; edentulism affects almost 7% of adults ≥20 years and about 23% of those ≥60 (WHO).",
+      "source_title": "Oral health – WHO fact sheet",
+      "source_url": "https://www.who.int/news-room/fact-sheets/detail/oral-health"
+    },
+    {
+      "discipline": "Biossegurança",
+      "fact_pt": "Controle de esterilização: indicadores biológicos semanais – Geobacillus (Bacillus) stearothermophilus para autoclave e Bacillus subtilis para estufa/calor seco.",
+      "fact_en": "Sterilisation monitoring: weekly biological indicators – Geobacillus (Bacillus) stearothermophilus for autoclaves and Bacillus subtilis for dry-heat ovens.",
+      "source_title": "Serviços Odontológicos: Prevenção e Controle de Riscos (ANVISA)",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/manual_odonto.pdf"
+    },
+    {
+      "discipline": "Biossegurança",
+      "fact_pt": "Na autoclave, o volume de material não deve ultrapassar 80% da capacidade, com 20–25 mm entre pacotes e paredes; pacotes maiores embaixo. Estufas devem trabalhar a meia carga.",
+      "fact_en": "Autoclave load must not exceed 80% of capacity, with 20–25 mm between packs and walls; larger packs at the bottom. Dry-heat ovens should run at half load.",
+      "source_title": "Serviços Odontológicos: Prevenção e Controle de Riscos (ANVISA)",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/manual_odonto.pdf"
+    },
+    {
+      "discipline": "Biossegurança",
+      "fact_pt": "O tempo de esterilização conta a partir do momento em que a temperatura recomendada é atingida.",
+      "fact_en": "Sterilisation time is counted from the moment the recommended temperature is reached.",
+      "source_title": "Serviços Odontológicos: Prevenção e Controle de Riscos (ANVISA)",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/manual_odonto.pdf"
+    },
+    {
+      "discipline": "Biossegurança",
+      "fact_pt": "Glutaraldeído 2%: imersão por 10 horas para esterilização e 30 minutos para desinfecção de itens termossensíveis.",
+      "fact_en": "2% glutaraldehyde: 10-hour immersion for sterilisation and 30 minutes for disinfection of heat-sensitive items.",
+      "source_title": "Serviços Odontológicos: Prevenção e Controle de Riscos (ANVISA)",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/manual_odonto.pdf"
+    },
+    {
+      "discipline": "Biossegurança",
+      "fact_pt": "Risco de soroconversão após exposição percutânea: HIV ~0,3% (mucocutânea ~0,09%), hepatite B até 40% e hepatite C 1–10%.",
+      "fact_en": "Seroconversion risk after percutaneous exposure: HIV ~0.3% (mucocutaneous ~0.09%), hepatitis B up to 40% and hepatitis C 1–10%.",
+      "source_title": "Serviços Odontológicos: Prevenção e Controle de Riscos (ANVISA)",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/manual_odonto.pdf"
+    },
+    {
+      "discipline": "Biossegurança",
+      "fact_pt": "Sacos de resíduo infectante (branco leitoso) devem ser preenchidos somente até 2/3 do volume; nunca reencapar perfurocortantes com as mãos.",
+      "fact_en": "Infectious waste bags (milky white) must be filled only to 2/3 of capacity; never recap sharps by hand.",
+      "source_title": "Serviços Odontológicos: Prevenção e Controle de Riscos (ANVISA)",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/manual_odonto.pdf"
+    },
+    {
+      "discipline": "Biossegurança",
+      "fact_pt": "PCDT 2024: a PEP ao HIV deve ser iniciada o mais precocemente possível, com limite de 72 horas após a exposição; após 72 h não está mais indicada.",
+      "fact_en": "PCDT 2024: HIV PEP should start as early as possible, up to 72 hours after exposure; after 72 h it is no longer indicated.",
+      "source_title": "PCDT para Profilaxia Pós-Exposição (PEP) de risco à infecção pelo HIV, IST e hepatites virais",
+      "source_url": "https://www.gov.br/saude/pt-br/assuntos/pcdt/p/profilaxia-pos-exposicao-de-risco-pep-a-infeccao-pelo-hiv"
+    },
+    {
+      "discipline": "Biossegurança",
+      "fact_pt": "Esquema preferencial de PEP: tenofovir/lamivudina (TDF/3TC) 300/300 mg + dolutegravir 50 mg, 1x/dia, por 28 dias.",
+      "fact_en": "Preferred PEP regimen: tenofovir/lamivudine (TDF/3TC) 300/300 mg + dolutegravir 50 mg once daily for 28 days.",
+      "source_title": "PCDT para Profilaxia Pós-Exposição (PEP) de risco à infecção pelo HIV, IST e hepatites virais",
+      "source_url": "https://www.gov.br/saude/pt-br/assuntos/pcdt/p/profilaxia-pos-exposicao-de-risco-pep-a-infeccao-pelo-hiv"
+    },
+    {
+      "discipline": "Biossegurança",
+      "fact_pt": "Três doses da vacina de hepatite B induzem anti-HBs protetor (≥10 UI/mL) em mais de 90% dos adultos e jovens sadios.",
+      "fact_en": "Three hepatitis B vaccine doses induce protective anti-HBs (≥10 IU/mL) in more than 90% of healthy adults and young people.",
+      "source_title": "PCDT para Profilaxia Pós-Exposição (PEP) de risco à infecção pelo HIV, IST e hepatites virais",
+      "source_url": "https://www.gov.br/saude/pt-br/assuntos/pcdt/p/profilaxia-pos-exposicao-de-risco-pep-a-infeccao-pelo-hiv"
+    },
+    {
+      "discipline": "Urgências / emergências médicas no consultório",
+      "fact_pt": "Adrenalina para anafilaxia: solução 1:1000 (1 mg/mL) IM; dose inicial do adulto 0,5 mL (0,5 mg); se a 1ª dose for por autoinjetor, a 2ª deve vir de ampola.",
+      "fact_en": "Adrenaline for anaphylaxis: 1:1000 solution (1 mg/mL) IM; initial adult dose 0.5 mL (0.5 mg); if the first dose was by auto-injector, the second should come from an ampoule.",
+      "source_title": "Emergency drugs and equipment in primary dental care (Scottish Government)",
+      "source_url": "https://www.gov.scot/publications/emergency-drugs-equipment-primary-dental-care/"
+    },
+    {
+      "discipline": "Urgências / emergências médicas no consultório",
+      "fact_pt": "Kit de emergência obrigatório: adrenalina, AAS 300 mg dispersível, glucagon 1 mg IM, spray de nitroglicerina 400 µg/dose, midazolam oromucoso, glicose oral, oxigênio e salbutamol 100 µg/jato.",
+      "fact_en": "Mandatory emergency kit: adrenaline, aspirin 300 mg dispersible, glucagon 1 mg IM, GTN spray 400 µg/dose, oromucosal midazolam, oral glucose, oxygen and salbutamol 100 µg/actuation.",
+      "source_title": "Emergency drugs and equipment in primary dental care (Scottish Government)",
+      "source_url": "https://www.gov.scot/publications/emergency-drugs-equipment-primary-dental-care/"
+    },
+    {
+      "discipline": "Urgências / emergências médicas no consultório",
+      "fact_pt": "Oxigênio suficiente para pelo menos 30 minutos a 15 L/min; cilindro CD = 460 L (~30 min), D = 340 L (~22 min), E = 680 L (até 45 min); cilindro com ≥75% de carga.",
+      "fact_en": "Enough oxygen for at least 30 minutes at 15 L/min; CD cylinder = 460 L (~30 min), D = 340 L (~22 min), E = 680 L (up to 45 min); cylinders at least 75% full.",
+      "source_title": "Emergency drugs and equipment in primary dental care (Scottish Government)",
+      "source_url": "https://www.gov.scot/publications/emergency-drugs-equipment-primary-dental-care/"
+    },
+    {
+      "discipline": "Urgências / emergências médicas no consultório",
+      "fact_pt": "Midazolam para crise convulsiva prolongada é administrado por via bucal (oromucosa); flumazenil 0,5 mg/5 mL só é exigido onde se faz sedação com benzodiazepínicos.",
+      "fact_en": "Midazolam for prolonged seizures is given by the buccal (oromucosal) route; flumazenil 0.5 mg/5 mL is only required where benzodiazepine sedation is performed.",
+      "source_title": "Emergency drugs and equipment in primary dental care (Scottish Government)",
+      "source_url": "https://www.gov.scot/publications/emergency-drugs-equipment-primary-dental-care/"
+    },
+    {
+      "discipline": "Urgências / emergências médicas no consultório",
+      "fact_pt": "Toda área clínica deve ter acesso imediato a um DEA; a equipe deve tentar a desfibrilação em até 3 minutos após o colapso.",
+      "fact_en": "Every clinical area should have immediate access to an AED; staff should attempt defibrillation within 3 minutes of collapse.",
+      "source_title": "Quality standards: Primary dental care (Resuscitation Council UK)",
+      "source_url": "https://www.resus.org.uk/library/quality-standards-cpr/primary-dental-care"
+    },
+    {
+      "discipline": "Urgências / emergências médicas no consultório",
+      "fact_pt": "Dentistas e equipe devem atualizar conhecimentos e habilidades em ressuscitação pelo menos anualmente.",
+      "fact_en": "Dentists and dental staff should update their resuscitation knowledge and skills at least annually.",
+      "source_title": "Quality standards: Primary dental care (Resuscitation Council UK)",
+      "source_url": "https://www.resus.org.uk/library/quality-standards-cpr/primary-dental-care"
+    },
+    {
+      "discipline": "Urgências / emergências médicas no consultório",
+      "fact_pt": "DEA adulto pode ser usado com segurança em crianças >8 anos; entre 1 e 8 anos preferir pás pediátricas, mas na falta delas o DEA padrão pode ser usado acima de 1 ano.",
+      "fact_en": "Adult AEDs are safe in children over 8; between 1 and 8 years paediatric pads are preferred, but a standard AED may be used above 1 year if none are available.",
+      "source_title": "Quality standards: Primary dental care (Resuscitation Council UK)",
+      "source_url": "https://www.resus.org.uk/library/quality-standards-cpr/primary-dental-care"
+    },
+    {
+      "discipline": "Urgências / emergências médicas no consultório",
+      "fact_pt": "Hipoglicemia em paciente consciente: interromper o atendimento e oferecer 10–20 g de carboidrato de absorção rápida (água/chá adoçado, bala), repetindo em 15 min se necessário; inconsciente: acionar o serviço de emergência.",
+      "fact_en": "Hypoglycaemia in a conscious patient: stop treatment and give 10–20 g of fast-acting carbohydrate (sweetened water/tea, candy), repeating after 15 min if needed; unconscious: call emergency services.",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    },
+    {
+      "discipline": "Urgências / emergências médicas no consultório",
+      "fact_pt": "Pós-infarto do miocárdio: adiar consultas eletivas até completar 6 meses; contraindicar procedimentos diante de dispneia, dor torácica, palpitações, taquicardia/bradicardia ou síncope (cardiopatia descompensada).",
+      "fact_en": "After myocardial infarction: postpone elective care until 6 months have passed; contraindicate procedures with dyspnoea, chest pain, palpitations, tachy/bradycardia or syncope (decompensated heart disease).",
+      "source_title": "A saúde bucal no Sistema Único de Saúde",
+      "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/saude_bucal_sistema_unico_saude.pdf"
+    }
+  ]
+}
