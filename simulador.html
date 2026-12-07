@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador de Consultório</title>
+<meta name="claude:search" content="Jogo de gestão de consultório odontológico em português e inglês: pacientes chegam à sala de espera, você faz o diagnóstico e escolhe o procedimento, recebe o laudo e cobra. Gerencie preços, marketing, estoque, equipamentos e equipe, com relatório diário e meta semanal, ou pratique casos clínicos sem dinheiro. Ilustração lateral de uma clínica com sala de espera e cadeiras odontológicas. Dental clinic management sim.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE a friendly management game that teaches: playful scene, exact clinical feedback
+   IDEA a small private dental practice seen as a cut-away: waiting room left, surgery right
+   PICTURE the clinic scene drawn in SVG, patients waiting with patience bars, chairs with progress
+   COLOUR near-white UI, orange actions (same as the study hub), teal dental chairs, warm wood floor
+   TYPE Inter 800 + Inter
+   LAYOUT laptop: HUD strip, scene left, tabbed office panel right; phone: HUD, scene, waiting list, panel */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f7,#111114);--card:light-dark(#fff,#1b1b20);--ink:light-dark(#16161a,#f2f2f4);--mut:light-dark(#5d5d68,#a8a8b4);--line:light-dark(#e6e6ea,#2d2d35);--or:light-dark(#ef6418,#ff7b30);--or2:light-dark(#fff0e6,#36200f);--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#d02525,#f87171);--soft:light-dark(#f2f2f5,#24242b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{-webkit-text-size-adjust:100%;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:24px}h3{font-size:18px}
+p{margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none}
+.brand i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--or)}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.lang button{min-height:38px;min-width:46px;border:0;border-radius:9px;background:none;font-weight:700}
+.lang button[aria-pressed=true]{background:var(--or);color:#fff}
+.hud{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:16px 0}
+.hud .s{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;min-width:96px}
+.hud .s span{display:block;font-size:13px;color:var(--mut)}
+.hud .s b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fame{display:block;height:6px;border-radius:9px;background:var(--soft);margin-top:4px;overflow:hidden;width:110px}
+.fame s{display:block;height:100%;background:var(--or)}
+.hud .sp{margin-left:auto;display:flex;gap:6px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.pri{background:var(--or);border-color:var(--or);color:#fff}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:15px}
+.game{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start;padding-bottom:40px}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.scene .p{cursor:pointer}
+.wl{padding:14px 16px;border-top:1px solid var(--line)}
+.wl h3{font-size:16px;margin-bottom:8px}
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pl button{text-align:left;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);min-height:52px}
+.pl button:hover{border-color:var(--or)}
+.pl small{display:block;color:var(--mut);font-size:13px}
+.pb{display:block;height:5px;border-radius:9px;background:var(--soft);margin-top:5px;overflow:hidden}
+.pb s{display:block;height:100%}
+.side{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:10px;border-bottom:1px solid var(--line);background:var(--soft)}
+.tabs button{min-height:40px;padding:6px 12px;border-radius:10px;border:0;background:none;font-weight:600;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--or);box-shadow:0 1px 0 var(--line)}
+.pane{padding:18px;display:grid;gap:14px}
+.muted{color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item small{display:block;color:var(--mut);font-size:14px}
+.tag{font-size:13px;font-weight:700;color:var(--ok)}
+.goal{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}
+.goal s{display:block;height:100%;background:var(--or)}
+.log{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:4px;max-height:220px;overflow:auto}
+.log li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px}
+.log b{color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--or);height:28px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pr b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr input{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{color:var(--mut);font-weight:600}
+.scroll{overflow-x:auto}
+.ov{position:fixed;inset:0;height:100dvh;overscroll-behavior:contain;background:rgb(10 10 14/.55);display:grid;place-items:center;padding:16px;z-index:9}
+.dlg{background:var(--card);border-radius:20px;max-width:720px;width:100%;max-height:calc(100% - 8px);overflow:auto;padding:24px;box-shadow:0 20px 60px -20px #000}
+.dlg h2{margin-bottom:6px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.mode{text-align:left;padding:18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);display:grid;gap:8px}
+.mode:hover{border-color:var(--or)}
+.mode b{font-size:19px}
+.mode span{color:var(--mut);font-size:15px}
+.quote{background:var(--or2);border-radius:14px;padding:12px 16px;font-size:17px;margin:12px 0}
+.find{margin:0 0 6px;padding-left:20px}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opts button{text-align:left;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:16px}
+.opts button:hover:not(:disabled){border-color:var(--or)}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,var(--card));opacity:1}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,var(--card));opacity:1}
+.procs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.procs button{text-align:left;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);min-height:56px;font-size:15px}
+.procs button:hover:not(:disabled){border-color:var(--or)}
+.procs small{display:block;color:var(--mut);font-size:13px}
+.res{margin-top:14px;padding:14px 16px;border-radius:14px;border:2px dashed var(--or)}
+.res.good{border-color:var(--ok)}
+.res p+p{margin-top:6px}
+.stepl{font-weight:700;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:10;font-weight:600;max-width:calc(100% - 32px)}
+@media(max-width:960px){.game{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.modes,.procs{grid-template-columns:minmax(0,1fr)}.hud .s{min-width:0;flex:1 1 40%}.hud .sp{margin-left:0;width:100%}.dlg{padding:18px}}
+</style>
+</head>
+<body>
+<header class="top band">
+ <a class="brand" href="./"><i><svg width="20" height="20" viewBox="-26 -20 52 48"><path fill="#fff" d="M-14-16C-22-16-24-4-20 6C-17 14-15 24-10 24C-6 24-6 12 0 12C6 12 6 24 10 24C15 24 17 14 20 6C24-4 22-16 14-16C8-16 6-12 0-12C-6-12-8-16-14-16Z"/></svg></i><span id="ttl">Simulador de Consultório</span></a>
+ <div class="lang" role="group" aria-label="Idioma / Language"><button id="lpt" aria-pressed="true">PT</button><button id="len" aria-pressed="false">EN</button></div>
+</header>
+<main class="band"><div class="wrap">
+ <div class="hud" id="hud"></div>
+ <div class="game">
+  <div class="scene"><svg id="sc" viewBox="0 0 1000 440" role="img" aria-label="Clínica"></svg><div class="wl" id="wl"></div></div>
+  <div class="side"><div class="tabs" id="tabs" role="tablist"></div><div class="pane" id="pane"></div></div>
+ </div>
+</div></main>
+<div id="ov"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get('oe.lang','pt');
+const t=s=>{if(typeof s!=='string')return s;const i=s.indexOf('||');return i<0?s:(lang==='en'?s.slice(i+2):s.slice(0,i)).trim()};
+const R=n=>'R$ '+Math.round(n).toLocaleString(lang==='en'?'en-US':'pt-BR');
+const hm=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(Math.floor(m%60)).padStart(2,'0')}`;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L2=(s,i)=>{const k=s.indexOf('||');return k<0?s:(i?s.slice(k+2):s.slice(0,k)).trim()};
+const clamp=v=>Math.max(0,Math.min(100,v));
+
+/* ---------- dados ---------- */
+const PROCS=[
+{id:'prof',n:'Consulta e profilaxia||Check-up and cleaning',p:150,m:30,mat:{kit:1}},
+{id:'rest',n:'Restauração em resina||Composite filling',p:250,m:45,mat:{kit:1,anes:1,res:1}},
+{id:'endo',n:'Tratamento de canal||Root canal treatment',p:900,m:90,mat:{kit:1,anes:2},req:'rx'},
+{id:'drena',n:'Drenagem e abertura coronária||Drainage and pulp access',p:350,m:40,mat:{kit:1,anes:2}},
+{id:'exo',n:'Exodontia simples||Simple extraction',p:300,m:40,mat:{kit:1,anes:1}},
+{id:'exo3',n:'Extração de siso||Wisdom tooth removal',p:700,m:70,mat:{kit:1,anes:2},req:'rx'},
+{id:'rasp',n:'Raspagem e alisamento||Scaling and root planing',p:400,m:60,mat:{kit:1,anes:1},req:'us'},
+{id:'fluor',n:'Flúor / dessensibilizante||Fluoride / desensitiser',p:120,m:20,mat:{kit:1}},
+{id:'clar',n:'Clareamento||Whitening',p:800,m:60,mat:{kit:1,gel:1},req:'kitc'},
+{id:'coroa',n:'Coroa protética||Crown',p:1200,m:80,mat:{kit:1,anes:1},req:'lab'},
+{id:'alv',n:'Curativo alveolar||Socket dressing',p:150,m:20,mat:{kit:1}},
+{id:'bio',n:'Biópsia||Biopsy',p:350,m:40,mat:{kit:1,anes:1}}];
+const PI=Object.fromEntries(PROCS.map(p=>[p.id,p]));
+const CONDS=[
+{dx:'Cárie em dentina||Dentine caries',pr:'rest',w:5,c:['Tem um buraquinho no meu dente e a comida fica presa.||There is a little hole in my tooth and food gets stuck.','Meu dente está com uma mancha escura e dói com doce.||My tooth has a dark spot and hurts with sweets.'],f:['Cavidade escurecida na oclusal do 46||Dark cavity on the occlusal of 46','Dor leve só com doce, que passa logo||Mild pain only with sweets, passing quickly','Radiografia: lesão em dentina, longe da polpa||X-ray: dentine lesion, far from the pulp'],e:'Lesão cavitada em dentina sem envolvimento pulpar: remover o tecido cariado e restaurar.||Cavitated dentine lesion without pulp involvement: remove the caries and restore.'},
+{dx:'Pulpite reversível||Reversible pulpitis',pr:'rest',w:3,c:['Dói quando tomo água gelada, mas passa rápido.||It hurts with cold water, but it goes away fast.'],f:['Restauração antiga infiltrada no 25||Leaking old filling on 25','Dor ao frio que cessa em segundos||Cold pain that stops within seconds','Percussão negativa||Negative percussion'],e:'Dor provocada e curta: tirando a causa (troca da restauração), a polpa se recupera.||Provoked, short pain: once the cause is removed (new filling), the pulp recovers.'},
+{dx:'Pulpite irreversível sintomática||Symptomatic irreversible pulpitis',pr:'endo',w:3,c:['Uma dor latejante me acordou de madrugada.||A throbbing pain woke me up last night.'],f:['Cárie profunda no 36||Deep caries on 36','Dor ao frio que dura minutos||Cold pain lasting minutes','Dor espontânea, pior ao deitar||Spontaneous pain, worse lying down'],e:'Dor espontânea e prolongada indica polpa sem recuperação: tratamento de canal.||Spontaneous, lingering pain means the pulp will not recover: root canal treatment.'},
+{dx:'Abscesso periapical agudo||Acute periapical abscess',pr:'drena',w:2,c:['Meu rosto inchou e o dente parece mais alto.||My face is swollen and the tooth feels high.'],f:['Edema na região do 21||Swelling around 21','Dente escurecido, sem resposta ao frio||Darkened tooth, no response to cold','Dor forte à percussão||Severe pain on percussion'],e:'Urgência: drenar e abrir a câmara pulpar para aliviar a pressão; o canal vem depois.||Emergency: drain and open the pulp chamber to relieve pressure; the root canal comes later.'},
+{dx:'Gengivite||Gingivitis',pr:'prof',w:4,c:['Minha gengiva sangra quando escovo.||My gums bleed when I brush.'],f:['Gengiva vermelha e inchada||Red, swollen gums','Sondagem de 2 a 3 mm, sem perda de inserção||2 to 3 mm probing, no attachment loss','Biofilme e cálculo supragengival||Plaque and supragingival calculus'],e:'Sem perda de inserção é gengivite, reversível com profilaxia e orientação de higiene.||Without attachment loss it is gingivitis, reversible with cleaning and hygiene advice.'},
+{dx:'Periodontite||Periodontitis',pr:'rasp',w:3,c:['Meus dentes estão ficando moles.||My teeth are getting loose.'],f:['Bolsas de 5 a 6 mm||5 to 6 mm pockets','Perda óssea horizontal na radiografia||Horizontal bone loss on the X-ray','Sangramento à sondagem e mobilidade grau I||Bleeding on probing and grade I mobility'],e:'Perda de inserção e bolsas: terapia periodontal com raspagem e alisamento radicular.||Attachment loss and pockets: periodontal therapy with scaling and root planing.'},
+{dx:'Raiz residual sem condição de restauração||Non-restorable root',pr:'exo',w:2,c:['Esse dente quebrou faz tempo, só sobrou um pedaço.||This tooth broke long ago, only a piece is left.'],f:['Só a raiz do 14, abaixo da gengiva||Only the root of 14 remains, below the gum','Nenhuma estrutura de coroa para restaurar||No crown structure left to restore','Sem dor espontânea||No spontaneous pain'],e:'Sem estrutura para reabilitar, a indicação é a exodontia.||With nothing left to rebuild, the tooth is extracted.'},
+{dx:'Pericoronarite recorrente no siso||Recurrent pericoronitis on the wisdom tooth',pr:'exo3',w:2,c:['O siso vive inflamando e dói para abrir a boca.||My wisdom tooth keeps flaring up and it hurts to open my mouth.'],f:['Capuz gengival inflamado sobre o 38||Inflamed gum flap over 38','Siso semi-incluso, sem espaço para erupcionar||Partly erupted, no room to come in','Terceira crise neste ano||Third episode this year'],e:'Crises repetidas em siso semi-incluso: extração (após controlar a fase aguda).||Repeated episodes on a partly erupted wisdom tooth: removal (after the acute phase settles).'},
+{dx:'Hipersensibilidade dentinária||Dentine hypersensitivity',pr:'fluor',w:3,c:['Sinto choquinhos quando bebo gelado ou escovo.||I feel little shocks with cold drinks or brushing.'],f:['Recessão gengival com raiz exposta||Gum recession with exposed root','Dor aguda e curta ao jato de ar||Sharp, short pain with an air blast','Sem cárie nem fratura||No caries or fracture'],e:'Túbulos dentinários expostos: dessensibilizante ou verniz fluoretado e orientar escovação.||Exposed dentinal tubules: desensitiser or fluoride varnish and brushing advice.'},
+{dx:'Lesões de cárie ativas não cavitadas||Active non-cavitated caries',pr:'fluor',w:2,kid:1,c:['Meu filho tem umas manchas brancas nos dentes da frente.||My son has white spots on his front teeth.'],f:['Manchas brancas opacas e rugosas na cervical||Chalky, rough white spots at the gum line','Sem cavidade||No cavitation','Mamadeira com açúcar à noite||Sugary bottle at night'],e:'Lesões ativas sem cavidade se paralisam com flúor, dieta e higiene supervisionada.||Active lesions without cavitation arrest with fluoride, diet and supervised brushing.'},
+{dx:'Alteração de cor generalizada, dentes hígidos||Generalised discolouration, healthy teeth',pr:'clar',w:2,c:['Queria deixar meus dentes mais brancos para o meu casamento.||I would like whiter teeth for my wedding.'],f:['Dentes sem cárie nem restaurações||No caries or fillings','Escurecimento generalizado por café||Overall staining from coffee','Gengiva saudável||Healthy gums'],e:'Dentes saudáveis com escurecimento generalizado: clareamento.||Healthy teeth with overall darkening: whitening.'},
+{dx:'Dente com canal e grande destruição coronária||Root-filled tooth with major crown loss',pr:'coroa',w:2,c:['Fiz canal nesse dente e agora ele está quebrando.||I had a root canal on this tooth and now it is breaking.'],f:['Canal bem obturado no 46 na radiografia||Well-filled canal on 46 on the X-ray','Mais da metade da coroa perdida||More than half of the crown lost','Sem dor||No pain'],e:'Dente tratado e muito destruído precisa de coroa para não fraturar.||A root-filled, badly broken tooth needs a crown to avoid fracture.'},
+{dx:'Alveolite||Dry socket',pr:'alv',w:2,c:['Arranquei um dente há 3 dias e a dor só piora.||I had a tooth out 3 days ago and the pain keeps getting worse.'],f:['Alvéolo vazio, sem coágulo||Empty socket, no clot','Mau hálito||Bad breath','Sem febre||No fever'],e:'Tratamento local: irrigação suave, curativo no alvéolo e analgésico.||Local care: gentle irrigation, socket dressing and painkiller.'},
+{dx:'Saúde bucal sem doença ativa||Healthy mouth, no active disease',pr:'prof',w:3,c:['Vim fazer a revisão de rotina.||I came for my routine check-up.'],f:['Sem cárie ativa||No active caries','Gengiva saudável||Healthy gums','Pouco cálculo supragengival||A little supragingival calculus'],e:'Paciente saudável: consulta, profilaxia e reforço da prevenção.||Healthy patient: check-up, cleaning and prevention advice.'},
+{dx:'Lesão potencialmente maligna (leucoplasia)||Potentially malignant lesion (leukoplakia)',pr:'bio',w:1,c:['Apareceu uma mancha branca na lateral da língua que não sai.||A white patch on the side of my tongue will not go away.'],f:['Placa branca que não sai ao raspar||White plaque that does not rub off','Fumante há 20 anos||Smoker for 20 years','Presente há mais de um mês||Present for over a month'],e:'Placa branca não removível em fumante: biópsia para descartar displasia ou câncer.||A non-removable white patch in a smoker: biopsy to rule out dysplasia or cancer.'}];
+const EQUIP={rx:{n:'Raio-X digital||Digital X-ray',p:4000,d:'Libera tratamento de canal e extração de siso||Unlocks root canals and wisdom tooth removal'},us:{n:'Ultrassom periodontal||Ultrasonic scaler',p:2500,d:'Libera raspagem e alisamento||Unlocks scaling and root planing'},kitc:{n:'Kit de clareamento||Whitening kit',p:1500,d:'Libera clareamento (precisa de gel)||Unlocks whitening (needs gel)'},lab:{n:'Contrato com laboratório||Dental lab contract',p:3000,d:'Libera coroas protéticas||Unlocks crowns'},chair2:{n:'Segunda cadeira||Second chair',p:8000,d:'Atenda dois pacientes ao mesmo tempo||Treat two patients at once'}};
+const MATS={kit:{n:'Kit descartável||Disposable kit',q:10,p:60},anes:{n:'Anestésico (tubetes)||Anaesthetic (cartridges)',q:20,p:90},res:{n:'Resina composta||Composite resin',q:10,p:200},gel:{n:'Gel clareador||Whitening gel',q:5,p:250}};
+const STAFF={rec:{n:'Recepcionista||Receptionist',s:120,d:'Pacientes esperam 50% mais e chegam 15% mais||Patients wait 50% longer and 15% more arrive'},asb:{n:'Auxiliar (ASB)||Dental assistant',s:150,d:'Procedimentos 30% mais rápidos||Procedures 30% faster'}};
+const ADS=[{id:'fly',n:'Panfletos no bairro||Neighbourhood flyers',p:300,b:.3,d:3},{id:'soc',n:'Anúncio em redes sociais||Social media ads',p:800,b:.7,d:5},{id:'emp',n:'Convênio com empresa||Company partnership',p:2000,b:1,d:7}];
+const RENT=350;
+const NAMES=['Ana','Bruno','Carla','Diego','Eduarda','Felipe','Gabriela','Heitor','Isabela','João','Karina','Lucas','Mariana','Nicolas','Olívia','Paulo','Rafaela','Samuel','Tatiane','Vinícius','Yasmin','Caio','Lívia','Renato','Sônia','Marcos'];
+const KIDS=['Miguel','Théo','Davi','Arthur','Bento'];
+const SKIN=['#f1c7a5','#d9a27b','#b07650','#7c4f32','#e8b896'],SHIRT=['#3b82f6','#e2508a','#8b5cf6','#ef4444','#10b981','#f59e0b','#0ea5e9'],HAIR=['#2b1d14','#5a3a22','#111','#a0522d','#d4b26a'];
+
+/* ---------- estado ---------- */
+const newToday=f=>({rev:0,spend:0,seen:0,ok:0,lost:0,f0:f});
+const fresh=()=>({day:1,min:480,open:false,cash:12000,fame:20,stock:{kit:15,anes:20,res:8,gel:0},own:{},staff:{},prices:Object.fromEntries(PROCS.map(p=>[p.id,p.p])),ads:[],wait:[],chairs:[null,null],log:[],today:newToday(20),week:0,hist:[],uid:0});
+let S=store.get('oe.sim',null),mode=null,speed=1,modal=null,tab='clinica',P={n:0,hit:0},toastT=null;
+const nCh=()=>S.own.chair2?2:1;
+const save=()=>{if(mode==='clinic')store.set('oe.sim',S)};
+const log=s=>{S.log.unshift([S.min,s]);S.log.length=Math.min(S.log.length,40)};
+const priceIdx=()=>PROCS.reduce((a,p)=>a+S.prices[p.id]/p.p,0)/PROCS.length;
+const adMult=()=>1+S.ads.reduce((a,x)=>a+x.b,0);
+const lambda=()=>(0.6+S.fame/40)*adMult()*Math.pow(1/priceIdx(),1.5)*(S.staff.rec?1.15:1);
+const goal=()=>5000+1000*Math.floor((S.day-1)/7);
+const newPatient=()=>{let ci;const tot=CONDS.reduce((a,c)=>a+c.w,0);let r=Math.random()*tot;for(ci=0;ci<CONDS.length;ci++){r-=CONDS[ci].w;if(r<=0)break}ci=Math.min(ci,CONDS.length-1);
+ const kid=!!CONDS[ci].kid,pm=(kid?70:90)*(S&&S.staff.rec?1.5:1);
+ return {id:S?++S.uid:Math.random(),name:kid?rnd(KIDS):rnd(NAMES),age:kid?3+Math.floor(Math.random()*4):18+Math.floor(Math.random()*55),kid,ci,cv:Math.floor(Math.random()*CONDS[ci].c.length),skin:rnd(SKIN),shirt:rnd(SHIRT),hair:rnd(HAIR),pat:pm,pmax:pm}};
+
+/* ---------- cena ---------- */
+const person=(p,x,y,sc)=>{const s=sc||1,k=p.kid?.75:1,z=s*k,f=p.pat/p.pmax,col=f>.5?'#22c55e':f>.25?'#f59e0b':'#ef4444';
+ return `<g class="p" data-pt="${p.id}" transform="translate(${x} ${y}) scale(${z})"><rect x="-16" y="-2" width="32" height="12" rx="5" fill="#334155"/><rect x="-14" y="8" width="10" height="34" rx="4" fill="#334155"/><rect x="4" y="8" width="10" height="34" rx="4" fill="#334155"/><rect x="-18" y="-50" width="36" height="52" rx="14" fill="${p.shirt}"/><circle cx="0" cy="-64" r="14" fill="${p.skin}"/><path d="M-14 -66a14 14 0 0 1 28 0c-6-5-20-6-28 0z" fill="${p.hair}"/><rect x="-18" y="-96" width="36" height="7" rx="3.5" fill="#e5e7eb"/><rect x="-18" y="-96" width="${36*f}" height="7" rx="3.5" fill="${col}"/></g>`};
+const lying=(p,x0)=>`<g transform="translate(${x0} 0)"><circle cx="22" cy="248" r="13" fill="${p.skin}"/><path d="M9 246a13 13 0 0 1 26 0c-6-4-20-5-26 0z" fill="${p.hair}"/><rect x="34" y="250" width="96" height="26" rx="12" fill="${p.shirt}" transform="rotate(14 34 250)"/><rect x="124" y="276" width="78" height="16" rx="7" fill="#334155" transform="rotate(16 124 276)"/></g>`;
+const staffFig=(x,coat,cap,mask)=>`<g transform="translate(${x} 0)"><rect x="-12" y="300" width="9" height="58" rx="4" fill="#475569"/><rect x="3" y="300" width="9" height="58" rx="4" fill="#475569"/><rect x="-20" y="214" width="40" height="92" rx="12" fill="${coat}" stroke="#cbd5e1"/><circle cx="0" cy="196" r="14" fill="#e8b896"/><path d="M-14 192a14 14 0 0 1 28 0z" fill="${cap}"/>${mask?'<rect x="-10" y="198" width="20" height="9" rx="4" fill="#7dd3c8"/>':''}</g>`;
+const dchair=(x0,on)=>`<g transform="translate(${x0} 0)" opacity="${on?1:.25}"><rect x="78" y="300" width="24" height="56" fill="#94a3b8"/><rect x="40" y="352" width="100" height="10" rx="5" fill="#64748b"/><rect x="24" y="286" width="120" height="22" rx="10" fill="#14b8a6"/><rect x="0" y="246" width="64" height="22" rx="10" fill="#14b8a6" transform="rotate(-22 50 290)"/><rect x="136" y="292" width="70" height="18" rx="8" fill="#14b8a6" transform="rotate(18 136 292)"/><path d="M190 356V130h-80" fill="none" stroke="#64748b" stroke-width="6" stroke-linecap="round"/><path d="M92 126h40l-8 18h-24z" fill="#f2b134"/><ellipse cx="112" cy="146" rx="9" ry="4" fill="#fff7c2"/></g>`;
+const scene=()=>{const n=S?nCh():1,mn=S?S.min:480,ang=a=>a*Math.PI/180,hA=ang(((mn/60)%12)*30-90),mA=ang((mn%60)*6-90),open=S&&S.open;
+ let s=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc6f2"/><stop offset="1" stop-color="#cdeefd"/></linearGradient></defs>
+ <rect width="480" height="370" fill="#fdf1e6"/><rect x="480" width="520" height="370" fill="#e8f5f4"/>
+ <rect y="360" width="480" height="80" fill="#e2b98c"/>${Array.from({length:8},(_,i)=>`<path d="M${i*62} 360v80" stroke="#cf9f6e" stroke-width="2"/>`).join('')}
+ <rect x="480" y="360" width="520" height="80" fill="#dbe4e8"/>${Array.from({length:9},(_,i)=>`<path d="M${480+i*60} 360v80" stroke="#c4d0d6" stroke-width="2"/>`).join('')}<path d="M480 400h520" stroke="#c4d0d6" stroke-width="2"/>
+ <rect x="474" y="0" width="12" height="370" fill="#cbd5e1"/>
+ <rect x="36" y="56" width="170" height="112" rx="6" fill="url(#sky)" stroke="#fff" stroke-width="6"/><path d="M121 56v112M36 112h170" stroke="#fff" stroke-width="4"/><circle cx="70" cy="90" r="14" fill="#fde68a"/>
+ <circle cx="262" cy="92" r="28" fill="#fff" stroke="#334155" stroke-width="4"/><path d="M262 92l${(14*Math.cos(hA)).toFixed(1)} ${(14*Math.sin(hA)).toFixed(1)}M262 92l${(21*Math.cos(mA)).toFixed(1)} ${(21*Math.sin(mA)).toFixed(1)}" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+ <rect x="318" y="64" width="124" height="44" rx="10" fill="#1f2937"/><circle cx="340" cy="86" r="8" fill="${open?'#22c55e':'#ef4444'}"/><text x="356" y="92" fill="#fff" font-family="Inter" font-weight="800" font-size="17">${open?t('ABERTO||OPEN'):t('FECHADO||CLOSED')}</text>
+ <path d="M230 300c-14-30 0-52 10-60 10 8 24 30 10 60z" fill="#22a55a"/><rect x="226" y="298" width="28" height="30" rx="4" fill="#c2410c"/>
+ <rect x="340" y="268" width="134" height="92" rx="6" fill="#b4835a"/><rect x="334" y="262" width="146" height="14" rx="5" fill="#8b5e3c"/><rect x="380" y="222" width="46" height="34" rx="4" fill="#1f2937"/><rect x="398" y="256" width="10" height="8" fill="#1f2937"/>`;
+ if(S&&S.staff.rec)s+=`<g transform="translate(0 0)"><circle cx="440" cy="226" r="13" fill="#b07650"/><path d="M427 222a13 13 0 0 1 26 0c-4 6-22 6-26 0z" fill="#111"/><rect x="424" y="238" width="32" height="26" rx="10" fill="#ef6418"/></g>`;
+ for(let i=0;i<5;i++){const x=18+i*62;s+=`<rect x="${x}" y="276" width="54" height="44" rx="10" fill="#0d9488"/><rect x="${x-3}" y="316" width="60" height="14" rx="6" fill="#14b8a6"/><rect x="${x+6}" y="330" width="5" height="28" fill="#64748b"/><rect x="${x+43}" y="330" width="5" height="28" fill="#64748b"/>`}
+ (S?S.wait:[]).slice(0,5).forEach((p,i)=>{s+=person(p,45+i*62,320)});
+ s+=`<rect x="600" y="70" width="380" height="14" rx="4" fill="#cbd5e1"/><rect x="620" y="40" width="34" height="30" rx="4" fill="#bae6fd"/><rect x="664" y="48" width="26" height="22" rx="4" fill="#fecaca"/>`;
+ if(S&&S.own.kitc)s+=`<rect x="704" y="44" width="40" height="26" rx="4" fill="#f9a8d4"/><rect x="712" y="52" width="24" height="5" rx="2" fill="#fff"/>`;
+ if(S&&S.own.lab)s+=`<rect x="900" y="120" width="56" height="44" rx="3" fill="#fff" stroke="#f2b134" stroke-width="4"/><path d="M910 134h36M910 144h28M910 154h20" stroke="#94a3b8" stroke-width="3"/>`;
+ if(S&&S.own.rx)s+=`<rect x="494" y="120" width="40" height="52" rx="6" fill="#94a3b8"/><path d="M514 172v20h44" fill="none" stroke="#64748b" stroke-width="6"/><rect x="552" y="180" width="30" height="24" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>`;
+ if(S&&S.own.us)s+=`<rect x="500" y="300" width="44" height="50" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="3"/><circle cx="510" cy="356" r="5" fill="#64748b"/><circle cx="534" cy="356" r="5" fill="#64748b"/><rect x="508" y="308" width="28" height="12" rx="3" fill="#14b8a6"/>`;
+ for(let i=0;i<2;i++){const x0=580+i*210,own=i<n,c=S?S.chairs[i]:null;
+  s+=dchair(x0,own);
+  if(!own){s+=`<g class="p" data-go="loja"><circle cx="${x0+100}" cy="220" r="30" fill="#ef6418"/><path d="M${x0+86} 220h28M${x0+100} 206v28" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`;continue}
+  if(c){s+=lying(c.pt,x0)+staffFig(x0+70,'#fff','#14b8a6',1);if(S.staff.asb&&i===0)s+=staffFig(x0+232>990?x0-30:x0+222,'#e0f2fe','#0ea5e9',1);
+   if(c.proc){const fr=1-c.left/c.tot;s+=`<rect x="${x0+30}" y="96" width="140" height="12" rx="6" fill="#e5e7eb"/><rect x="${x0+30}" y="96" width="${140*Math.max(0,Math.min(1,fr))}" height="12" rx="6" fill="#ef6418"/>`}}
+  else if(S&&S.open)s+=staffFig(x0+40,'#fff','#14b8a6',0)}
+ return s};
+
+/* ---------- interface ---------- */
+const TABS=[['clinica','Consultório||Practice'],['precos','Preços||Prices'],['marketing','Marketing||Marketing'],['loja','Loja||Shop'],['equipe','Equipe||Staff'],['relatorios','Relatórios||Reports']];
+const hud=()=>{const h=$('#hud');if(mode==='practice'){h.innerHTML=`<div class="s"><span>${t('Casos||Cases')}</span><b>${P.n}</b></div><div class="s"><span>${t('Acertos||Correct')}</span><b>${P.hit}</b></div><div class="s"><span>${t('Aproveitamento||Score')}</span><b>${P.n?Math.round(P.hit/(P.n*2)*100):0}%</b></div><div class="sp"><button class="btn" data-act="menu">${t('Menu||Menu')}</button></div>`;return}
+ if(!S){h.innerHTML='';return}
+ h.innerHTML=`<div class="s"><span>${t('Dia||Day')}</span><b>${S.day}</b></div><div class="s"><span>${t('Hora||Time')}</span><b>${S.open?hm(S.min):'--:--'}</b></div><div class="s"><span>${t('Caixa||Cash')}</span><b style="color:${S.cash<0?'var(--bad)':'inherit'}">${R(S.cash)}</b></div><div class="s"><span>${t('Fama||Fame')} ${Math.round(S.fame)}</span><i class="fame"><s style="width:${S.fame}%"></s></i></div>
+ <div class="sp"><div class="seg" role="group" aria-label="${t('Velocidade||Speed')}">${[0,1,2,3].map(v=>`<button data-speed="${v}" aria-pressed="${speed===v}">${v?v+'x':'II'}</button>`).join('')}</div><button class="btn" data-act="menu">${t('Menu||Menu')}</button></div>`};
+const wl=()=>{const el=$('#wl');
+ if(mode==='practice'){el.innerHTML=`<div class="row"><p class="muted">${t('Modo prática: sem dinheiro, só diagnóstico e conduta.||Practice mode: no money, just diagnosis and treatment.')}</p><button class="btn pri" data-act="next">${t('Chamar próximo paciente||Call next patient')}</button></div>`;return}
+ if(!S){el.innerHTML='';return}
+ el.innerHTML=`<h3>${t('Sala de espera||Waiting room')} (${S.wait.length}/5)</h3>${S.wait.length?`<div class="pl">${S.wait.map(p=>{const f=p.pat/p.pmax;return `<button data-pt="${p.id}">${esc(p.name)}, ${p.age}<small>${t('Toque para atender||Tap to treat')}</small><i class="pb"><s style="width:${f*100}%;background:${f>.5?'#22c55e':f>.25?'#f59e0b':'#ef4444'}"></s></i></button>`}).join('')}</div>`:`<p class="muted">${S.open?t('Ninguém esperando. Os pacientes chegam ao longo do dia.||Nobody waiting. Patients arrive during the day.'):t('A clínica está fechada.||The clinic is closed.')}</p>`}`};
+const pane=()=>{const el=$('#pane'),tb=$('#tabs');
+ if(mode==='practice'){tb.innerHTML=`<button aria-selected="true">${t('Prática||Practice')}</button>`;el.innerHTML=`<h2>${t('Casos clínicos||Clinical cases')}</h2><p class="muted">${t('Cada paciente traz uma queixa e o exame clínico. Escolha o diagnóstico e o procedimento: o laudo explica a resposta.||Each patient brings a complaint and the clinical exam. Pick the diagnosis and the treatment: the report explains the answer.')}</p><p>${t('Diagnósticos certos||Correct diagnoses')}: <b>${P.dx||0}</b> · ${t('Condutas certas||Correct treatments')}: <b>${P.pr||0}</b></p><button class="btn pri" data-act="next">${t('Chamar próximo paciente||Call next patient')}</button>`;return}
+ if(!S){tb.innerHTML='';el.innerHTML='';return}
+ tb.innerHTML=TABS.map(([id,n])=>`<button role="tab" data-tab="${id}" aria-selected="${tab===id}">${t(n)}</button>`).join('');
+ let h='';
+ if(tab==='clinica'){const g=goal(),wd=((S.day-1)%7)+1;
+  h=`<div><h2>${S.open?t('Clínica aberta||Clinic open'):t('Dia||Day')+' '+S.day}</h2><p class="muted">${S.open?t('Toque em um paciente na sala de espera para atender. O tempo para enquanto você examina.||Tap a patient in the waiting room to treat them. Time stops while you examine.'):t('Revise preços, estoque e anúncios antes de abrir. Os pacientes chegam das 08:00 às 17:00.||Check prices, stock and ads before opening. Patients arrive from 08:00 to 17:00.')}</p></div>
+  ${S.open?'':`<button class="btn pri" data-act="open">${t('Abrir clínica||Open clinic')}</button>`}
+  <div><div class="row"><b>${t('Meta da semana||Weekly goal')}: ${t('faturar||earn')} ${R(g)}</b><span class="muted">${t('dia||day')} ${wd}/7</span></div><div class="goal" style="margin-top:6px"><s style="width:${Math.min(100,S.week/g*100)}%"></s></div><p class="muted" style="font-size:14px;margin-top:4px">${R(S.week)} / ${R(g)} · ${t('prêmio||reward')} ${R(750)} + 5 ${t('de fama||fame')}</p></div>
+  <div><h3>${t('Estoque||Stock')}</h3>${Object.entries(MATS).map(([k,m])=>`<div class="item"><div>${t(m.n)}<small>${S.stock[k]} ${t('em estoque||in stock')}</small></div><button class="btn sm" data-buy="${k}" ${S.cash<m.p?'disabled':''}>+${m.q} · ${R(m.p)}</button></div>`).join('')}</div>
+  <div><h3>${t('Acontecimentos||Events')}</h3>${S.log.length?`<ul class="log">${S.log.slice(0,14).map(([m,s])=>`<li><b>${hm(m)}</b><span>${esc(t(s))}</span></li>`).join('')}</ul>`:`<p class="muted">${t('Nada ainda hoje.||Nothing yet today.')}</p>`}</div>`}
+ else if(tab==='precos'){const pi=priceIdx();h=`<div><h2>${t('Tabela de preços||Price list')}</h2><p class="muted">${t('Preço acima da referência traz menos pacientes, e acima de 1,5x alguns recusam o orçamento.||Prices above the reference bring fewer patients, and above 1.5x some refuse the quote.')} ${t('Índice atual||Current index')}: <b>${pi.toFixed(2).replace('.',lang==='pt'?',':'.')}x</b></p></div>
+  <div>${PROCS.map(p=>`<div class="pr"><span>${t(p.n)}<small class="muted" style="display:block;font-size:13px">${t('referência||reference')} ${R(p.p)} · ${p.m} min</small></span><b id="pv-${p.id}">${R(S.prices[p.id])}</b><input type="range" min="${Math.round(p.p*.5/10)*10}" max="${p.p*2}" step="10" value="${S.prices[p.id]}" data-price="${p.id}" aria-label="${esc(t(p.n))}"></div>`).join('')}</div><button class="btn" data-act="resetprices">${t('Voltar aos preços de referência||Reset to reference prices')}</button>`}
+ else if(tab==='marketing'){h=`<div><h2>Marketing</h2><p class="muted">${t('Movimento esperado||Expected demand')}: <b>${lambda().toFixed(1).replace('.',lang==='pt'?',':'.')}</b> ${t('pacientes por hora||patients per hour')}</p></div>
+  ${ADS.map(a=>{const on=S.ads.find(x=>x.id===a.id);return `<div class="item"><div><b>${t(a.n)}</b><small>+${Math.round(a.b*100)}% ${t('pacientes por||patients for')} ${a.d} ${t('dias||days')}</small>${on?`<span class="tag">${t('Ativo||Active')}: ${on.d} ${t('dias restantes||days left')}</span>`:''}</div><button class="btn sm ${on?'':'pri'}" data-ad="${a.id}" ${on||S.cash<a.p?'disabled':''}>${R(a.p)}</button></div>`}).join('')}`}
+ else if(tab==='loja'){h=`<div><h2>${t('Equipamentos||Equipment')}</h2><p class="muted">${t('Sem o equipamento, o procedimento fica bloqueado e o paciente precisa ser encaminhado.||Without the equipment the procedure is locked and the patient has to be referred.')}</p></div>
+  <div>${Object.entries(EQUIP).map(([k,e])=>`<div class="item"><div><b>${t(e.n)}</b><small>${t(e.d)}</small></div>${S.own[k]?`<span class="tag">${t('Comprado||Owned')}</span>`:`<button class="btn sm pri" data-eq="${k}" ${S.cash<e.p?'disabled':''}>${R(e.p)}</button>`}</div>`).join('')}</div>
+  <div><h3>${t('Materiais||Supplies')}</h3>${Object.entries(MATS).map(([k,m])=>`<div class="item"><div>${t(m.n)}<small>${S.stock[k]} ${t('em estoque||in stock')}</small></div><button class="btn sm" data-buy="${k}" ${S.cash<m.p?'disabled':''}>+${m.q} · ${R(m.p)}</button></div>`).join('')}</div>`}
+ else if(tab==='equipe'){h=`<div><h2>${t('Equipe||Staff')}</h2><p class="muted">${t('Salários são pagos no fim de cada dia, junto com o aluguel de||Wages are paid at the end of each day, with the rent of')} ${R(RENT)}.</p></div>
+  ${Object.entries(STAFF).map(([k,e])=>`<div class="item"><div><b>${t(e.n)}</b><small>${t(e.d)} · ${R(e.s)}/${t('dia||day')}</small></div><button class="btn sm ${S.staff[k]?'':'pri'}" data-st="${k}">${S.staff[k]?t('Dispensar||Let go'):t('Contratar||Hire')}</button></div>`).join('')}`}
+ else{h=`<div><h2>${t('Relatórios||Reports')}</h2><p class="muted">${t('Resultado de cada dia: receita menos aluguel, salários e compras.||Each day\'s result: revenue minus rent, wages and purchases.')}</p></div>${S.hist.length?`<div class="scroll"><table><thead><tr><th>${t('Dia||Day')}</th><th>${t('Atend.||Seen')}</th><th>${t('Receita||Revenue')}</th><th>${t('Custos||Costs')}</th><th>${t('Resultado||Result')}</th><th>${t('Fama||Fame')}</th></tr></thead><tbody>${S.hist.slice().reverse().map(r=>`<tr><td>${r.day}</td><td>${r.ok}/${r.seen+r.lost}</td><td>${R(r.rev)}</td><td>${R(r.cost)}</td><td style="color:${r.rev-r.cost<0?'var(--bad)':'var(--ok)'}">${R(r.rev-r.cost)}</td><td>${Math.round(r.f1)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="muted">${t('O primeiro relatório aparece ao fim do dia 1.||The first report appears at the end of day 1.')}</p>`}`}
+ el.innerHTML=h};
+const draw=()=>{$('#sc').innerHTML=scene();hud();wl()};
+const full=()=>{draw();pane();$('#ttl').textContent=t('Simulador de Consultório||Dental Clinic Simulator');document.title=$('#ttl').textContent;document.documentElement.lang=lang==='en'?'en':'pt-BR';$('#lpt').setAttribute('aria-pressed',lang==='pt');$('#len').setAttribute('aria-pressed',lang==='en');dlg()};
+const toast=s=>{let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=s;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),2600)};
+
+/* ---------- diálogos ---------- */
+const dlg=()=>{const o=$('#ov');if(!modal){o.innerHTML='';return}let h='';
+ if(modal.type==='start'){const sv=store.get('oe.sim',null);
+  h=`<h2>${t('Como você quer jogar?||How do you want to play?')}</h2><p class="muted">${t('Simulador de consultório para treinar diagnóstico e conduta.||A dental practice simulator to train diagnosis and treatment.')}</p>
+  <div class="modes"><button class="mode" data-mode="clinic"><b>${t('Abrir minha clínica||Run my clinic')}</b><span>${t('Gestão completa: pacientes, preços, marketing, estoque, equipamentos e equipe.||Full management: patients, prices, marketing, stock, equipment and staff.')}</span></button><button class="mode" data-mode="practice"><b>${t('Praticar casos clínicos||Practise clinical cases')}</b><span>${t('Só diagnóstico e conduta, sem dinheiro. Caso atrás de caso, com laudo.||Only diagnosis and treatment, no money. Case after case, with a report.')}</span></button></div>
+  ${sv?`<div class="row"><span class="muted">${t('Jogo salvo||Saved game')}: ${t('dia||day')} ${sv.day}, ${R(sv.cash)}</span><div class="row"><button class="btn" data-act="newgame">${t('Começar do zero||Start over')}</button><button class="btn pri" data-mode="clinic">${t('Continuar||Continue')}</button></div></div>`:''}`}
+ else if(modal.type==='exam'){const m=modal,c=CONDS[m.pt.ci],pr=mode==='clinic';
+  h=`<h2>${esc(m.pt.name)}, ${m.pt.age} ${t('anos||years old')}</h2>${m.pt.kid?`<p class="muted">${t('Veio com o responsável.||Came with a parent.')}</p>`:''}<p class="quote">“${esc(t(c.c[m.pt.cv]))}”</p><b>${t('Exame clínico||Clinical exam')}</b><ul class="find">${c.f.map(x=>`<li>${esc(t(x))}</li>`).join('')}</ul>
+  <p class="stepl">1. ${t('Qual o diagnóstico?||What is the diagnosis?')}</p><div class="opts">${m.opts.map(i=>`<button data-dx="${i}" ${m.dx!==null?'disabled':''} class="${m.dx===null?'':i===m.pt.ci?'right':i===m.dx?'wrong':''}">${esc(t(CONDS[i].dx))}</button>`).join('')}</div>`;
+  if(m.dx!==null){h+=`<p class="stepl">2. ${t('Qual procedimento?||Which procedure?')}</p><div class="procs">${PROCS.map(p=>{const lock=pr&&p.req&&!S.own[p.req],miss=pr&&Object.entries(p.mat).some(([k,q])=>S.stock[k]<q),sel=m.pr===p.id,right=m.pr!==null&&p.id===c.pr;
+    return `<button data-pr="${p.id}" ${m.pr!==null||lock||miss?'disabled':''} style="${right?'border-color:var(--ok);opacity:1':sel?'border-color:var(--bad);opacity:1':''}">${esc(t(p.n))}<small>${pr?`${R(S.prices[p.id])} · ${Math.round(p.m*(S.staff.asb?.7:1))} min`:`${p.m} min`}${lock?' · '+t('precisa de||needs')+' '+esc(t(EQUIP[p.req].n)):miss?' · '+t('sem material||out of stock'):''}</small></button>`}).join('')}</div>
+   ${pr&&m.pr===null?`<div class="row" style="margin-top:10px"><span class="muted">${t('Não tem como fazer aqui?||Cannot do it here?')}</span><button class="btn sm" data-pr="__ref">${t('Encaminhar a um colega||Refer to a colleague')}</button></div>`:''}`}
+  if(m.res){const r=m.res,good=r.dx&&r.pr;h+=`<div class="res ${good?'good':''}"><p><b>${t('Laudo||Report')}:</b> ${esc(t(c.dx))} → ${esc(t(PI[c.pr].n))}.</p><p>${esc(t(c.e))}</p><p><b>${esc(t(r.msg))}</b></p></div><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn pri" data-act="done">${mode==='practice'?t('Próximo caso||Next case'):t('Continuar||Continue')}</button></div>`}}
+ else if(modal.type==='report'){const r=modal.r;h=`<h2>${t('Fim do dia||End of day')} ${r.day}</h2><div class="scroll"><table><tbody>
+  <tr><td>${t('Pacientes atendidos com sucesso||Patients treated successfully')}</td><td>${r.ok}</td></tr><tr><td>${t('Pacientes perdidos ou encaminhados||Patients lost or referred')}</td><td>${r.lost+(r.seen-r.ok)}</td></tr>
+  <tr><td>${t('Receita||Revenue')}</td><td>${R(r.rev)}</td></tr><tr><td>${t('Aluguel e salários||Rent and wages')}</td><td>-${R(r.fixed)}</td></tr><tr><td>${t('Compras do dia||Purchases')}</td><td>-${R(r.spend)}</td></tr>
+  <tr><td><b>${t('Resultado||Result')}</b></td><td><b style="color:${r.rev-r.cost<0?'var(--bad)':'var(--ok)'}">${R(r.rev-r.cost)}</b></td></tr><tr><td>${t('Fama||Fame')}</td><td>${Math.round(r.f0)} → ${Math.round(r.f1)}</td></tr></tbody></table></div>
+  ${modal.wk?`<p class="res ${modal.wk.ok?'good':''}">${modal.wk.ok?t('Meta da semana batida! Prêmio de R$ 750 e +5 de fama.||Weekly goal reached! R$ 750 reward and +5 fame.'):t('A meta da semana não foi batida. Uma nova semana começa.||The weekly goal was missed. A new week begins.')}</p>`:''}
+  ${S.cash<0?`<p class="res">${t('Caixa negativo: reduza custos ou aumente o movimento antes que a dívida cresça.||Negative cash: cut costs or bring in more patients before the debt grows.')}</p>`:''}
+  <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn pri" data-act="closerep">${t('Ir para o dia||Go to day')} ${S.day}</button></div>`}
+ else if(modal.type==='confirm'){h=`<h2>${t('Começar do zero?||Start over?')}</h2><p class="muted">${t('O jogo salvo será apagado.||The saved game will be deleted.')}</p><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" data-act="start">${t('Cancelar||Cancel')}</button><button class="btn pri" data-act="reallynew">${t('Apagar e começar||Delete and start')}</button></div>`}
+ o.innerHTML=`<div class="ov"><div class="dlg" role="dialog" aria-modal="true">${h}</div></div>`};
+
+/* ---------- lógica ---------- */
+const exam=(pt,chair)=>{const others=shuffle(CONDS.map((_,i)=>i).filter(i=>i!==pt.ci&&CONDS[i].dx!==CONDS[pt.ci].dx)).slice(0,3);
+ modal={type:'exam',pt,chair,opts:shuffle([pt.ci,...others]),dx:null,pr:null,res:null};if(mode==='clinic')S.chairs[chair]={pt,proc:null};draw();dlg()};
+const pickPatient=id=>{if(!S.open){toast(t('Abra a clínica primeiro.||Open the clinic first.'));return}const p=S.wait.find(x=>x.id===id);if(!p)return;
+ const ch=[0,1].slice(0,nCh()).find(i=>!S.chairs[i]);if(ch===undefined){toast(t('Todas as cadeiras estão ocupadas.||All chairs are busy.'));return}
+ S.wait=S.wait.filter(x=>x!==p);exam(p,ch)};
+const choose=pid=>{const m=modal,c=CONDS[m.pt.ci],dxOk=m.dx===m.pt.ci;let msg,ok=false;
+ if(mode==='practice'){m.pr=pid;ok=pid===c.pr;P.n++;P.dx=(P.dx||0)+(dxOk?1:0);P.pr=(P.pr||0)+(ok?1:0);P.hit+=(dxOk?1:0)+(ok?1:0);
+  msg=ok?(dxOk?'Diagnóstico e conduta certos!||Diagnosis and treatment both right!':'Conduta certa, mas reveja o diagnóstico.||Right treatment, but review the diagnosis.'):'Conduta incorreta. Veja o laudo acima.||Wrong treatment. See the report above.';m.res={dx:dxOk,pr:ok,msg};hud();pane();dlg();return}
+ if(pid==='__ref'){m.pr='__ref';S.today.seen++;const locked=PI[c.pr].req&&!S.own[PI[c.pr].req];msg=locked?'Encaminhado: sem o equipamento, foi a decisão certa. Sem receita.||Referred: without the equipment it was the right call. No revenue.':'Encaminhado sem necessidade: a clínica podia ter feito. Sem receita.||Referred needlessly: the clinic could have done it. No revenue.';
+  if(!locked)S.fame=clamp(S.fame-.5);S.chairs[m.chair]=null;log(`${m.pt.name} foi encaminhado||${m.pt.name} was referred`);m.res={dx:dxOk,pr:locked,msg};draw();dlg();return}
+ m.pr=pid;ok=pid===c.pr;S.today.seen++;
+ if(ok){const ratio=S.prices[pid]/PI[pid].p;
+  if(ratio>1.5&&Math.random()<Math.min(.8,(ratio-1.4)*1.2)){msg=`Conduta certa, mas ${m.pt.name} achou caro (${R(S.prices[pid])}) e foi embora.||Right treatment, but ${m.pt.name} found it too expensive (${R(S.prices[pid])}) and left.`;S.chairs[m.chair]=null;S.today.lost++;log(`${m.pt.name} recusou o orçamento||${m.pt.name} refused the quote`)}
+  else{Object.entries(PI[pid].mat).forEach(([k,q])=>S.stock[k]-=q);const mins=PI[pid].m*(S.staff.asb?.7:1);S.chairs[m.chair]={pt:m.pt,proc:pid,left:mins,tot:mins,price:S.prices[pid]};S.today.ok++;S.fame=clamp(S.fame+(dxOk?1.2:.6));
+   msg=(dxOk?'Diagnóstico e conduta certos!':'Conduta certa, diagnóstico errado.')+` Procedimento em andamento: ${R(S.prices[pid])}.||`+(dxOk?'Diagnosis and treatment both right!':'Right treatment, wrong diagnosis.')+` Procedure under way: ${R(S.prices[pid])}.`;
+   log(`${m.pt.name}: ${L2(PI[pid].n,0)} iniciado||${m.pt.name}: ${L2(PI[pid].n,1)} started`)}}
+ else{S.fame=clamp(S.fame-2);S.today.lost++;S.chairs[m.chair]=null;msg=`Conduta errada: ${m.pt.name} saiu insatisfeito e não pagou. -2 de fama.||Wrong treatment: ${m.pt.name} left unhappy without paying. -2 fame.`;log(`${m.pt.name} saiu insatisfeito||${m.pt.name} left unhappy`)}
+ m.res={dx:dxOk,pr:ok,msg};draw();dlg();save()};
+const arrive=()=>{const p=newPatient();if(S.wait.length>=5){S.today.lost++;log(`${p.name} chegou, mas a sala estava cheia||${p.name} arrived but the room was full`);return}S.wait.push(p);log(`${p.name}, ${p.age}, chegou||${p.name}, ${p.age}, arrived`)};
+const endDay=()=>{const sal=Object.keys(S.staff).filter(k=>S.staff[k]).reduce((a,k)=>a+STAFF[k].s,0),fixed=RENT+sal;S.cash-=fixed;
+ const r={day:S.day,ok:S.today.ok,seen:S.today.seen,lost:S.today.lost,rev:S.today.rev,fixed,spend:S.today.spend,cost:fixed+S.today.spend,f0:S.today.f0,f1:S.fame};S.hist.push(r);
+ S.ads.forEach(a=>a.d--);S.ads=S.ads.filter(a=>a.d>0);let wk=null;
+ if(S.day%7===0){const okw=S.week>=goal();wk={ok:okw};if(okw){S.cash+=750;S.fame=clamp(S.fame+5)}S.week=0}
+ S.open=false;S.day++;S.min=480;S.log=[];S.today=newToday(S.fame);S.chairs=[null,null];modal={type:'report',r,wk};save();full()};
+const step=dm=>{S.min+=dm;const closing=S.min>=1020;let ch=false;
+ if(!closing&&Math.random()<lambda()*dm/60){arrive();ch=true}
+ S.wait.forEach(p=>p.pat-=dm);const gone=S.wait.filter(p=>p.pat<=0);if(gone.length){gone.forEach(p=>{S.today.lost++;S.fame=clamp(S.fame-1);log(`${p.name} cansou de esperar e foi embora||${p.name} got tired of waiting and left`)});S.wait=S.wait.filter(p=>p.pat>0);ch=true}
+ S.chairs.forEach((c,i)=>{if(c&&c.proc){c.left-=dm;if(c.left<=0){S.cash+=c.price;S.today.rev+=c.price;S.week+=c.price;log(`${c.pt.name} pagou ${R(c.price)}||${c.pt.name} paid ${R(c.price)}`);S.chairs[i]=null;ch=true}}});
+ if(closing){if(S.wait.length){S.wait.forEach(()=>S.today.lost++);log('17:00: a recepção remarcou quem esperava||17:00: reception rebooked everyone waiting');S.wait=[];ch=true}
+  if(S.chairs.every(c=>!c)){endDay();return}}
+ draw();if(ch&&tab==='clinica')pane()};
+let last=performance.now(),saveT=0;
+setInterval(()=>{const now=performance.now(),dt=Math.min(.5,(now-last)/1000);last=now;
+ if(mode!=='clinic'||!S||!S.open||modal||speed===0)return;step(dt*6*speed);saveT+=dt;if(saveT>5){saveT=0;save()}},100);
+const spend=v=>{S.cash-=v;S.today.spend+=v;save()};
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{const el=e.target.closest('button,.p');if(!el)return;const d=el.dataset;
+ if(el.id==='lpt'||el.id==='len'){lang=el.id==='lpt'?'pt':'en';store.set('oe.lang',lang);full();return}
+ if(d.mode){mode=d.mode;if(mode==='clinic'){if(!S)S=fresh();S.chairs=S.chairs.map(c=>c&&c.proc?c:null);modal=null;tab='clinica';speed=1}else{modal=null;P={n:0,hit:0};exam(newPatient(),0)}full();return}
+ if(d.act==='newgame'){modal={type:'confirm'};dlg();return}
+ if(d.act==='reallynew'){S=fresh();store.set('oe.sim',S);modal={type:'start'};dlg();return}
+ if(d.act==='start'||d.act==='menu'){save();modal={type:'start'};dlg();return}
+ if(d.act==='next'){exam(newPatient(),0);return}
+ if(d.act==='open'){S.open=true;S.min=480;S.today=newToday(S.fame);log('Clínica aberta||Clinic opened');speed=speed||1;full();return}
+ if(d.act==='done'){const m=modal;modal=null;if(mode==='practice'){exam(newPatient(),0);return}if(m&&!m.res)S.chairs[m.chair]=null;full();return}
+ if(d.act==='closerep'){modal=null;tab='clinica';full();return}
+ if(d.act==='resetprices'){PROCS.forEach(p=>S.prices[p.id]=p.p);save();pane();return}
+ if(d.dx){modal.dx=+d.dx;dlg();return}
+ if(d.pr){if(modal.dx===null)return;choose(d.pr);return}
+ if(d.speed!==undefined){speed=+d.speed;hud();return}
+ if(d.tab){tab=d.tab;pane();return}
+ if(d.go){tab=d.go;pane();$('#pane').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+ if(d.pt!==undefined&&mode==='clinic'){pickPatient(+d.pt);return}
+ if(d.buy){const m=MATS[d.buy];if(S.cash<m.p)return;spend(m.p);S.stock[d.buy]+=m.q;toast(`+${m.q} ${t(m.n)}`);draw();pane();return}
+ if(d.eq){const q=EQUIP[d.eq];if(S.cash<q.p||S.own[d.eq])return;spend(q.p);S.own[d.eq]=true;toast(t(q.n)+' ✓');draw();pane();return}
+ if(d.ad){const a=ADS.find(x=>x.id===d.ad);if(S.cash<a.p)return;spend(a.p);S.ads.push({id:a.id,b:a.b,d:a.d});toast(t(a.n)+' ✓');draw();pane();return}
+ if(d.st){S.staff[d.st]=!S.staff[d.st];save();draw();pane();return}});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.price){S.prices[el.dataset.price]=+el.value;$('#pv-'+el.dataset.price).textContent=R(+el.value)}});
+document.addEventListener('change',e=>{if(e.target.dataset.price)save()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal&&modal.type==='exam'&&modal.res){$('[data-act=done]')?.click()}});
+addEventListener('pagehide',save);
+
+modal={type:'start'};full();
+}
+</script>
+</body>
+</html>
