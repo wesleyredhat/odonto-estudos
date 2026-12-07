@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odonto Estudos</title>
+<meta name="claude:search" content="Portal de estudos de odontologia em português e inglês, em grade de cartões ilustrados com ícones laranja. Reúne biblioteca de resumos por semestre, mapas mentais, audiobooks com leitura em voz, checklist de progresso, flashcards, questões comentadas, casos clínicos com gabarito, odontograma interativo FDI e timer de foco. Dental school study hub, bilingual Portuguese and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE everyday study hub: friendly, tidy, encouraging
+   IDEA a student's study portal: a shelf of illustrated tool cards, each opening a working tool
+   PICTURE the grid of nine cards, each with its own drawn object (books, headphones, flashcard tooth, chair, arch)
+   COLOUR near-white ground, white cards, one orange #f2681c for icons and actions, teal circles and slate bars as decoration
+   TYPE Inter 800 titles + Inter text
+   LAYOUT laptop: short hero with progress figures, 3-column card grid; 720px: 2 columns; phone: 1 column; tools open as their own view */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f7,#111114);--card:light-dark(#fff,#1b1b20);--ink:light-dark(#16161a,#f2f2f4);--mut:light-dark(#5d5d68,#a8a8b4);--line:light-dark(#e6e6ea,#2d2d35);--or:light-dark(#ef6418,#ff7b30);--or2:light-dark(#fff0e6,#36200f);--teal:light-dark(#c4ebee,#1d4549);--art:light-dark(#fafafa,#22222a);--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#d02525,#f87171);--soft:light-dark(#f2f2f5,#24242b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4vw,44px)}
+h2{font-size:clamp(22px,2.4vw,28px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.lead{color:var(--mut);max-width:64ch;margin-top:6px}
+.bar-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;border-bottom:1px solid var(--line);background:var(--card)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
+.brand i{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--or)}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.lang button{min-height:38px;min-width:48px;border:0;border-radius:9px;background:none;font-weight:700}
+.lang button[aria-pressed=true]{background:var(--or);color:#fff}
+main{padding-block:clamp(22px,3.5vw,44px) 56px}
+.hero{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;margin-bottom:26px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.stat b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tile{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 10px 26px -14px color-mix(in srgb,var(--or) 60%,transparent)}
+.art{height:190px;background:var(--art);position:relative}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.tb{display:flex;gap:16px;padding:20px 22px 24px}
+.ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:var(--or);box-shadow:0 6px 14px -6px var(--or)}
+.tb p{color:var(--mut);font-size:15px;margin-top:4px}
+.prog{margin-top:10px;height:6px;border-radius:9px;background:var(--soft);overflow:hidden}
+.prog s{display:block;height:100%;background:var(--or)}
+.vh{margin-bottom:22px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;color:var(--mut);text-decoration:none;margin-bottom:6px}
+.back:hover{color:var(--or)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button,.seg button,.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.chips button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+.btn.pri{background:var(--or);border-color:var(--or);color:#fff}
+.btn:hover,.chips button:hover{border-color:var(--or)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.subj h3{margin-bottom:8px}
+.subj .sem{font-size:13px;font-weight:700;color:var(--or)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+.tags span{font-size:14px;padding:4px 10px;border-radius:99px;background:var(--or2)}
+.mm{position:relative;height:440px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mm svg{position:absolute;inset:0;width:100%;height:100%}
+.mm .n{position:absolute;transform:translate(-50%,-50%);width:min(40%,240px);padding:12px 14px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-weight:600;text-align:center;font-size:15px;line-height:1.3}
+.mm .n.c{background:var(--or);border-color:var(--or);color:#fff;font-size:17px;font-weight:800}
+select{min-height:44px;font-size:16px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);max-width:100%}
+.au{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.au:last-child{border:0}
+.au.on{background:var(--or2);border-radius:12px}
+.au small{color:var(--mut)}
+.play{width:48px;height:48px;border-radius:50%;border:0;background:var(--or);display:grid;place-items:center}
+.ck label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--or);flex:none}
+.ck h3{font-size:17px;margin:4px 0 4px}
+.semh{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px}
+.semh b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--or)}
+.fc{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px}
+.card{display:flex;flex-direction:column;justify-content:center;gap:12px;width:100%;min-height:290px;margin:4px 0 14px;padding:28px clamp(18px,4vw,44px);border-radius:20px;border:2px solid var(--line);background:var(--card);text-align:left;position:relative}
+.card.back{border-color:var(--or);background:var(--or2)}
+.card .disc{font-size:14px;font-weight:700;color:var(--or)}
+.card .txt{font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.3;white-space:pre-line}
+.card.back .txt{font-weight:500;font-size:clamp(18px,2vw,22px)}
+.card .hint{font-size:14px;color:var(--mut)}
+.card .done{position:absolute;top:16px;right:18px;font-size:14px;color:var(--ok);font-weight:700}
+@media(prefers-reduced-motion:no-preference){.card .txt,.view{animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(4px)}}}
+.ctr{color:var(--mut);margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pbar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) max-content;gap:10px;align-items:center;padding:6px 0;font-size:15px}
+.pbar i{display:block;height:9px;border-radius:9px;background:var(--soft);overflow:hidden}
+.pbar i s{display:block;height:100%;background:var(--or)}
+.pbar b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.q{font-size:clamp(20px,2.3vw,24px);font-weight:700;line-height:1.3;margin:14px 0}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:52px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:17px}
+.opts button:hover:not(:disabled){border-color:var(--or)}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,var(--card))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,var(--card))}
+.opts button:disabled{cursor:default;color:var(--ink)}
+.exp{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--soft);border-left:4px solid var(--or)}
+.qtop{display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.narrow{max-width:820px}
+.pt{background:var(--or2);border-radius:14px;padding:16px 18px;margin-bottom:6px}
+.pt ul{margin:8px 0 0;padding-left:20px}
+.laudo{border:2px dashed var(--or);border-radius:14px;padding:16px 18px;margin-top:16px}
+.og{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px}
+.fig{position:relative;min-height:540px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sides{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;padding-top:6px}
+.tooth{cursor:pointer}
+.tooth rect{fill:#fffdf8;stroke:light-dark(#d9a184,#b9785a);stroke-width:1.6}
+.tooth path{stroke:light-dark(#d9a184,#b9785a);stroke-width:1.3;fill:none;stroke-linecap:round}
+.tooth circle{fill:light-dark(#d9a184,#b9785a)}
+.tooth:hover rect{fill:#ffe6d6}
+.tooth.on rect{fill:var(--or);stroke:var(--or)}.tooth.on path{stroke:#fff}.tooth.on circle{fill:#fff}
+.tooth.ok rect{fill:var(--ok);stroke:var(--ok)}.tooth.bad rect{fill:var(--bad);stroke:var(--bad)}
+.fig text{font:600 13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.fig text.big{font-size:15px;font-weight:500;fill:var(--mut)}
+.fig text.on{fill:var(--or);font-weight:800}
+.num{display:flex;gap:16px;align-items:center;margin:16px 0 4px}
+.num b{font-size:clamp(46px,6vw,60px);font-weight:800;line-height:1;color:var(--or);font-variant-numeric:tabular-nums}
+.num span{font-weight:700;font-size:19px;line-height:1.25}
+dl{margin:12px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;border-top:1px solid var(--line);padding-top:14px}
+dt{color:var(--mut);font-size:14px}
+dd{margin:0}
+.note{background:var(--or2);border-radius:12px;padding:10px 12px;font-size:15px;margin-top:12px}
+.train{font-size:22px;font-weight:700;margin-top:16px}
+.train em{font-style:normal;color:var(--or);font-size:36px;font-weight:800}
+.fb{min-height:1.6em;font-weight:600}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.muted{color:var(--mut)}
+.timer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.ring{position:relative;aspect-ratio:1;max-width:380px;width:100%;margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(48px,9vw,76px);font-weight:800;font-variant-numeric:tabular-nums}
+form{display:grid;gap:12px}
+label.f{display:grid;gap:4px;font-weight:600;font-size:15px}
+input[type=text],textarea{width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg)}
+textarea{min-height:76px;resize:vertical}
+ul.list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+ul.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 14px;border-radius:12px;background:var(--soft)}
+ul.list small{color:var(--or);font-weight:700}
+.x{min-height:44px;min-width:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-block:22px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.og,.fc,.timer{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.cols2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.fig{min-height:460px}.mm{height:480px}.mm .n{width:44%;font-size:14px;padding:10px}.card{min-height:240px}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header class="bar-top band">
+ <a class="brand" href="#inicio"><i><svg width="22" height="22" viewBox="-26 -20 52 48"><path fill="#fff" d="M-14-16C-22-16-24-4-20 6C-17 14-15 24-10 24C-6 24-6 12 0 12C6 12 6 24 10 24C15 24 17 14 20 6C24-4 22-16 14-16C8-16 6-12 0-12C-6-12-8-16-14-16Z"/></svg></i>Odonto Estudos</a>
+ <div class="lang" role="group" aria-label="Idioma / Language"><button id="lpt" aria-pressed="true">PT</button><button id="len" aria-pressed="false">EN</button></div>
+</header>
+<main class="band"><div class="wrap" id="app"><p class="muted">Carregando…</p></div></main>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get('oe.lang','pt');
+const t=s=>{if(typeof s!=='string')return s;const i=s.indexOf('||');return i<0?s:(lang==='en'?s.slice(i+2):s.slice(0,i)).trim()};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const head=(title,sub)=>`<div class="vh"><a class="back" href="#inicio">← ${t('Início||Home')}</a><h1>${t(title)}</h1><p class="lead">${t(sub)}</p></div>`;
+
+/* ---------- ícones e ilustrações ---------- */
+const I={
+book:'<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/>',
+map:'<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/>',
+head:'<path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/>',
+layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 015 .8c0 1.7-2.5 2.2-2.5 3.7"/><circle cx="12" cy="17.2" r=".6"/>',
+case:'<path d="M3 11h18v6a3 3 0 01-3 3H6a3 3 0 01-3-3z"/><path d="M8 11V8a4 4 0 018 0v3"/><path d="M12 14v3M10.5 15.5h3"/>',
+tooth:'<path d="M7 3.5c-2.5 0-4 2-3.4 5 .5 2.4 1.4 4 1.8 7.5.3 2.6.9 4.5 2 4.5 1.5 0 1.5-5 4.6-5s3.1 5 4.6 5c1.1 0 1.7-1.9 2-4.5.4-3.5 1.3-5.1 1.8-7.5.6-3-.9-5-3.4-5-2 0-3 1-5 1s-3-1-5-1z"/>',
+timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>'};
+const icon=k=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const TOOTH='M-14-16C-22-16-24-4-20 6C-17 14-15 24-10 24C-6 24-6 12 0 12C6 12 6 24 10 24C15 24 17 14 20 6C24-4 22-16 14-16C8-16 6-12 0-12C-6-12-8-16-14-16Z';
+const deco=(p,k)=>{const flip=k%2;let s=`<circle cx="${flip?60:345}" cy="${flip?150:40}" r="44" fill="var(--teal)" opacity=".7"/><circle cx="${flip?370:30}" cy="${flip?120:70}" r="9" fill="var(--teal)"/><rect x="${flip?320:0}" y="${flip?18:150}" width="80" height="18" fill="#3b3f52" opacity=".85"/><rect x="${flip?320:0}" y="${flip?18:150}" width="34" height="9" fill="var(--or)"/>`;
+ for(let i=0;i<5;i++){const x=(flip?20:300)+(i%2)*26,y=20+i*30;s+=`<path d="M${x} ${y}l10 -6 10 6v12l-10 6-10-6z" fill="none" stroke="var(--line)" stroke-width="1.5"/>`}return s};
+const ART={
+books:p=>`<defs><linearGradient id="${p}a" x1="0" x2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#e2550c"/></linearGradient></defs>
+<ellipse cx="200" cy="168" rx="120" ry="10" fill="#000" opacity=".08"/>
+<rect x="110" y="130" width="180" height="34" rx="5" fill="#2f6f8f"/><rect x="110" y="130" width="180" height="8" fill="#3f88ab"/><rect x="270" y="134" width="12" height="26" fill="#fff" opacity=".8"/>
+<rect x="124" y="98" width="160" height="32" rx="5" fill="url(#${p}a)"/><rect x="124" y="98" width="160" height="7" fill="#ffb07a"/><rect x="136" y="110" width="80" height="6" rx="3" fill="#fff" opacity=".8"/>
+<rect x="116" y="68" width="168" height="30" rx="5" fill="#f4f1ea" stroke="#d8d2c4"/><rect x="116" y="68" width="14" height="30" fill="#5aa9a3"/>
+<g transform="translate(248 42) rotate(8)"><rect width="66" height="96" rx="8" fill="#22252f"/><rect x="5" y="6" width="56" height="82" rx="4" fill="#fff"/><rect x="11" y="14" width="44" height="5" rx="2" fill="var(--or)"/><rect x="11" y="24" width="38" height="4" rx="2" fill="#c9ccd6"/><rect x="11" y="32" width="42" height="4" rx="2" fill="#c9ccd6"/><g transform="translate(33 62) scale(.6)"><path d="${TOOTH}" fill="#f6efe2" stroke="#d9a184" stroke-width="2"/></g></g>`,
+map:p=>`<g stroke="#9aa0b4" stroke-width="3" fill="none"><path d="M200 95L120 50M200 95L285 48M200 95L118 148M200 95L292 145"/></g>
+<rect x="150" y="72" width="100" height="46" rx="14" fill="var(--or)"/><g transform="translate(200 95) scale(.7)"><path d="${TOOTH}" fill="#fff"/></g>
+${[[120,50,'#2db3a6'],[285,48,'#f2b134'],[118,148,'#e2508a'],[292,145,'#4f7ff0']].map(([x,y,c])=>`<rect x="${x-42}" y="${y-17}" width="84" height="34" rx="11" fill="${c}"/><rect x="${x-28}" y="${y-4}" width="56" height="8" rx="4" fill="#fff" opacity=".85"/>`).join('')}`,
+audio:p=>`<defs><linearGradient id="${p}h" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a4a6b"/><stop offset="1" stop-color="#1f2a40"/></linearGradient></defs>
+<ellipse cx="200" cy="176" rx="90" ry="8" fill="#000" opacity=".08"/>
+<rect x="164" y="34" width="72" height="136" rx="14" fill="#22252f"/><rect x="170" y="42" width="60" height="120" rx="9" fill="#f7f7fa"/>
+<circle cx="200" cy="82" r="22" fill="#22344f"/><circle cx="200" cy="82" r="22" fill="none" stroke="var(--or)" stroke-width="4" stroke-dasharray="90 60"/><g transform="translate(200 82) scale(.45)"><path d="${TOOTH}" fill="#fff"/></g>
+${Array.from({length:11},(_,i)=>`<rect x="${176+i*4.6}" y="${120-[4,8,12,6,14,9,5,11,7,10,4][i]/2}" width="2.6" height="${[4,8,12,6,14,9,5,11,7,10,4][i]}" rx="1" fill="#3a4a6b"/>`).join('')}
+<circle cx="200" cy="146" r="9" fill="var(--or)"/><path d="M197 141l7 5-7 5z" fill="#fff"/>
+<path d="M128 112C128 40 272 40 272 112" fill="none" stroke="url(#${p}h)" stroke-width="13" stroke-linecap="round"/>
+<rect x="108" y="100" width="38" height="62" rx="16" fill="url(#${p}h)"/><rect x="118" y="106" width="22" height="50" rx="11" fill="#f7f7fa"/><rect x="128" y="112" width="6" height="38" rx="3" fill="var(--or)"/>
+<rect x="254" y="100" width="38" height="62" rx="16" fill="url(#${p}h)"/><rect x="260" y="106" width="22" height="50" rx="11" fill="#f7f7fa"/><rect x="266" y="112" width="6" height="38" rx="3" fill="var(--or)"/>`,
+check:p=>`<ellipse cx="200" cy="176" rx="80" ry="8" fill="#000" opacity=".08"/>
+<rect x="138" y="30" width="118" height="142" rx="12" fill="#f2b134"/><rect x="146" y="40" width="102" height="126" rx="6" fill="#fff"/><rect x="176" y="22" width="42" height="18" rx="6" fill="#9aa0b4"/>
+${[0,1,2,3].map(i=>`<rect x="156" y="${56+i*26}" width="16" height="16" rx="4" fill="${i<3?'#2563eb':'#e6e6ea'}"/>${i<3?`<path d="M159 ${64+i*26}l4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`:''}<rect x="180" y="${59+i*26}" width="${52-i*6}" height="9" rx="4" fill="#c9ccd6"/>`).join('')}
+<g transform="translate(262 62) rotate(35)"><rect x="-9" y="0" width="18" height="96" rx="3" fill="var(--or)"/><rect x="-9" y="0" width="18" height="14" fill="#f39cb2"/><path d="M-9 96L0 116 9 96z" fill="#f4d7a9"/><path d="M-3 109L0 116 3 109z" fill="#333"/></g>`,
+cards:p=>`<ellipse cx="200" cy="178" rx="70" ry="8" fill="#000" opacity=".08"/>
+<rect x="160" y="44" width="110" height="126" rx="14" fill="#f2b134" transform="rotate(8 215 107)"/>
+<rect x="146" y="46" width="110" height="126" rx="14" fill="#f06a4c"/><rect x="146" y="46" width="110" height="18" rx="9" fill="#ff8a6f" opacity=".7"/>
+<circle cx="170" cy="40" r="15" fill="none" stroke="#3b82f6" stroke-width="7"/>
+<g transform="translate(201 114) scale(1.7)"><path d="${TOOTH}" fill="#fff"/></g>`,
+quiz:p=>`<ellipse cx="200" cy="176" rx="100" ry="8" fill="#000" opacity=".08"/>
+<g transform="rotate(-6 200 100)"><rect x="118" y="30" width="164" height="140" rx="8" fill="#fff" stroke="#e1e1e6"/>
+${Array.from({length:6},(_,r)=>Array.from({length:5},(_,c)=>`<circle cx="${150+c*24}" cy="${54+r*20}" r="6.5" fill="${(r*3+c*2)%5===0?'#22252f':'none'}" stroke="#9aa0b4" stroke-width="1.5"/>`).join('')).join('')}
+<rect x="128" y="40" width="10" height="120" rx="3" fill="var(--or)" opacity=".85"/></g>
+<g transform="translate(250 40) rotate(28)"><rect x="-6" y="0" width="12" height="110" rx="3" fill="#2db3a6"/><path d="M-6 110L0 124 6 110z" fill="#f4d7a9"/></g>
+<circle cx="300" cy="140" r="22" fill="var(--or)"/><path d="M291 140l7 7 12-14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+chair:p=>`<ellipse cx="200" cy="176" rx="110" ry="9" fill="#000" opacity=".08"/>
+<path d="M150 120h120l20-34h18l-22 48H150z" fill="#2db3a6"/><path d="M110 92c0-8 6-12 14-10l30 8 4 30h-38z" fill="#2db3a6"/><rect x="104" y="72" width="22" height="16" rx="7" fill="#26a094"/>
+<rect x="196" y="134" width="14" height="30" fill="#9aa0b4"/><rect x="170" y="162" width="66" height="10" rx="5" fill="#6b7085"/>
+<path d="M150 120h120" stroke="#1f8a80" stroke-width="4"/>
+<path d="M260 40v-14h50v40" fill="none" stroke="#6b7085" stroke-width="5" stroke-linecap="round"/><path d="M290 62l26 0-6 16h-14z" fill="#f2b134"/><circle cx="303" cy="80" r="5" fill="#ffe58a"/>
+<rect x="300" y="110" width="36" height="54" rx="6" fill="#e6e6ea"/><rect x="306" y="118" width="24" height="8" rx="3" fill="var(--or)"/>`,
+arch:p=>{let s='';for(let i=0;i<14;i++){const a=Math.PI*(.08+.84*i/13),x=200-Math.cos(a)*120,y=160-Math.sin(a)*110,w=i<3||i>10?22:i<5||i>8?17:13;s+=`<rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="${w/3}" transform="rotate(${(a*180/Math.PI-90).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${i===4?'var(--or)':'#fffdf8'}" stroke="#d9a184" stroke-width="1.8"/>`}
+ return `<path d="M60 172C60 20 340 20 340 172" fill="none" stroke="#f3b8c5" stroke-width="30" stroke-linecap="round"/>${s}<text x="200" y="128" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="var(--or)">36</text>`},
+timer:p=>`<ellipse cx="200" cy="176" rx="70" ry="8" fill="#000" opacity=".08"/>
+<circle cx="200" cy="100" r="66" fill="#fff" stroke="#e1e1e6" stroke-width="2"/><circle cx="200" cy="100" r="54" fill="none" stroke="var(--soft)" stroke-width="12"/>
+<circle cx="200" cy="100" r="54" fill="none" stroke="var(--or)" stroke-width="12" stroke-dasharray="230 400" stroke-linecap="round" transform="rotate(-90 200 100)"/>
+<rect x="186" y="22" width="28" height="12" rx="4" fill="#3b3f52"/><path d="M200 100V66M200 100l20 14" stroke="#22252f" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="100" r="6" fill="var(--or)"/>`};
+const art=(k,i)=>`<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${deco('a'+i,i)}${ART[k]('a'+i)}</svg>`;
+
+/* ---------- disciplinas (biblioteca, mapas, audiobooks, checklist) ---------- */
+const SUBJ=[
+[1,'Anatomia de cabeça e pescoço||Head and neck anatomy','Base de toda a clínica: ossos do crânio e da face, músculos da mastigação (masseter, temporal, pterigoideos medial e lateral), articulação temporomandibular e inervação pelo nervo trigêmeo. Conhecer o trajeto do nervo alveolar inferior e da artéria maxilar é o que torna a anestesia e a cirurgia seguras.||The basis of all clinical work: skull and facial bones, the muscles of mastication (masseter, temporalis, medial and lateral pterygoids), the temporomandibular joint and innervation by the trigeminal nerve. Knowing the course of the inferior alveolar nerve and the maxillary artery is what makes anaesthesia and surgery safe.',['Músculos da mastigação||Muscles of mastication','Nervo trigêmeo (V2 e V3)||Trigeminal nerve (V2 and V3)','ATM||TMJ','Artéria maxilar||Maxillary artery']],
+[1,'Histologia e embriologia bucal||Oral histology and embryology','O dente se forma a partir do epitélio (órgão do esmalte) e do ectomesênquima (papila e folículo), passando pelas fases de botão, capuz e campânula. Ameloblastos formam esmalte, odontoblastos formam dentina e cementoblastos formam cemento. O esmalte é acelular e não se regenera; dentina e polpa formam o complexo dentinopulpar.||The tooth develops from epithelium (enamel organ) and ectomesenchyme (papilla and follicle), through the bud, cap and bell stages. Ameloblasts form enamel, odontoblasts form dentine and cementoblasts form cementum. Enamel is acellular and does not regenerate; dentine and pulp form the dentine–pulp complex.',['Botão, capuz e campânula||Bud, cap and bell stages','Esmalte e prismas||Enamel and rods','Complexo dentinopulpar||Dentine–pulp complex','Cemento e ligamento||Cementum and ligament']],
+[1,'Bioquímica e saliva||Biochemistry and saliva','A saliva tampona ácidos (sistema bicarbonato), lubrifica, tem ação antimicrobiana (lisozima, lactoferrina, IgA secretora) e fornece cálcio e fosfato para a remineralização. O fluxo estimulado normal fica em torno de 1 a 2 mL/min. A hidroxiapatita, Ca10(PO4)6(OH)2, é o cristal do esmalte e da dentina.||Saliva buffers acids (bicarbonate system), lubricates, is antimicrobial (lysozyme, lactoferrin, secretory IgA) and supplies calcium and phosphate for remineralisation. Normal stimulated flow is about 1 to 2 mL/min. Hydroxyapatite, Ca10(PO4)6(OH)2, is the crystal of enamel and dentine.',['Funções da saliva||Functions of saliva','Tampão bicarbonato||Bicarbonate buffer','Hidroxiapatita||Hydroxyapatite','Des e remineralização||De- and remineralisation']],
+[2,'Anatomia dental e escultura||Dental anatomy and carving','Estuda a forma de cada dente: faces (vestibular, lingual ou palatina, mesial, distal, oclusal ou incisal), cúspides, sulcos, cristas e raízes. A notação FDI usa dois dígitos, quadrante e posição. A escultura em cera treina a percepção de forma e proporção que depois vai para restaurações e próteses.||The form of each tooth: surfaces (buccal, lingual or palatal, mesial, distal, occlusal or incisal), cusps, grooves, ridges and roots. FDI notation uses two digits, quadrant and position. Wax carving trains the sense of shape and proportion later used in restorations and prostheses.',['Faces e terços||Surfaces and thirds','Notação FDI||FDI notation','Cronologia de erupção||Eruption chronology','Dentição decídua||Primary dentition']],
+[2,'Fisiologia e oclusão||Physiology and occlusion','Mastigação, deglutição, fonação e dor. A dor dentária é conduzida por fibras A-delta (aguda e localizada) e C (difusa e latejante). Relação cêntrica é uma posição articular reproduzível; máxima intercuspidação habitual é a posição de maior contato entre os dentes.||Chewing, swallowing, speech and pain. Dental pain travels in A-delta fibres (sharp, localised) and C fibres (dull, throbbing). Centric relation is a reproducible joint position; maximum intercuspation is the position of greatest tooth contact.',['Fibras A-delta e C||A-delta and C fibres','Relação cêntrica x MIH||Centric relation vs MIP','Guia canina e anterior||Canine and anterior guidance','Deglutição||Swallowing']],
+[3,'Microbiologia e cariologia||Microbiology and cariology','A cárie é uma doença do biofilme modulada pela dieta: açúcares fermentados baixam o pH abaixo do crítico (cerca de 5,5) e o esmalte desmineraliza. S. mutans inicia e lactobacilos fazem a lesão progredir. O controle vem da remoção do biofilme, do flúor e da redução da frequência de açúcar; a mancha branca ativa pode ser paralisada.||Caries is a diet-modulated biofilm disease: fermented sugars push pH below the critical value (about 5.5) and enamel demineralises. S. mutans starts it and lactobacilli drive progression. Control comes from biofilm removal, fluoride and less frequent sugar; an active white spot can be arrested.',['Tríade de Keyes + tempo||Keyes triad + time','pH crítico||Critical pH','Flúor tópico||Topical fluoride','Lesão ativa x inativa||Active vs arrested lesion']],
+[3,'Farmacologia e anestesia||Pharmacology and anaesthesia','Anestésicos locais bloqueiam canais de sódio. Lidocaína 2% com epinefrina 1:100.000 é o padrão, com dose máxima de 4,4 mg/kg até 300 mg (36 mg por tubete). Analgesia com dipirona, paracetamol ou AINEs; antibiótico só com sinais de infecção disseminada, amoxicilina como primeira escolha.||Local anaesthetics block sodium channels. Lidocaine 2% with epinephrine 1:100,000 is the standard, maximum 4.4 mg/kg up to 300 mg (36 mg per cartridge). Pain relief with metamizole, paracetamol or NSAIDs; antibiotics only for spreading infection, amoxicillin first.',['Doses máximas||Maximum doses','Vasoconstritores||Vasoconstrictors','Analgésicos e AINEs||Analgesics and NSAIDs','Antibióticos e profilaxia||Antibiotics and prophylaxis']],
+[3,'Radiologia||Radiology','Radiografias periapicais (paralelismo ou bissetriz), interproximais (bite-wing, ideais para cárie proximal) e panorâmica. Estruturas radiopacas aparecem claras (esmalte, metal) e radiolúcidas aparecem escuras (polpa, lesões). A regra de Clark localiza objetos por vestibular ou lingual; a proteção segue o princípio ALARA.||Periapical (paralleling or bisecting angle), bitewing (best for proximal caries) and panoramic radiographs. Radiopaque structures look light (enamel, metal) and radiolucent ones dark (pulp, lesions). Clark\'s rule places objects buccal or lingual; protection follows ALARA.',['Periapical e bite-wing||Periapical and bitewing','Panorâmica||Panoramic','Regra de Clark||Clark\'s rule','Proteção ALARA||ALARA protection']],
+[4,'Materiais dentários||Dental materials','Resina composta (fotopolimerizável, adesão por sistema adesivo, contração de polimerização), ionômero de vidro (adesão química e liberação de flúor), amálgama, cimentos e materiais de moldagem (alginato, silicones de adição e condensação, poliéter). A escolha depende de estética, umidade do campo e risco de cárie.||Composite resin (light-cured, bonded with an adhesive, polymerisation shrinkage), glass ionomer (chemical adhesion, fluoride release), amalgam, cements and impression materials (alginate, addition and condensation silicones, polyether). The choice depends on aesthetics, moisture control and caries risk.',['Resina composta||Composite resin','Ionômero de vidro||Glass ionomer','Sistemas adesivos||Adhesive systems','Materiais de moldagem||Impression materials']],
+[4,'Dentística||Operative dentistry','Diagnóstico e tratamento de lesões em tecido duro com o mínimo de desgaste. A classificação de Black (I a V) orienta o preparo, que hoje segue a lesão e não a extensão preventiva. Técnica adesiva: condicionamento, adesivo, incrementos de resina de até 2 mm e fotopolimerização.||Diagnosis and treatment of hard-tissue lesions with minimal removal. Black\'s classes (I to V) guide the preparation, which now follows the lesion rather than extension for prevention. Bonding technique: etching, adhesive, resin increments of up to 2 mm and light curing.',['Classes de Black||Black\'s classes','Isolamento absoluto||Rubber dam isolation','Técnica incremental||Incremental technique','Clareamento||Tooth whitening']],
+[5,'Periodontia||Periodontics','Estuda gengiva, ligamento, cemento e osso alveolar. Gengivite é reversível; periodontite causa perda de inserção e é classificada (2017) em estágios I a IV e graus A a C. O exame base é a sondagem, com sulco saudável de 1 a 3 mm. Tratamento inicial: instrução de higiene, raspagem e alisamento radicular.||Gingiva, ligament, cementum and alveolar bone. Gingivitis is reversible; periodontitis causes attachment loss and is classified (2017) into stages I to IV and grades A to C. The basic exam is probing, with a healthy sulcus of 1 to 3 mm. Initial therapy: hygiene instruction, scaling and root planing.',['Sondagem e NIC||Probing and CAL','Gengivite x periodontite||Gingivitis vs periodontitis','Estágios e graus 2017||2017 stages and grades','Raspagem e alisamento||Scaling and root planing']],
+[5,'Endodontia||Endodontics','Testes de frio, percussão e palpação separam pulpite reversível, irreversível e necrose. Tratamento: acesso, odontometria (0,5 a 1 mm aquém do ápice), preparo químico-mecânico com hipoclorito, medicação intracanal (hidróxido de cálcio) e obturação com guta-percha e cimento.||Cold, percussion and palpation tests separate reversible pulpitis, irreversible pulpitis and necrosis. Treatment: access, working length (0.5 to 1 mm short of the apex), chemomechanical preparation with hypochlorite, intracanal dressing (calcium hydroxide) and obturation with gutta-percha and sealer.',['Diagnóstico pulpar||Pulp diagnosis','Odontometria||Working length','Irrigação||Irrigation','Obturação||Obturation']],
+[6,'Cirurgia bucal||Oral surgery','Anamnese, sinais vitais e avaliação de risco antes de qualquer procedimento. Exodontia com alavancas e fórceps; terceiros molares avaliados pelas classificações de Pell e Gregory e de Winter. Complicações comuns: alveolite (2º ao 4º dia), hemorragia, parestesia e comunicação buco-sinusal.||Medical history, vital signs and risk assessment before any procedure. Extractions with elevators and forceps; third molars assessed with the Pell & Gregory and Winter classifications. Common complications: dry socket (day 2 to 4), bleeding, paraesthesia and oroantral communication.',['Anamnese e risco ASA||History and ASA risk','Pell e Gregory / Winter||Pell & Gregory / Winter','Alveolite||Dry socket','Suturas e pós-operatório||Sutures and aftercare']],
+[6,'Prótese||Prosthodontics','Repõe dentes perdidos: prótese fixa (coroas e pontes), removível (PPR, classificação de Kennedy), total e sobre implantes. Etapas típicas: planejamento, preparo, moldagem, registro intermaxilar, prova e instalação. Kennedy classe I é extremo livre bilateral; classe II, unilateral; III, intercalada; IV, anterior cruzando a linha média.||Replaces lost teeth: fixed (crowns and bridges), removable partial (Kennedy classification), complete and implant-supported prostheses. Typical steps: planning, preparation, impression, jaw registration, try-in and fitting. Kennedy class I is bilateral free end; II unilateral free end; III bounded; IV anterior crossing the midline.',['Coroas e pontes||Crowns and bridges','PPR e Kennedy||RPD and Kennedy','Prótese total||Complete dentures','Implantes||Implants']],
+[7,'Odontopediatria||Paediatric dentistry','Atendimento de bebês, crianças e adolescentes: manejo de comportamento (dizer-mostrar-fazer), prevenção (flúor, selantes, dieta), cárie na primeira infância e traumatismos. Dentição decídua de 20 dentes, primeiro dente por volta dos 6 meses e completa por volta dos 3 anos. A pulpotomia é comum em molares decíduos.||Care of babies, children and teenagers: behaviour management (tell-show-do), prevention (fluoride, sealants, diet), early childhood caries and trauma. Primary dentition of 20 teeth, first tooth around 6 months, complete around 3 years. Pulpotomy is common in primary molars.',['Dizer-mostrar-fazer||Tell-show-do','Cárie na primeira infância||Early childhood caries','Selantes||Sealants','Trauma em decíduos||Primary tooth trauma']],
+[7,'Ortodontia||Orthodontics','Diagnóstico e correção das más oclusões. Classificação de Angle pela relação molar (I, II divisões 1 e 2, III). A cefalometria (SNA, SNB, ANB) avalia a relação esquelética. Tratamentos: aparelhos fixos, alinhadores e ortopedia funcional na fase de crescimento.||Diagnosis and correction of malocclusion. Angle classification by molar relationship (I, II divisions 1 and 2, III). Cephalometrics (SNA, SNB, ANB) assesses the skeletal relationship. Treatment: fixed appliances, aligners and functional orthopaedics during growth.',['Classes de Angle||Angle classes','Cefalometria||Cephalometrics','Mordida cruzada e aberta||Crossbite and open bite','Ortopedia funcional||Functional orthopaedics']],
+[8,'Estomatologia e patologia||Oral medicine and pathology','Exame de toda a mucosa, lesões fundamentais (mácula, pápula, nódulo, vesícula, úlcera, placa) e diagnóstico diferencial. Lesões potencialmente malignas: leucoplasia e eritroplasia. Úlcera que não cicatriza em cerca de 15 dias pede biópsia; o carcinoma espinocelular é o câncer de boca mais comum.||Examination of the whole mucosa, elementary lesions (macule, papule, nodule, vesicle, ulcer, plaque) and differential diagnosis. Potentially malignant disorders: leukoplakia and erythroplakia. An ulcer that does not heal in about two weeks needs a biopsy; squamous cell carcinoma is the most common oral cancer.',['Lesões fundamentais||Elementary lesions','Leucoplasia e eritroplasia||Leukoplakia and erythroplakia','Biópsia||Biopsy','Câncer de boca||Oral cancer']],
+[8,'Saúde coletiva e ética||Public health and ethics','Epidemiologia (índice CPO-D da OMS), fluoretação das águas, níveis de atenção e o SUS (Brasil Sorridente, CEO). Biossegurança: precauções-padrão, esterilização em autoclave e descarte de resíduos. O Código de Ética Odontológica rege prontuário, sigilo e publicidade.||Epidemiology (WHO DMFT index), water fluoridation, levels of care and Brazil\'s public health system (SUS). Infection control: standard precautions, autoclave sterilisation and waste disposal. The dental code of ethics covers records, confidentiality and advertising.',['Índice CPO-D||DMFT index','Fluoretação das águas||Water fluoridation','Biossegurança||Infection control','Ética e prontuário||Ethics and records']]
+].map((s,i)=>({id:i,sem:s[0],n:s[1],s:s[2],tp:s[3]}));
+
+/* ---------- flashcards ---------- */
+const BASE=[
+['Anatomia||Anatomy','Quantos dentes há na dentição permanente e na decídua?||How many teeth are in the permanent and primary dentitions?','Permanente: 32 (8 por quadrante).\nDecídua: 20 (5 por quadrante, sem pré-molares).||Permanent: 32 (8 per quadrant).\nPrimary: 20 (5 per quadrant, no premolars).'],
+['Anatomia||Anatomy','Como funciona a notação FDI?||How does FDI notation work?','Dois dígitos: o primeiro é o quadrante (1 superior direito, 2 superior esquerdo, 3 inferior esquerdo, 4 inferior direito; 5 a 8 para decíduos), o segundo é a posição a partir da linha média.||Two digits: the first is the quadrant (1 upper right, 2 upper left, 3 lower left, 4 lower right; 5 to 8 for primary teeth), the second is the position from the midline.'],
+['Anatomia||Anatomy','Qual o primeiro dente permanente a erupcionar?||Which permanent tooth erupts first?','O primeiro molar (16, 26, 36, 46), por volta dos 6 anos, sem substituir nenhum decíduo. Junto dele, os incisivos centrais inferiores.||The first molar (16, 26, 36, 46), around age 6, replacing no primary tooth. The lower central incisors erupt at about the same time.'],
+['Anatomia||Anatomy','Quais as raízes do primeiro molar superior?||What roots does the upper first molar have?','Três: mesiovestibular, distovestibular e palatina (a maior).||Three: mesiobuccal, distobuccal and palatal (the largest).'],
+['Anatomia||Anatomy','Qual nervo faz a inervação sensitiva dos dentes?||Which nerve supplies sensation to the teeth?','Trigêmeo (V par): ramo maxilar (V2) para os superiores e mandibular (V3), pelo alveolar inferior, para os inferiores.||Trigeminal (cranial nerve V): maxillary branch (V2) for upper teeth and mandibular branch (V3), via the inferior alveolar nerve, for lower teeth.'],
+['Histologia||Histology','Quais células formam esmalte, dentina e cemento?||Which cells form enamel, dentine and cementum?','Esmalte: ameloblastos.\nDentina: odontoblastos.\nCemento: cementoblastos.||Enamel: ameloblasts.\nDentine: odontoblasts.\nCementum: cementoblasts.'],
+['Histologia||Histology','Qual o tecido mais mineralizado do corpo?||What is the most mineralised tissue in the body?','O esmalte: cerca de 96% mineral (hidroxiapatita), sem capacidade de regeneração.||Enamel: about 96% mineral (hydroxyapatite), unable to regenerate.'],
+['Histologia||Histology','Quais as linhas incrementais do esmalte e da dentina?||What are the incremental lines of enamel and dentine?','Esmalte: estrias de Retzius (a linha neonatal é a mais marcada).\nDentina: linhas de von Ebner e de contorno de Owen.||Enamel: striae of Retzius (the neonatal line is the most marked).\nDentine: von Ebner lines and contour lines of Owen.'],
+['Cariologia||Cariology','Quais os fatores da tríade de Keyes?||What are the factors of the Keyes triad?','Hospedeiro (dente), microbiota e dieta (substrato). Newbrun acrescentou o tempo.||Host (tooth), microbiota and diet (substrate). Newbrun added time.'],
+['Cariologia||Cariology','Qual o pH crítico do esmalte?||What is the critical pH of enamel?','Cerca de 5,5 para a hidroxiapatita; a fluorapatita resiste até cerca de 4,5.||About 5.5 for hydroxyapatite; fluorapatite resists down to about 4.5.'],
+['Cariologia||Cariology','Qual o principal microrganismo do início da cárie?||Which microorganism mainly starts caries?','Streptococcus mutans. Os lactobacilos predominam na progressão em dentina.||Streptococcus mutans. Lactobacilli dominate as the lesion progresses in dentine.'],
+['Dentística||Operative dentistry','Classificação de Black: classes I a V?||Black\'s classification: classes I to V?','I: fossas e fissuras.\nII: proximais de pré-molares e molares.\nIII: proximais de anteriores sem o ângulo incisal.\nIV: proximais de anteriores com o ângulo incisal.\nV: terço cervical vestibular ou lingual.||I: pits and fissures.\nII: proximal of premolars and molars.\nIII: proximal of anteriors without the incisal angle.\nIV: proximal of anteriors with the incisal angle.\nV: cervical third, buccal or lingual.'],
+['Dentística||Operative dentistry','Tempo de condicionamento com ácido fosfórico 37%?||Etching time with 37% phosphoric acid?','Técnica convencional: cerca de 30 s em esmalte e 15 s em dentina, depois lavagem.||Etch-and-rinse: about 30 s on enamel and 15 s on dentine, then rinse.'],
+['Materiais||Materials','Como o ionômero de vidro adere ao dente?||How does glass ionomer bond to teeth?','Por adesão química (troca iônica com o cálcio do dente). Também libera flúor.||By chemical adhesion (ion exchange with tooth calcium). It also releases fluoride.'],
+['Materiais||Materials','Para que serve o hidróxido de cálcio na proteção pulpar?||What does calcium hydroxide do in pulp protection?','pH alto (cerca de 12), antimicrobiano, estimula dentina reparadora. O MTA é alternativa com melhor selamento.||High pH (about 12), antimicrobial, stimulates reparative dentine. MTA is an alternative with a better seal.'],
+['Periodontia||Periodontics','O que forma o periodonto de proteção e o de sustentação?||What makes up the protective and supporting periodontium?','Proteção: gengiva.\nSustentação: cemento, ligamento periodontal e osso alveolar.||Protective: gingiva.\nSupporting: cementum, periodontal ligament and alveolar bone.'],
+['Periodontia||Periodontics','Profundidade de sondagem de um sulco saudável?||Probing depth of a healthy sulcus?','De 1 a 3 mm, sem sangramento à sondagem.||1 to 3 mm, with no bleeding on probing.'],
+['Periodontia||Periodontics','Como é a classificação de periodontite de 2017?||How does the 2017 periodontitis classification work?','Estágios I a IV (gravidade e complexidade) e graus A, B e C (risco e velocidade de progressão).||Stages I to IV (severity and complexity) and grades A, B and C (risk and rate of progression).'],
+['Endodontia||Endodontics','Pulpite reversível ou irreversível: como diferenciar?||Reversible or irreversible pulpitis: how to tell?','Reversível: dor provocada e curta, que passa ao remover o estímulo.\nIrreversível sintomática: dor espontânea, prolongada, que pode piorar à noite.||Reversible: provoked, short pain that stops when the stimulus is removed.\nSymptomatic irreversible: spontaneous, lingering pain, often worse at night.'],
+['Endodontia||Endodontics','Função do hipoclorito e do EDTA na irrigação?||Role of hypochlorite and EDTA in irrigation?','Hipoclorito (0,5% a 5,25%): antimicrobiano e dissolve tecido orgânico.\nEDTA 17%: quelante, remove a parte inorgânica da smear layer.||Hypochlorite (0.5% to 5.25%): antimicrobial, dissolves organic tissue.\nEDTA 17%: chelator, removes the inorganic smear layer.'],
+['Endodontia||Endodontics','Onde se estabelece o comprimento de trabalho?||Where is working length set?','Em geral de 0,5 a 1 mm aquém do ápice radiográfico, perto da constrição apical, confirmado com localizador.||Usually 0.5 to 1 mm short of the radiographic apex, near the apical constriction, confirmed with an apex locator.'],
+['Farmacologia||Pharmacology','Quantos mg há em um tubete de lidocaína 2%?||How many mg are in a 2% lidocaine cartridge?','2% = 20 mg/mL. Um tubete de 1,8 mL tem 36 mg.||2% = 20 mg/mL. A 1.8 mL cartridge holds 36 mg.'],
+['Farmacologia||Pharmacology','Dose máxima de lidocaína com epinefrina (Malamed)?||Maximum dose of lidocaine with epinephrine (Malamed)?','4,4 mg/kg, até o máximo absoluto de 300 mg.||4.4 mg/kg, up to an absolute maximum of 300 mg.'],
+['Farmacologia||Pharmacology','Profilaxia de endocardite em adulto?||Endocarditis prophylaxis for adults?','Amoxicilina 2 g via oral, 30 a 60 min antes. Alérgicos: azitromicina ou claritromicina 500 mg, ou doxiciclina 100 mg (AHA 2021).||Amoxicillin 2 g orally, 30 to 60 min before. Allergic: azithromycin or clarithromycin 500 mg, or doxycycline 100 mg (AHA 2021).'],
+['Radiologia||Radiology','O que diz a regra de Clark (SLOB)?||What does Clark\'s rule (SLOB) say?','Same Lingual, Opposite Buccal: se o objeto anda no mesmo sentido do tubo, está por lingual; no oposto, por vestibular.||Same Lingual, Opposite Buccal: if the object moves with the tube it is lingual; against it, buccal.'],
+['Radiologia||Radiology','Paralelismo ou bissetriz: qual distorce menos?||Paralleling or bisecting angle: which distorts less?','Paralelismo: filme paralelo ao longo eixo e feixe perpendicular a ambos, com menos distorção.||Paralleling: film parallel to the long axis and beam perpendicular to both, giving less distortion.'],
+['Cirurgia||Surgery','O que é alveolite e quando aparece?||What is dry socket and when does it appear?','Perda do coágulo após extração. Dor intensa do 2º ao 4º dia, mais comum em terceiros molares inferiores.||Loss of the clot after extraction. Severe pain on days 2 to 4, most common after lower third molars.'],
+['Ortodontia||Orthodontics','Classificação de Angle: classes I, II e III?||Angle classification: classes I, II and III?','Cúspide mesiovestibular do 1º molar superior:\nI: no sulco vestibular do 1º molar inferior.\nII: à frente (mesial) do sulco.\nIII: atrás (distal) do sulco.||Mesiobuccal cusp of the upper first molar:\nI: in the buccal groove of the lower first molar.\nII: mesial to the groove.\nIII: distal to the groove.']
+].map((c,i)=>({id:'b'+i,d:c[0],f:c[1],v:c[2]}));
+
+/* ---------- quiz ---------- */
+const QZ=[
+['Qual célula forma a dentina?||Which cell forms dentine?',['Ameloblasto||Ameloblast','Odontoblasto||Odontoblast','Cementoblasto||Cementoblast','Fibroblasto||Fibroblast'],1,'Os odontoblastos ficam na periferia da polpa e mantêm prolongamentos nos túbulos dentinários.||Odontoblasts line the pulp and keep processes inside the dentinal tubules.'],
+['Na notação FDI, o primeiro molar inferior esquerdo é o:||In FDI notation, the lower left first molar is:',['36','46','26','16'],0,'Quadrante 3 = inferior esquerdo; posição 6 = primeiro molar.||Quadrant 3 = lower left; position 6 = first molar.'],
+['Cárie na proximal de um canino, sem envolver o ângulo incisal, é classe:||A proximal lesion on a canine, not involving the incisal angle, is class:',['I','II','III','IV'],2,'Classe III: proximal de anterior sem o ângulo. Com o ângulo, classe IV.||Class III: proximal of an anterior without the angle. With it, class IV.'],
+['O pH crítico aproximado da hidroxiapatita é:||The approximate critical pH of hydroxyapatite is:',['4,5||4.5','5,5||5.5','6,5||6.5','7,0||7.0'],1,'Abaixo de cerca de 5,5 o esmalte desmineraliza; a fluorapatita resiste até cerca de 4,5.||Below about 5.5 enamel demineralises; fluorapatite holds to about 4.5.'],
+['Um tubete de 1,8 mL de lidocaína 2% contém:||A 1.8 mL cartridge of 2% lidocaine contains:',['18 mg','36 mg','54 mg','72 mg'],1,'2% = 20 mg/mL; 20 × 1,8 = 36 mg.||2% = 20 mg/mL; 20 × 1.8 = 36 mg.'],
+['Dor espontânea, prolongada e que piora à noite sugere:||Spontaneous, lingering pain that worsens at night suggests:',['Pulpite reversível||Reversible pulpitis','Pulpite irreversível sintomática||Symptomatic irreversible pulpitis','Hipersensibilidade dentinária||Dentine hypersensitivity','Periodontite apical assintomática||Asymptomatic apical periodontitis'],1,'Dor espontânea e persistente indica inflamação pulpar irreversível.||Spontaneous, persistent pain points to irreversible pulp inflammation.'],
+['Pela regra de Clark, se o objeto se move no mesmo sentido do tubo, ele está:||By Clark\'s rule, an object moving with the tube is:',['Por vestibular||Buccal','Por lingual ou palatina||Lingual or palatal','No mesmo plano do dente||In the tooth\'s plane','Fora da arcada||Outside the arch'],1,'SLOB: Same Lingual, Opposite Buccal.||SLOB: Same Lingual, Opposite Buccal.'],
+['Qual NÃO faz parte do periodonto de sustentação?||Which is NOT part of the supporting periodontium?',['Cemento||Cementum','Ligamento periodontal||Periodontal ligament','Osso alveolar||Alveolar bone','Gengiva||Gingiva'],3,'A gengiva é o periodonto de proteção.||The gingiva is the protective periodontium.'],
+['Na Classe II de Angle, a cúspide mesiovestibular do 1º molar superior oclui:||In Angle Class II, the mesiobuccal cusp of the upper first molar occludes:',['No sulco vestibular do 1º molar inferior||In the buccal groove of the lower first molar','Mesialmente ao sulco vestibular do 1º molar inferior||Mesial to the buccal groove of the lower first molar','Distalmente ao sulco vestibular||Distal to the buccal groove','Na fossa central do 2º molar inferior||In the central fossa of the lower second molar'],1,'Na Classe II o molar inferior está distalizado, então a cúspide superior fica à frente do sulco.||In Class II the lower molar sits distally, so the upper cusp lands mesial to the groove.'],
+['Qual irrigante endodôntico dissolve tecido orgânico?||Which endodontic irrigant dissolves organic tissue?',['EDTA 17%','Hipoclorito de sódio||Sodium hypochlorite','Soro fisiológico||Saline','Clorexidina 2%||Chlorhexidine 2%'],1,'O hipoclorito é antimicrobiano e dissolve matéria orgânica; EDTA atua na parte inorgânica.||Hypochlorite is antimicrobial and dissolves organic matter; EDTA works on the inorganic part.'],
+['Profilaxia de endocardite em adulto não alérgico:||Endocarditis prophylaxis in a non-allergic adult:',['Amoxicilina 2 g, 30 a 60 min antes||Amoxicillin 2 g, 30 to 60 min before','Azitromicina 500 mg, 1 h antes||Azithromycin 500 mg, 1 h before','Clindamicina 600 mg, 1 h antes||Clindamycin 600 mg, 1 h before','Amoxicilina 500 mg de 8 em 8 h por 7 dias||Amoxicillin 500 mg every 8 h for 7 days'],0,'Dose única de amoxicilina 2 g. A AHA 2021 deixou de recomendar clindamicina.||A single 2 g dose of amoxicillin. AHA 2021 no longer recommends clindamycin.'],
+['Quantos dentes há na dentição decídua?||How many teeth are in the primary dentition?',['20','24','28','32'],0,'Cinco por quadrante: dois incisivos, um canino e dois molares.||Five per quadrant: two incisors, one canine and two molars.'],
+['Condicionamento ácido em dentina, técnica convencional:||Acid etching time on dentine, etch-and-rinse:',['5 s','15 s','30 s','60 s'],1,'Cerca de 15 s em dentina; em esmalte cerca de 30 s.||About 15 s on dentine; about 30 s on enamel.'],
+['O ionômero de vidro adere ao dente principalmente por:||Glass ionomer bonds to teeth mainly by:',['Retenção mecânica||Mechanical retention','Troca iônica (adesão química)||Ion exchange (chemical adhesion)','Adesivo resinoso obrigatório||A mandatory resin adhesive','Fricção||Friction'],1,'Os grupos carboxila do poliácido se ligam ao cálcio da hidroxiapatita.||Carboxyl groups of the polyacid bind to hydroxyapatite calcium.']];
+
+/* ---------- casos clínicos ---------- */
+const CASES=[
+{t:'Dor ao gelado que passa||Cold pain that fades',p:'Mulher, 24 anos. Dor aguda no 36 ao tomar algo gelado, que some em poucos segundos.||Woman, 24. Sharp pain on tooth 36 with cold drinks, gone within seconds.',f:['Cárie oclusal de profundidade média||Medium-depth occlusal caries','Percussão e palpação negativas||Negative percussion and palpation','Radiografia sem lesão periapical||No periapical lesion on the radiograph'],
+ s:[['Qual o diagnóstico pulpar?||What is the pulp diagnosis?',['Pulpite reversível||Reversible pulpitis','Pulpite irreversível sintomática||Symptomatic irreversible pulpitis','Necrose pulpar||Pulp necrosis','Periodontite apical aguda||Acute apical periodontitis'],0,'Dor provocada, curta, que cessa ao remover o estímulo.||Provoked, short pain that stops with the stimulus.'],
+ ['Qual a conduta?||What is the treatment?',['Remover a cárie e restaurar, com proteção pulpar se preciso||Remove caries and restore, with pulp protection if needed','Tratamento endodôntico||Root canal treatment','Exodontia||Extraction','Antibiótico e retorno em 7 dias||Antibiotic and review in 7 days'],0,'Removida a causa, a polpa se recupera.||Once the cause is removed, the pulp recovers.']],
+ l:'Pulpite reversível no 36 por cárie oclusal média. Remoção do tecido cariado e restauração adesiva; reavaliar sensibilidade.||Reversible pulpitis on 36 from medium occlusal caries. Caries removal and bonded restoration; recheck sensitivity.'},
+{t:'Dor que acorda à noite||Pain that wakes at night',p:'Homem, 32 anos. Dor espontânea e latejante no 46, piora ao deitar; o frio dói por minutos.||Man, 32. Spontaneous throbbing pain on 46, worse lying down; cold hurts for minutes.',f:['Cárie profunda próxima à polpa||Deep caries near the pulp','Percussão levemente positiva||Slightly positive percussion','Sem edema nem febre||No swelling or fever'],
+ s:[['Qual o diagnóstico?||What is the diagnosis?',['Pulpite reversível||Reversible pulpitis','Pulpite irreversível sintomática||Symptomatic irreversible pulpitis','Abscesso periapical agudo||Acute periapical abscess','Hipersensibilidade dentinária||Dentine hypersensitivity'],1,'Dor espontânea, prolongada e noturna.||Spontaneous, lingering, nocturnal pain.'],
+ ['Qual a conduta?||What is the treatment?',['Antibiótico por 7 dias||Antibiotic for 7 days','Restauração direta||Direct restoration','Urgência endodôntica (pulpectomia) e analgésico||Endodontic emergency (pulpectomy) and analgesic','Só analgésico e aguardar||Analgesic only and wait'],2,'Sem sinais de infecção disseminada, antibiótico não resolve dor pulpar.||Without spreading infection, antibiotics do not treat pulp pain.']],
+ l:'Pulpite irreversível sintomática no 46. Pulpectomia de urgência, medicação intracanal e analgésico; tratamento endodôntico completo em seguida.||Symptomatic irreversible pulpitis on 46. Emergency pulpectomy, intracanal dressing and analgesic; complete root canal treatment next.'},
+{t:'Gengiva que sangra||Bleeding gums',p:'Homem, 45 anos, fumante de 15 cigarros por dia. Sangramento ao escovar e dentes posteriores com leve mobilidade.||Man, 45, smokes 15 cigarettes a day. Bleeding when brushing and slightly mobile back teeth.',f:['Sondagem de 6 mm em vários sítios||6 mm probing depths at several sites','Perda óssea horizontal até o terço médio da raiz||Horizontal bone loss to the middle third of the root','Mobilidade grau I nos molares||Grade I mobility on molars'],
+ s:[['Qual o diagnóstico?||What is the diagnosis?',['Gengivite induzida por biofilme||Biofilm-induced gingivitis','Periodontite estágio I grau A||Periodontitis stage I grade A','Periodontite estágio III grau C||Periodontitis stage III grade C','Abscesso periodontal||Periodontal abscess'],2,'Perda óssea até o terço médio e bolsas de 6 mm indicam estágio III; fumar 10 ou mais cigarros por dia leva ao grau C.||Bone loss to the middle third and 6 mm pockets mean stage III; smoking 10 or more a day means grade C.'],
+ ['Qual a conduta inicial?||What is the initial treatment?',['Instrução de higiene, raspagem e alisamento radicular, apoio para parar de fumar||Hygiene instruction, scaling and root planing, smoking cessation support','Exodontia dos dentes com mobilidade||Extract the mobile teeth','Só profilaxia e polimento||Prophylaxis and polishing only','Antibiótico sistêmico isolado||Systemic antibiotic alone'],0,'Controle do biofilme e do fator de risco vem primeiro; reavaliar depois.||Biofilm and risk-factor control come first; then reassess.']],
+ l:'Periodontite estágio III, grau C (tabagismo). Terapia periodontal básica, cessação do tabagismo e reavaliação em 4 a 8 semanas.||Periodontitis stage III, grade C (smoking). Non-surgical periodontal therapy, smoking cessation and reassessment in 4 to 8 weeks.'},
+{t:'Dor dias após a extração||Pain days after an extraction',p:'Mulher, 27 anos. Três dias após extrair o 38, dor intensa que irradia para o ouvido e mau hálito.||Woman, 27. Three days after removing 38, severe pain radiating to the ear and bad breath.',f:['Alvéolo vazio, sem coágulo, com osso exposto||Empty socket, no clot, exposed bone','Sem febre nem edema importante||No fever or marked swelling','Sem pus||No pus'],
+ s:[['Qual o diagnóstico?||What is the diagnosis?',['Alveolite seca||Dry socket (alveolar osteitis)','Infecção de espaço fascial||Fascial space infection','Comunicação buco-sinusal||Oroantral communication','Parestesia do alveolar inferior||Inferior alveolar paraesthesia'],0,'Alvéolo vazio e dor forte entre o 2º e o 4º dia.||Empty socket and severe pain on days 2 to 4.'],
+ ['Qual a conduta?||What is the treatment?',['Curetagem vigorosa para fazer sangrar||Vigorous curettage to make it bleed','Irrigação suave com soro, curativo no alvéolo e analgésico||Gentle saline irrigation, socket dressing and analgesic','Só antibiótico por 7 dias||Antibiotic alone for 7 days','Suturar o alvéolo vazio||Suture the empty socket'],1,'O tratamento é local e sintomático; antibiótico não é rotina.||Treatment is local and symptomatic; antibiotics are not routine.']],
+ l:'Alveolite seca no alvéolo do 38. Irrigação com soro, curativo alveolar, analgesia e retorno em 48 a 72 h.||Dry socket at the 38 site. Saline irrigation, socket dressing, analgesia and review in 48 to 72 h.'},
+{t:'Mancha branca na criança||White spots in a child',p:'Menino, 4 anos. Toma mamadeira de achocolatado à noite e escova os dentes sozinho.||Boy, 4. Has a bottle of chocolate milk at night and brushes on his own.',f:['Manchas brancas opacas e rugosas na cervical dos incisivos superiores||Chalky, rough white spots at the necks of the upper incisors','Biofilme visível sobre as manchas||Visible plaque over the spots','Sem cavidade||No cavitation'],
+ s:[['Qual o diagnóstico?||What is the diagnosis?',['Lesões de cárie ativas em esmalte||Active enamel caries lesions','Fluorose dentária||Dental fluorosis','Hipoplasia por trauma||Trauma hypoplasia','Lesões inativas||Arrested lesions'],0,'Opacas, rugosas, com biofilme e na cervical: lesões ativas da cárie na primeira infância.||Chalky, rough, plaque-covered and cervical: active early childhood caries.'],
+ ['Qual a conduta?||What is the treatment?',['Restaurar todas com resina||Restore all with composite','Orientar dieta, escovação supervisionada com creme dental de 1.000 ppm de flúor ou mais, flúor tópico e acompanhamento||Diet advice, supervised brushing with 1,000 ppm fluoride toothpaste or more, topical fluoride and follow-up','Extrair os incisivos||Extract the incisors','Nada, são fisiológicas||Nothing, they are normal'],1,'Lesões não cavitadas ativas podem ser paralisadas sem broca.||Active non-cavitated lesions can be arrested without drilling.']],
+ l:'Cárie na primeira infância, lesões ativas não cavitadas. Controle de dieta e biofilme, flúor e retorno para verificar paralisação.||Early childhood caries, active non-cavitated lesions. Diet and plaque control, fluoride and review to confirm arrest.'}];
+
+/* ---------- odontograma ---------- */
+const PN=['Incisivo central||central incisor','Incisivo lateral||lateral incisor','Canino||canine','Primeiro pré-molar||first premolar','Segundo pré-molar||second premolar','Primeiro molar||first molar','Segundo molar||second molar','Terceiro molar||third molar'];
+const DN=['Incisivo central decíduo||primary central incisor','Incisivo lateral decíduo||primary lateral incisor','Canino decíduo||primary canine','Primeiro molar decíduo||primary first molar','Segundo molar decíduo||primary second molar'];
+const PU={w:[8.5,6.5,7.5,7,6.5,10,9,8.5],d:[7,6,8,9,9,11,11,10],r:['1','1','1, a mais longa da boca||1, the longest in the mouth','2 (vestibular e palatina)||2 (buccal and palatal)','1','3 (mesiovestibular, distovestibular e palatina)||3 (mesiobuccal, distobuccal and palatal)','3 (mesiovestibular, distovestibular e palatina)||3 (mesiobuccal, distobuccal and palatal)','Variável, muitas vezes fusionadas||Variable, often fused'],e:['7–8','8–9','11–12','10–11','10–12','6–7','12–13','17–21']};
+const PL={w:[5,5.5,7,7,7,11,10.5,10],d:[6,6,7.5,7.5,8,10.5,10,9.5],r:['1','1','1','1','1','2 (mesial e distal)||2 (mesial and distal)','2 (mesial e distal)||2 (mesial and distal)','Variável, geralmente 2||Variable, usually 2'],e:['6–7','7–8','9–10','10–12','11–12','6–7','11–13','17–21']};
+const DU={w:[6.5,5.1,7,7.3,8.2],d:[5,4.6,7,8.5,10],e:['8–12','9–13','16–22','13–19','25–33'],x:['6–7','7–8','10–12','9–11','10–12']};
+const DL={w:[4.2,4.1,5,7.7,9.9],d:[4,4,5.6,7.5,9],e:['6–10','10–16','17–23','14–18','23–31'],x:['6–7','7–8','9–12','9–11','10–12']};
+const FUN=n=>t(n<=2?'Corte dos alimentos, estética e fonética||Cutting food, aesthetics and speech':n===3?'Rasgar alimentos; guia nos movimentos laterais||Tearing food; guides lateral movements':n<=5?'Auxiliar a trituração||Helps grind food':'Triturar e moer: principais dentes da mastigação||Grinding: the main chewing teeth');
+const SUCC=['Incisivo central permanente||Permanent central incisor','Incisivo lateral permanente||Permanent lateral incisor','Canino permanente||Permanent canine','Primeiro pré-molar||First premolar','Segundo pré-molar||Second premolar'];
+const LET='ABCDEFGHIJKLMNOPQRST';
+const tmeta=num=>{const q=Math.floor(num/10),n=num%10,P=q<=4,up=[1,2,5,6].includes(q),right=[1,4,5,8].includes(q),nm=t((P?PN:DN)[n-1]);
+ return {q,n,P,up,name:lang==='en'?`${up?'Upper':'Lower'} ${right?'right':'left'} ${nm}`:`${nm} ${up?'superior':'inferior'} ${right?'direito':'esquerdo'}`}};
+const univ=(q,n)=>({1:9-n,2:8+n,3:25-n,4:24+n,5:LET[5-n],6:LET[4+n],7:LET[15-n],8:LET[14+n]})[q];
+
+/* ---------- estado ---------- */
+let known=store.get('oe.known',{}),mine=store.get('oe.mine',[]),checks=store.get('oe.checks',{}),best=store.get('oe.best',0),solved=store.get('oe.solved',{});
+let libSem=1,mapId=store.get('oe.map',0),rate=1,playing=null,disc='*',deck=[],pos=0,flip=false,only=false;
+let qo=[],qi=0,qs=0,ans=null,caseI=null,step=0,cAns=null,cHits=0;
+let dset='p',sel=36,train={on:false,t:0,hit:0,tries:0,msg:'',ok:true},flash=null,ro=null;
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+let tm={mode:0,left:25*60,end:null,iv:null},focus=store.get('oe.focus',{});
+const MODES=[[25,'Foco||Focus'],[5,'Pausa curta||Short break'],[15,'Pausa longa||Long break']];
+const allCards=()=>BASE.concat(mine);
+const nChecks=()=>Object.keys(checks).filter(k=>checks[k]).length,totChecks=SUBJ.length*4;
+
+/* ---------- views ---------- */
+const TILES=[
+['biblioteca','book','books','Biblioteca||Library','Resumos de cada disciplina, organizados por semestre||Summaries of every subject, by semester'],
+['mapas','map','map','Mapas mentais||Mind maps','Os tópicos-chave de cada disciplina em um mapa||Key topics of each subject on one map'],
+['audiobooks','head','audio','Audiobooks||Audiobooks','Ouça os resumos em voz alta, com velocidade até 2x||Listen to the summaries read aloud, up to 2x speed'],
+['checklist','check','check','Checklist de Odontologia||Dentistry checklist','Acompanhe seu progresso nos estudos||Track your study progress'],
+['flashcards','layers','cards','Flashcards||Flashcards','Revise conceitos rapidamente||Review concepts quickly'],
+['questoes','help','quiz','Questões comentadas||Practice questions','Pratique com feedback imediato||Practise with instant feedback'],
+['casos','case','chair','Casos clínicos||Clinical cases','Diagnóstico e conduta, caso a caso, com laudo||Diagnosis and treatment, case by case, with a report'],
+['odontograma','tooth','arch','Odontograma||Tooth chart','Toque em cada dente e treine a notação FDI||Tap each tooth and practise FDI notation'],
+['foco','timer','timer','Timer de foco||Focus timer','Pomodoro de 25 minutos com pausas||25-minute pomodoro with breaks']];
+const progOf=id=>id==='checklist'?nChecks()/totChecks:id==='flashcards'?allCards().filter(c=>known[c.id]).length/allCards().length:id==='questoes'?best/100:id==='casos'?Object.keys(solved).length/CASES.length:null;
+
+const V={};
+V.inicio=()=>{const k=allCards().filter(c=>known[c.id]).length;
+ return `<section class="hero"><div><h1>${t('Bons estudos!||Happy studying!')}</h1><p class="lead">${t('Tudo para revisar a faculdade de Odontologia em um só lugar. Seu progresso fica salvo neste navegador.||Everything to review dental school in one place. Your progress is saved in this browser.')}</p></div>
+ <div class="stats"><div class="stat"><b>${Math.round(nChecks()/totChecks*100)}%</b><span>${t('do checklist||of checklist')}</span></div><div class="stat"><b>${k}/${allCards().length}</b><span>${t('cartões dominados||cards mastered')}</span></div><div class="stat"><b>${best}%</b><span>${t('melhor quiz||best quiz')}</span></div><div class="stat"><b>${focus[today()]||0}</b><span>${t('pomodoros hoje||pomodoros today')}</span></div></div></section>
+ <div class="grid">${TILES.map(([id,ic,a,ti,sub],i)=>{const p=progOf(id);return `<a class="tile" href="#${id}"><div class="art">${art(a,i)}</div><div class="tb"><span class="ic">${icon(ic)}</span><div><h3>${t(ti)}</h3><p>${t(sub)}</p>${p!==null?`<div class="prog" title="${Math.round(p*100)}%"><s style="width:${Math.round(p*100)}%"></s></div>`:''}</div></div></a>`}).join('')}</div>`};
+
+V.biblioteca=()=>head('Biblioteca||Library','Resumos das disciplinas, do 1º ao 8º semestre. Ouça em voz alta ou veja o mapa mental de cada uma.||Subject summaries from semester 1 to 8. Listen aloud or open each one\'s mind map.')+
+ `<div class="chips">${[1,2,3,4,5,6,7,8].map(s=>`<button data-sem="${s}" aria-pressed="${s===libSem}">${s}º ${t('semestre||semester')}</button>`).join('')}</div>
+ <div class="cols2">${SUBJ.filter(s=>s.sem===libSem).map(s=>`<article class="panel subj"><p class="sem">${s.sem}º ${t('semestre||semester')}</p><h3>${t(s.n)}</h3><p>${t(s.s)}</p><div class="tags">${s.tp.map(x=>`<span>${t(x)}</span>`).join('')}</div><div class="row"><button class="btn pri" data-listen="${s.id}">${t('Ouvir resumo||Listen')}</button><button class="btn" data-map="${s.id}">${t('Mapa mental||Mind map')}</button></div></article>`).join('')}</div>`;
+
+V.mapas=()=>{const s=SUBJ[mapId],pts=[[22,22],[78,22],[22,78],[78,78]];
+ return head('Mapas mentais||Mind maps','Escolha a disciplina: no centro o tema, em volta os tópicos que mais caem em prova.||Pick a subject: the theme in the centre, the topics most often examined around it.')+
+ `<div class="row" style="margin-bottom:16px"><label class="muted" for="msel">${t('Disciplina||Subject')}</label><select id="msel">${SUBJ.map(x=>`<option value="${x.id}" ${x.id===mapId?'selected':''}>${x.sem}º · ${esc(t(x.n))}</option>`).join('')}</select></div>
+ <div class="mm"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${pts.map(([x,y])=>`<path d="M50 50C50 ${y} ${x} 50 ${x} ${y}" fill="none" stroke="var(--or)" stroke-width="2.5" vector-effect="non-scaling-stroke" opacity=".55"/>`).join('')}</svg>
+ <div class="n c" style="left:50%;top:50%">${esc(t(s.n))}</div>${s.tp.map((x,i)=>`<div class="n" style="left:${pts[i][0]}%;top:${pts[i][1]}%">${esc(t(x))}</div>`).join('')}</div>
+ <div class="panel" style="margin-top:16px"><h3 style="margin-bottom:6px">${t('Resumo||Summary')}</h3><p>${t(s.s)}</p></div>`};
+
+const synth=window.speechSynthesis;
+V.audiobooks=()=>head('Audiobooks||Audiobooks','Os resumos da biblioteca lidos em voz alta pelo seu aparelho. Escolha a velocidade e toque em play.||The library summaries read aloud by your device. Pick a speed and press play.')+
+ (synth?'':`<p class="note">${t('Este navegador não oferece leitura em voz alta.||This browser does not offer text-to-speech.')}</p>`)+
+ `<div class="row" style="margin-bottom:14px"><span class="muted">${t('Velocidade||Speed')}</span><div class="seg">${[.75,1,1.25,1.5,2].map(r=>`<button data-rate="${r}" aria-pressed="${r===rate}">${String(r).replace('.',lang==='pt'?',':'.')}x</button>`).join('')}</div></div>
+ <div class="panel">${SUBJ.map(s=>`<div class="au ${playing===s.id?'on':''}"><button class="play" data-play="${s.id}" aria-label="${playing===s.id?'Pausar||Stop':'Play'}"><svg width="20" height="20" viewBox="0 0 20 20" fill="#fff">${playing===s.id?'<rect x="4" y="3" width="4" height="14" rx="1"/><rect x="12" y="3" width="4" height="14" rx="1"/>':'<path d="M6 3l11 7-11 7z"/>'}</svg></button><div><b>${esc(t(s.n))}</b><br><small>${s.sem}º ${t('semestre||semester')} · ${playing===s.id?t('Tocando…||Playing…'):t('cerca de 1 min||about 1 min')}</small></div></div>`).join('')}</div>`;
+const speak=id=>{if(!synth)return;synth.cancel();if(playing===id&&id!==null&&speak.toggle){playing=null;render();return}
+ const s=SUBJ[id],u=new SpeechSynthesisUtterance(t(s.n)+'. '+t(s.s));u.lang=lang==='en'?'en-US':'pt-BR';u.rate=rate;u.onend=()=>{if(playing===id){playing=null;if(route()==='audiobooks')render()}};playing=id;synth.speak(u);render()};
+
+V.checklist=()=>head('Checklist de Odontologia||Dentistry checklist','Marque cada tópico quando sentir que domina. As barras mostram quanto falta em cada semestre.||Tick each topic once you have it down. The bars show what is left in each semester.')+
+ `<div class="cols2">${[1,2,3,4,5,6,7,8].map(sem=>{const ss=SUBJ.filter(s=>s.sem===sem),tot=ss.length*4,dn=ss.reduce((a,s)=>a+s.tp.filter((_,i)=>checks[s.id+'-'+i]).length,0);
+  return `<section class="panel ck"><div class="semh"><h2 style="font-size:20px">${sem}º ${t('semestre||semester')}</h2><b>${dn}/${tot}</b></div><div class="prog" style="margin:0 0 10px"><s style="width:${Math.round(dn/tot*100)}%"></s></div>${ss.map(s=>`<h3>${esc(t(s.n))}</h3>${s.tp.map((x,i)=>`<label><input type="checkbox" data-ck="${s.id}-${i}" ${checks[s.id+'-'+i]?'checked':''}> ${esc(t(x))}</label>`).join('')}`).join('')}</section>`}).join('')}</div>`;
+
+const buildDeck=mix=>{deck=allCards().filter(c=>(disc==='*'||c.d===disc)&&(!only||!known[c.id]));if(mix)shuffle(deck);pos=Math.min(pos,Math.max(0,deck.length-1));flip=false};
+V.flashcards=()=>{const c=deck[pos],ds=[...new Set(allCards().map(c=>c.d))],A=allCards();
+ const cardHtml=c?`<span class="disc">${esc(t(c.d))}</span>${known[c.id]?`<span class="done">${t('Já acertou||Mastered')}</span>`:''}<span class="txt">${esc(t(flip?c.v:c.f))}</span><span class="hint">${flip?t('Resposta. Toque para voltar.||Answer. Tap to go back.'):t('Toque para ver a resposta (ou espaço).||Tap to see the answer (or space).')}</span>`:`<span class="txt">${only?t('Tudo revisado aqui!||All reviewed here!'):t('Nenhum cartão aqui.||No cards here.')}</span>`;
+ return head('Flashcards||Flashcards','Responda de cabeça, vire o cartão e marque se acertou. Teclas: espaço vira, 1 revisar, 2 acertei.||Answer in your head, flip the card and mark it. Keys: space flips, 1 review again, 2 got it.')+
+ `<div class="fc"><div><div class="chips"><button data-disc="*" aria-pressed="${disc==='*'}">${t('Todas||All')}</button>${ds.map(d=>`<button data-disc="${esc(d)}" aria-pressed="${d===disc}">${esc(t(d))}</button>`).join('')}</div>
+ <div class="row"><label class="tog row muted"><input type="checkbox" id="only" ${only?'checked':''} style="width:20px;height:20px;accent-color:var(--or)"> ${t('Só os que faltam||Only unmastered')}</label><button class="btn" id="shuf">${t('Embaralhar||Shuffle')}</button><span class="ctr">${c?`${pos+1} / ${deck.length}`:''}</span></div>
+ <button class="card ${flip&&c?'back':''}" id="card">${cardHtml}</button>
+ <div class="row"><button class="btn" id="prev">${t('Anterior||Previous')}</button><button class="btn" id="miss">${t('Revisar de novo||Review again')}</button><button class="btn pri" id="hit">${t('Acertei||Got it')}</button></div></div>
+ <aside><div class="panel"><h3>${t('Progresso||Progress')}</h3><p class="muted">${A.filter(c=>known[c.id]).length} ${t('de||of')} ${A.length} ${t('cartões dominados||cards mastered')}</p>${ds.map(d=>{const cs=A.filter(c=>c.d===d),n=cs.filter(c=>known[c.id]).length;return `<div class="pbar"><span>${esc(t(d))}</span><i><s style="width:${Math.round(n/cs.length*100)}%"></s></i><b>${n}/${cs.length}</b></div>`}).join('')}</div>
+ <form class="panel" id="form" style="margin-top:16px"><h3>${t('Criar cartão||New card')}</h3><label class="f">${t('Disciplina||Subject')}<input type="text" id="fD" required></label><label class="f">${t('Pergunta||Question')}<textarea id="fF" required></textarea></label><label class="f">${t('Resposta||Answer')}<textarea id="fV" required></textarea></label><button class="btn pri" type="submit">${t('Adicionar||Add')}</button>
+ ${mine.length?`<ul class="list">${mine.map(c=>`<li><div><small>${esc(c.d)}</small><br>${esc(c.f)}</div><button type="button" class="x" data-del="${esc(c.id)}" aria-label="${t('Apagar||Delete')}">✕</button></li>`).join('')}</ul>`:`<p class="muted">${t('Seus cartões aparecem aqui e entram no baralho.||Your cards appear here and join the deck.')}</p>`}</form></aside></div>`};
+
+const startQ=()=>{qo=shuffle(QZ.map((_,i)=>i));qi=0;qs=0;ans=null};
+V.questoes=()=>{let b;
+ if(qi>=qo.length){const pct=Math.round(qs/qo.length*100);if(pct>best){best=pct;store.set('oe.best',best)}
+  b=`<div class="panel"><p class="q">${t('Você acertou||You got')} ${qs} ${t('de||of')} ${qo.length} (${pct}%).</p><p class="muted">${pct>=80?t('Ótimo! Revise só o que errou.||Great! Review only what you missed.'):pct>=50?t('Bom caminho. Releia os flashcards das disciplinas em que errou.||Good progress. Reread the flashcards for the subjects you missed.'):t('Revise os resumos e tente de novo.||Review the summaries and try again.')}</p><div class="row" style="margin-top:14px"><button class="btn pri" id="again">${t('Refazer||Try again')}</button></div></div>`}
+ else{const [q,o,a,e]=QZ[qo[qi]];
+  b=`<div class="panel"><div class="qtop"><span>${t('Questão||Question')} ${qi+1} ${t('de||of')} ${qo.length}</span><span>${qs} ${t('acertos||correct')}</span></div><p class="q">${esc(t(q))}</p><div class="opts">${o.map((x,i)=>`<button data-opt="${i}" ${ans!==null?'disabled':''} class="${ans===null?'':i===a?'right':i===ans?'wrong':''}">${'ABCD'[i]}) ${esc(t(x))}</button>`).join('')}</div>
+  ${ans!==null?`<div class="exp"><b>${ans===a?t('Correto.||Correct.'):t('Resposta: ||Answer: ')+'ABCD'[a]+'.'}</b> ${esc(t(e))}</div><div class="row" style="margin-top:14px"><button class="btn pri" id="nq">${qi===qo.length-1?t('Ver resultado||See result'):t('Próxima||Next')}</button></div>`:''}</div>`}
+ return head('Questões comentadas||Practice questions','Questões no estilo de prova, com explicação logo após cada resposta.||Exam-style questions with an explanation after every answer.')+`<div class="narrow">${b}</div>`};
+
+V.casos=()=>{
+ if(caseI===null)return head('Casos clínicos||Clinical cases','Leia o caso, dê o diagnóstico e escolha a conduta. No fim você recebe o laudo com o gabarito.||Read the case, make the diagnosis and choose the treatment. At the end you get the report and answers.')+
+  `<div class="cols2">${CASES.map((c,i)=>`<article class="panel"><p class="muted">${t('Caso||Case')} ${i+1}${solved[i]!==undefined?` · ${t('resolvido||solved')} (${solved[i]}/2)`:''}</p><h3 style="margin:4px 0 8px">${esc(t(c.t))}</h3><p>${esc(t(c.p))}</p><div class="row" style="margin-top:14px"><button class="btn pri" data-case="${i}">${solved[i]!==undefined?t('Refazer caso||Redo case'):t('Atender paciente||See patient')}</button></div></article>`).join('')}</div>`;
+ const c=CASES[caseI],done=step>=c.s.length;let b=`<div class="pt"><b>${t('Paciente||Patient')}</b><p>${esc(t(c.p))}</p><b style="display:block;margin-top:10px">${t('Exame clínico||Clinical exam')}</b><ul>${c.f.map(x=>`<li>${esc(t(x))}</li>`).join('')}</ul></div>`;
+ if(!done){const [q,o,a,e]=c.s[step];b+=`<div class="panel"><div class="qtop"><span>${t('Etapa||Step')} ${step+1} ${t('de||of')} ${c.s.length}</span></div><p class="q">${esc(t(q))}</p><div class="opts">${o.map((x,i)=>`<button data-copt="${i}" ${cAns!==null?'disabled':''} class="${cAns===null?'':i===a?'right':i===cAns?'wrong':''}">${'ABCD'[i]}) ${esc(t(x))}</button>`).join('')}</div>${cAns!==null?`<div class="exp"><b>${cAns===a?t('Correto.||Correct.'):t('Gabarito: ||Answer: ')+'ABCD'[a]+'.'}</b> ${esc(t(e))}</div><div class="row" style="margin-top:14px"><button class="btn pri" id="cnext">${step===c.s.length-1?t('Ver laudo||See report'):t('Próxima etapa||Next step')}</button></div>`:''}</div>`}
+ else b+=`<div class="laudo"><h3>${t('Laudo||Report')}</h3><p style="margin-top:6px">${esc(t(c.l))}</p><p class="muted" style="margin-top:8px">${t('Você acertou||You got')} ${cHits} ${t('de||of')} ${c.s.length} ${t('etapas.||steps.')}</p></div><div class="row" style="margin-top:14px"><button class="btn pri" id="clist">${t('Outros casos||More cases')}</button></div>`;
+ return `<div class="vh"><a class="back" href="#casos" id="cback">← ${t('Casos clínicos||Clinical cases')}</a><h1>${esc(t(c.t))}</h1></div><div class="narrow">${b}</div>`};
+
+V.odontograma=()=>head('Odontograma||Tooth chart','Vista oclusal das duas arcadas. Toque em um dente para ver a ficha, ou use o modo treino para fixar a notação FDI.||Occlusal view of both arches. Tap a tooth for its sheet, or use training mode to learn FDI notation.')+
+ `<div class="og"><div class="panel"><div class="fig"><svg id="arch" role="group" aria-label="${t('Odontograma||Tooth chart')}"></svg></div><div class="sides"><span>← ${t('Direita do paciente||Patient\'s right')}</span><span>${t('Esquerda do paciente||Patient\'s left')} →</span></div></div>
+ <div class="panel"><div class="seg"><button data-dset="p" aria-pressed="${dset==='p'}">${t('Permanente||Permanent')}</button><button data-dset="d" aria-pressed="${dset==='d'}">${t('Decídua||Primary')}</button><button id="train" aria-pressed="${train.on}">${t('Modo treino||Training mode')}</button></div><div id="tinfo"></div></div></div>`;
+const tinfo=()=>{const el=$('#tinfo');if(!el)return;
+ if(train.on){el.innerHTML=`<p class="train">${t('Toque no dente||Tap tooth')} <em>${train.t}</em></p><p class="fb ${train.ok?'ok':'bad'}">${esc(train.msg)}</p><p class="muted">${train.hit} ${t('acertos em||correct of')} ${train.tries}</p><button class="btn" id="skip" style="margin-top:8px">${t('Pular||Skip')}</button><p class="note">${t('O primeiro dígito é o quadrante (1 a 4 permanentes, 5 a 8 decíduos, em sentido horário a partir do superior direito do paciente); o segundo é a posição a partir da linha média.||The first digit is the quadrant (1 to 4 permanent, 5 to 8 primary, clockwise from the patient\'s upper right); the second is the position from the midline.')}</p>`;return}
+ const m=tmeta(sel),D=m.P?(m.up?PU:PL):(m.up?DU:DL),i=m.n-1,Y=t('anos||years'),M=t('meses||months');
+ const rows=[[t('Notação FDI||FDI notation'),sel],[t('Universal (ADA)||Universal (ADA)'),univ(m.q,m.n)],[t('Erupção||Eruption'),D.e[i]+' '+(m.P?Y:M)]];
+ if(m.P)rows.push([t('Raízes||Roots'),t(D.r[i])]);else rows.push([t('Esfoliação||Shedding'),D.x[i]+' '+Y],[t('Raízes||Roots'),m.n<=3?'1':m.up?t('3, finas e divergentes||3, thin and flared'):t('2, finas e divergentes||2, thin and flared')],[t('Sucessor||Successor'),t(SUCC[i])]);
+ rows.push([t('Função||Function'),FUN(m.P?m.n:[1,2,3,6,7][i])]);
+ let note='';if(m.P&&m.n===6)note=t('“Molar dos 6 anos”: primeiro permanente a erupcionar, sem substituir nenhum decíduo.||The “6-year molar”: first permanent tooth to erupt, replacing no primary tooth.');
+ if(m.P&&m.n===8)note=t('Frequentemente incluso, impactado ou ausente (agenesia).||Often unerupted, impacted or missing (agenesis).');
+ if(m.P&&m.n===3&&m.up)note=t('Raiz mais longa da boca; pilar do arco.||Longest root in the mouth; the cornerstone of the arch.');
+ if(m.P&&m.n===4&&m.up)note=t('Único pré-molar que costuma ter duas raízes.||The only premolar that usually has two roots.');
+ if(m.P&&m.n===1&&!m.up)note=t('Menor dente da dentição permanente.||Smallest tooth of the permanent dentition.');
+ if(!m.P&&m.n===5)note=t(`Lembra o primeiro molar permanente ${m.up?'superior':'inferior'}.||Resembles the permanent ${m.up?'upper':'lower'} first molar.`);
+ el.innerHTML=`<div class="num"><b>${sel}</b><span>${esc(m.name)}</span></div><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>${note?`<p class="note">${esc(note)}</p>`:''}`};
+const drawArch=()=>{const svg=$('#arch');if(!svg)return;const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const P=dset==='p',N=P?8:5,cx=W/2,h=(H-28)/2,pad=Math.min(26,h*.11),rx=Math.min(W/2-22,h*1.22),ry=h-pad-26,tM=1.5,st=150;
+ const tab=[0];for(let i=1;i<=st;i++){const a=tM*(i-1)/st,b=tM*i/st;tab.push(tab[i-1]+Math.hypot(rx*(Math.sin(b)-Math.sin(a)),ry*(Math.cos(b)-Math.cos(a))))}
+ const Lr=tab[st],tAt=s=>{let i=1;while(i<st&&tab[i]<s)i++;const f=(s-tab[i-1])/((tab[i]-tab[i-1])||1);return tM*(i-1+Math.min(1,Math.max(0,f)))/st};
+ let out='',labs='';
+ [[P?1:5,P?2:6],[P?4:8,P?3:7]].forEach((qq,row)=>{const up=row===0,D=P?(up?PU:PL):(up?DU:DL),dir=up?1:-1,y0=up?pad+6:H-pad-6,g=.7,sc=Lr*.97/D.w.reduce((a,b)=>a+b+g,0),cy0=y0+dir*ry;
+  out+=`<text class="big" x="${cx}" y="${y0+dir*ry*.62}" text-anchor="middle" dominant-baseline="central">${up?t('Arcada superior||Upper arch'):t('Arcada inferior||Lower arch')}</text>`;
+  qq.forEach((q,side)=>{const sx=side?1:-1;let cum=g*sc/2;
+   for(let n=1;n<=N;n++){const w=D.w[n-1]*sc,dd=Math.min(D.d[n-1]*sc,pad*2.4),s=cum+w/2;cum+=w+g*sc;
+    const tt=tAt(s),x=cx+sx*rx*Math.sin(tt),y=y0+dir*ry*(1-Math.cos(tt)),dx=sx*rx*Math.cos(tt),dy=dir*ry*Math.sin(tt),ang=Math.atan2(dy,dx)*180/Math.PI;
+    let nx=-dy,ny=dx;const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;if((cx-x)*nx+(cy0-y)*ny<0){nx=-nx;ny=-ny}
+    const num=q*10+n,ty=P?n:[1,2,3,6,7][n-1],cls=(flash&&flash.num===num?flash.cls:'')||(!train.on&&num===sel?'on':''),r=Math.min(w,dd)*(ty<=3?.48:.3);
+    const grv=ty<=2?`<path d="M${-w*.32} 0H${w*.32}"/>`:ty===3?`<circle r="${Math.max(1.6,w*.08)}"/>`:ty<=5?`<path d="M${-w*.3} 0H${w*.3}"/>`:`<path d="M${-w*.32} 0H${w*.32}M0 ${-dd*.3}V${dd*.3}"/>`;
+    out+=`<g class="tooth ${cls}" data-t="${num}" tabindex="0" role="button" aria-label="${num}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})"><rect x="${-w/2+1}" y="${-dd/2}" width="${Math.max(2,w-2)}" height="${dd}" rx="${r}"/>${grv}</g>`;
+    if(!train.on||cls)labs+=`<text class="${cls==='on'?'on':''}" x="${(x+nx*(dd/2+12)).toFixed(1)}" y="${(y+ny*(dd/2+12)).toFixed(1)}" text-anchor="middle" dominant-baseline="central">${num}</text>`}})});
+ svg.innerHTML=out+labs};
+const allTeeth=()=>{const a=[];(dset==='p'?[1,2,3,4]:[5,6,7,8]).forEach(q=>{for(let n=1;n<=(dset==='p'?8:5);n++)a.push(q*10+n)});return a};
+const newTarget=()=>{const a=allTeeth().filter(x=>x!==train.t);train.t=a[Math.floor(Math.random()*a.length)]};
+const pickTooth=num=>{if(train.on){train.tries++;const ok=num===train.t;train.ok=ok;
+  if(ok){train.hit++;train.msg=t('Certo! ||Right! ')+tmeta(num).name+'.';flash={num,cls:'ok'};newTarget()}else{train.msg=`${t('Esse é o||That is')} ${num}: ${tmeta(num).name}.`;flash={num,cls:'bad'}}
+  drawArch();tinfo();setTimeout(()=>{flash=null;drawArch()},700);return}
+ sel=num;drawArch();tinfo()};
+
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+V.foco=()=>{const tot=MODES[tm.mode][0]*60,fr=tm.left/tot,C=2*Math.PI*90;
+ return head('Timer de foco||Focus timer','Estude 25 minutos sem distração e faça uma pausa curta. A cada quatro ciclos, uma pausa longa.||Study 25 minutes without distraction, then take a short break. Every four rounds, a long break.')+
+ `<div class="timer panel"><div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="var(--soft)" stroke-width="14"/><circle id="rg" cx="100" cy="100" r="90" fill="none" stroke="var(--or)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-fr)}"/></svg><b id="tt">${fmt(tm.left)}</b></div>
+ <div><div class="seg" style="margin-bottom:16px">${MODES.map((m,i)=>`<button data-mode="${i}" aria-pressed="${i===tm.mode}">${t(m[1])} · ${m[0]} min</button>`).join('')}</div>
+ <div class="row"><button class="btn pri" id="tgo">${tm.end?t('Pausar||Pause'):t('Começar||Start')}</button><button class="btn" id="treset">${t('Reiniciar||Reset')}</button></div>
+ <p class="muted" style="margin-top:18px">${t('Pomodoros concluídos hoje:||Pomodoros finished today:')} <b>${focus[today()]||0}</b></p><p class="note">${t('Dica: antes de começar, escolha um único tópico do checklist para este ciclo.||Tip: before you start, pick a single checklist topic for this round.')}</p></div></div>`};
+const tick=()=>{if(!tm.end)return;tm.left=Math.max(0,Math.round((tm.end-Date.now())/1000));
+ if(tm.left===0){clearInterval(tm.iv);tm.end=null;if(tm.mode===0){focus[today()]=(focus[today()]||0)+1;store.set('oe.focus',focus)}tm.mode=tm.mode===0?1:0;tm.left=MODES[tm.mode][0]*60;if(route()==='foco')render();return}
+ const el=$('#tt');if(el){el.textContent=fmt(tm.left);const C=2*Math.PI*90;$('#rg').setAttribute('stroke-dashoffset',C*(1-tm.left/(MODES[tm.mode][0]*60)))}};
+
+/* ---------- router + eventos ---------- */
+const route=()=>{const h=location.hash.slice(1);return V[h]?h:'inicio'};
+const app=$('#app');
+const render=()=>{const r=route();if(ro){ro.disconnect();ro=null}
+ app.innerHTML=`<div class="view">${V[r]()}</div>`;
+ if(r==='odontograma'){const s=$('#arch');ro=new ResizeObserver(drawArch);ro.observe(s);tinfo()}
+ const f=$('#form');if(f)f.onsubmit=e=>{e.preventDefault();const d=$('#fD').value.trim(),q=$('#fF').value.trim(),v=$('#fV').value.trim();if(!d||!q||!v)return;mine.push({id:'u'+Date.now(),d,f:q,v});store.set('oe.mine',mine);buildDeck(false);render()};
+ const ms=$('#msel');if(ms)ms.onchange=()=>{mapId=+ms.value;store.set('oe.map',mapId);render()};
+ $('#foot').textContent=t('Conteúdo de referência baseado em literatura clássica (anatomia dental, Black, Angle, Malamed, classificação periodontal de 2017, AHA 2021). Idades são médias. Confira sempre com o material e o professor de cada disciplina.||Reference content based on standard literature (dental anatomy, Black, Angle, Malamed, 2017 periodontal classification, AHA 2021). Ages are averages. Always check against each course\'s material and teacher.');
+ document.documentElement.lang=lang==='en'?'en':'pt-BR';$('#lpt').setAttribute('aria-pressed',lang==='pt');$('#len').setAttribute('aria-pressed',lang==='en')};
+const go=()=>{if(route()!=='audiobooks'&&synth&&playing!==null){synth.cancel();playing=null}render();scrollTo(0,0)};
+addEventListener('hashchange',go);
+const setLang=l=>{lang=l;store.set('oe.lang',l);if(synth&&playing!==null){synth.cancel();playing=null}render()};
+$('#lpt').onclick=()=>setLang('pt');$('#len').onclick=()=>setLang('en');
+
+const mark=ok=>{const c=deck[pos];if(!c)return;if(ok)known[c.id]=true;else delete known[c.id];store.set('oe.known',known);
+ if(only&&ok){deck.splice(pos,1);if(pos>=deck.length)pos=0}else pos=pos<deck.length-1?pos+1:0;flip=false;render()};
+app.addEventListener('click',e=>{const el=e.target.closest('button,[data-t]');if(!el)return;const d=el.dataset;
+ if(d.sem){libSem=+d.sem;render()}
+ else if(d.map!==undefined){mapId=+d.map;store.set('oe.map',mapId);location.hash='mapas'}
+ else if(d.listen!==undefined){location.hash='audiobooks';setTimeout(()=>{speak.toggle=false;speak(+d.listen)},50)}
+ else if(d.rate){rate=+d.rate;if(playing!==null){speak.toggle=false;speak(playing)}else render()}
+ else if(d.play!==undefined){speak.toggle=true;speak(+d.play)}
+ else if(d.disc){disc=d.disc;pos=0;buildDeck(false);render()}
+ else if(el.id==='shuf'){pos=0;buildDeck(true);render()}
+ else if(el.id==='card'){if(deck[pos]){flip=!flip;render();$('#card').focus()}}
+ else if(el.id==='hit')mark(true);else if(el.id==='miss')mark(false);
+ else if(el.id==='prev'){pos=pos>0?pos-1:Math.max(0,deck.length-1);flip=false;render()}
+ else if(d.del){mine=mine.filter(c=>c.id!==d.del);delete known[d.del];store.set('oe.mine',mine);store.set('oe.known',known);buildDeck(false);render()}
+ else if(d.opt){ans=+d.opt;if(ans===QZ[qo[qi]][2])qs++;render()}
+ else if(el.id==='nq'){qi++;ans=null;render()}else if(el.id==='again'){startQ();render()}
+ else if(d.case){caseI=+d.case;step=0;cAns=null;cHits=0;render();scrollTo(0,0)}
+ else if(d.copt){cAns=+d.copt;if(cAns===CASES[caseI].s[step][2])cHits++;render()}
+ else if(el.id==='cnext'){step++;cAns=null;if(step>=CASES[caseI].s.length){solved[caseI]=cHits;store.set('oe.solved',solved)}render()}
+ else if(el.id==='clist'){caseI=null;render();scrollTo(0,0)}
+ else if(d.dset){dset=d.dset;sel=dset==='p'?36:75;if(train.on){newTarget();train.msg=''}render()}
+ else if(el.id==='train'){train={on:!train.on,t:0,hit:0,tries:0,msg:'',ok:true};if(train.on)newTarget();render()}
+ else if(el.id==='skip'){newTarget();train.msg='';tinfo();drawArch()}
+ else if(d.t)pickTooth(+d.t);
+ else if(d.mode){clearInterval(tm.iv);tm.end=null;tm.mode=+d.mode;tm.left=MODES[tm.mode][0]*60;render()}
+ else if(el.id==='tgo'){if(tm.end){clearInterval(tm.iv);tick();tm.end=null}else{tm.end=Date.now()+tm.left*1000;tm.iv=setInterval(tick,500)}render()}
+ else if(el.id==='treset'){clearInterval(tm.iv);tm.end=null;tm.left=MODES[tm.mode][0]*60;render()}});
+app.addEventListener('click',e=>{if(e.target.id==='cback'&&caseI!==null){e.preventDefault();caseI=null;render()}});
+app.addEventListener('change',e=>{const el=e.target;if(el.dataset.ck){checks[el.dataset.ck]=el.checked;store.set('oe.checks',checks);render()}else if(el.id==='only'){only=el.checked;pos=0;buildDeck(false);render()}});
+app.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.tooth');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickTooth(+g.dataset.t)}});
+document.addEventListener('keydown',e=>{if(route()!=='flashcards')return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
+ if(e.key===' '){e.preventDefault();$('#card')?.click()}else if(e.key==='2'||e.key==='ArrowRight')mark(true);else if(e.key==='1')mark(false);else if(e.key==='ArrowLeft')$('#prev')?.click()});
+
+buildDeck(false);startQ();render();
+}
+</script>
+</body>
+</html>
