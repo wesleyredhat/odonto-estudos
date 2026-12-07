@@ -1,0 +1,138 @@
+{
+ "carie_photo": {
+  "file": "carie_photo.jpg",
+  "title": "File:Dental Caries Lower Right First Molar.jpg",
+  "author": "Dr. Yogesh",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3ADental_Caries_Lower_Right_First_Molar.jpg",
+  "shows": "Cavitated occlusal caries on a lower first molar (mirror-free intraoral view)."
+ },
+ "carie_rx": {
+  "file": "carie_rx.jpg",
+  "title": "File:Wisdom tooth causing dental caries.png",
+  "author": "Coronation Dental Specialty Group",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AWisdom_tooth_causing_dental_caries.png",
+  "shows": "Periapical radiograph: caries on the distal of a lower second molar next to an impacted third molar."
+ },
+ "pulpite_rx": {
+  "file": "pulpite_rx.jpg",
+  "title": "File:Tooth decay and abscess xray.png",
+  "author": "Coronation Dental Specialty Group",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3ATooth_decay_and_abscess_xray.png",
+  "shows": "Radiograph: deep caries reaching the pulp of a lower molar (green arrow) with periapical lesion (blue arrows)."
+ },
+ "gengivite_photo": {
+  "file": "gengivite_photo.jpg",
+  "title": "File:Gingivitis-before.JPG",
+  "author": "Onetimeuseaccount",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AGingivitis-before.JPG",
+  "shows": "Plaque along the gum line with red, swollen marginal gingiva (gingivitis)."
+ },
+ "perio_photo": {
+  "file": "perio_photo.jpg",
+  "title": "File:Periodontitis Crónica Severa.JPG",
+  "author": "Zeron AGUSTIN ZERON",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File%3APeriodontitis_Cr%C3%B3nica_Severa.JPG",
+  "shows": "Severe chronic periodontitis: recession, calculus, bleeding gums and migrated teeth."
+ },
+ "perio_rx": {
+  "file": "perio_rx.jpg",
+  "title": "File:Generalized perio -touched up.jpg",
+  "author": "DRosenbach at English Wikipedia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File%3AGeneralized_perio_-touched_up.jpg",
+  "shows": "Panoramic detail of lower teeth with generalized horizontal alveolar bone loss (annotated lines)."
+ },
+ "saudavel_photo": {
+  "file": "saudavel_photo.jpg",
+  "title": "File:Healthy gingiva.jpg",
+  "author": "Mohamed Hamze",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File%3AHealthy_gingiva.jpg",
+  "shows": "Healthy pink, firm gingiva around lower anterior teeth."
+ },
+ "hipersens_photo": {
+  "file": "hipersens_photo.jpg",
+  "title": "File:Recession parodontale.jpg",
+  "author": "Damdent",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3ARecession_parodontale.jpg",
+  "shows": "Gingival recession on upper central incisors with exposed roots."
+ },
+ "raiz_photo": {
+  "file": "raiz_photo.jpg",
+  "title": "File:Edph pr inmediata r0532.JPG",
+  "author": "JASFUS (assumed by Commons)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File%3AEdph_pr_inmediata_r0532.JPG",
+  "shows": "Retained root remnants of upper incisors 11 and 12, heavily broken down."
+ },
+ "abscesso_photo": {
+  "file": "abscesso_photo.jpg",
+  "title": "File:Abces parulique.jpg",
+  "author": "Damdent",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AAbces_parulique.jpg",
+  "shows": "Parulis (gum boil) - dental abscess draining on the buccal gingiva."
+ },
+ "periapical_rx": {
+  "file": "periapical_rx.jpg",
+  "title": "File:Chronic apical periodontitis.jpg",
+  "author": "Michele Gardini",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AChronic_apical_periodontitis.jpg",
+  "shows": "Periapical radiograph: radiolucency at the apex of an upper premolar (chronic apical periodontitis)."
+ },
+ "siso_rx": {
+  "file": "siso_rx.jpg",
+  "title": "File:Impacted Wisdom Tooth aka Lower Right Third Molar 48 RVG IOPA Xray.jpg",
+  "author": "Nizil Shah",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AImpacted_Wisdom_Tooth_aka_Lower_Right_Third_Molar_48_RVG_IOPA_Xray.jpg",
+  "shows": "Periapical radiograph of a mesioangular impacted lower right third molar (48)."
+ },
+ "siso_photo": {
+  "file": "siso_photo.jpg",
+  "title": "File:38 pericoronitis with pus.jpg",
+  "author": "Coronation Dental Specialty Group",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3A38_pericoronitis_with_pus.jpg",
+  "shows": "Pericoronitis: inflamed operculum with pus over a partially erupted lower third molar."
+ },
+ "leuco_photo": {
+  "file": "leuco_photo.jpg",
+  "title": "File:NIH DOC 16 HomogenousLeukoplakia.jpg",
+  "author": "National Institute of Dental and Craniofacial Research (NIH), US Government",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File%3ANIH_DOC_16_HomogenousLeukoplakia.jpg",
+  "shows": "Homogeneous leukoplakia: white patch on the floor of the mouth of a smoker."
+ },
+ "fratura_photo": {
+  "file": "fratura_photo.jpg",
+  "title": "File:Frontzahntrauma Zahn 11 Behandlungsschritte 20091202 001a.jpg",
+  "author": "Politikaner",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AFrontzahntrauma_Zahn_11_Behandlungsschritte_20091202_001a.jpg",
+  "shows": "Crown fracture of an upper central incisor (11) after trauma."
+ },
+ "endo_rx": {
+  "file": "endo_rx.jpg",
+  "title": "File:Root canal treatment of lone standing molar.jpg",
+  "author": "Challiyan",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3ARoot_canal_treatment_of_lone_standing_molar.jpg",
+  "shows": "Radiograph of a root-canal-filled lower molar (filled canals and lateral canals)."
+ },
+ "ausencia_photo": {
+  "file": "ausencia_photo.jpg",
+  "title": "File:Zahnlücke Regio 26 (Seitenansicht).png",
+  "author": "Drmscmuc",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AZahnl%C3%BCcke_Regio_26_%28Seitenansicht%29.png",
+  "shows": "Missing upper first molar (26) leaving an edentulous gap in the arch."
+ }
+}
